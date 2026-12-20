@@ -1,0 +1,59 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "large_fern_placement_build_height_limit", 
+    "description": "A large fern item used on dirt at y=317 places both halves at y=318 and y=319 and is consumed, but on dirt at y=318 the lower half would sit on the top build layer, so nothing is placed and the item is kept.", 
+    "tags": ["vegetation", "large-fern", "placement", "build-height", "edge-case", "player"], 
+    "minecraftIds": ["minecraft:large_fern", "minecraft:dirt"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, -1], [3, 319, 1] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:large_fern", "count": 2} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, -1], [3, 319, 1] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 317, 0], "block": {"id": "minecraft:dirt"} }, 
+                { "pos": [3, 318, 0], "block": {"id": "minecraft:dirt"} }  
+            ]
+        }, 
+        { "at": 4, "do": "tp", "entity_alias": "player", "pos": [0.5, 319, 0.5], "rot": [0, 90] }, 
+        {"at": 5, "do": "interact"}, 
+        {
+            "at": 7, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 318, 0], "is": {"id": "minecraft:large_fern", "half": "lower"}                    }, 
+                { "pos": [0, 319, 0], "is": {"id": "minecraft:large_fern", "half": "upper"}                    }, 
+                {                     "is": {"id": "minecraft:large_fern", "count": 1}     , "slot": "hotbar1" }  
+            ]
+        }, 
+        { "at": 8, "do": "tp", "entity_alias": "player", "pos": [3.5, 320, 0.5], "rot": [0, 90] }, 
+        {"at": 9, "do": "interact"}, 
+        {
+            "at": 11, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [3, 318, 0], "is": {"id": "minecraft:dirt"                  }                    }, 
+                { "pos": [3, 319, 0], "is": {"id": "minecraft:air"                   }                    }, 
+                {                     "is": {"id": "minecraft:large_fern", "count": 1}, "slot": "hotbar1" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

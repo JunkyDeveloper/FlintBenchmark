@@ -1,0 +1,60 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "large_fern_washed_away_by_water", 
+    "description": "Water flowing sideways along a stone channel into the space of a large fern's lower half replaces it with water, and the upper half above it breaks into air.", 
+    "tags": ["vegetation", "large-fern", "fluid", "water", "neighbor-update"], 
+    "minecraftIds": ["minecraft:large_fern", "minecraft:water", "minecraft:dirt", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [3, 3, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [3, 0, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 1, -1], [3, 1, -1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 1, 1], [3, 1, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "place", "pos": [-1, 1, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 0, "do": "place", "pos": [3, 1, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 0, "do": "place", "pos": [2, 0, 0], "block": {"id": "minecraft:dirt"} }, 
+        { "at": 0, "do": "place", "pos": [2, 1, 0], "block": {"id": "minecraft:large_fern", "half": "lower"} }, 
+        { "at": 0, "do": "place", "pos": [2, 2, 0], "block": {"id": "minecraft:large_fern", "half": "upper"} }, 
+        {
+            "at": 1, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:large_fern", "half": "lower"} }, 
+                { "pos": [2, 2, 0], "is": {"id": "minecraft:large_fern", "half": "upper"} }  
+            ]
+        }, 
+        { "at": 2, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:water", "level": 0} }, 
+        {
+            "at": 30, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:water"} }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:water"} }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:water"} }, 
+                { "pos": [2, 2, 0], "is": {"id": "minecraft:air"  } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
