@@ -1,0 +1,84 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "kelp_bonemeal_grows_one_block", 
+    "description": "Bone meal on a kelp tip grows exactly one block: the old tip becomes kelp_plant and the new tip has age + 1, capped at 25, and one bone meal is used each time.", 
+    "tags": ["vegetation", "kelp", "bone-meal", "growth", "age", "player"], 
+    "minecraftIds": [
+        "minecraft:kelp"      , "minecraft:kelp_plant", "minecraft:bone_meal" , "minecraft:water"     , 
+        "minecraft:stone"     
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [5, 5, 1] ]
+        }, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 0
+            }
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:bone_meal", "count": 4} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [5, 5, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [0, 5, 0] ], 
+            "with": {"id": "minecraft:water"}
+        }, 
+        {
+            "at": 1, 
+            "do": "fill", 
+            "region": [ [4, 1, 0], [4, 5, 0] ], 
+            "with": {"id": "minecraft:water"}
+        }, 
+        {
+            "at": 2, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:kelp", "age":  5} }, 
+                { "pos": [4, 1, 0], "block": {"id": "minecraft:kelp", "age": 25} }  
+            ]
+        }, 
+        { "at": 3, "do": "tp", "entity_alias": "player", "pos": [0.5, 3, 0.5], "rot": [0, 90] }, 
+        {"at": 4, "do": "interact"}, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:kelp_plant"                      }                    }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:kelp"      , "age": 6            }                    }, 
+                { "pos": [0, 3, 0], "is": {"id": "minecraft:water"                           }                    }, 
+                {                   "is": {"id": "minecraft:bone_meal" ,           "count": 3}, "slot": "hotbar1" }  
+            ]
+        }, 
+        { "at": 6, "do": "tp", "entity_alias": "player", "pos": [4.5, 3, 0.5], "rot": [0, 90] }, 
+        {"at": 7, "do": "interact"}, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [4, 1, 0], "is": {"id": "minecraft:kelp_plant"                       }                    }, 
+                { "pos": [4, 2, 0], "is": {"id": "minecraft:kelp"      , "age": 25            }                    }, 
+                { "pos": [4, 3, 0], "is": {"id": "minecraft:water"                            }                    }, 
+                {                   "is": {"id": "minecraft:bone_meal" ,            "count": 2}, "slot": "hotbar1" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

@@ -1,0 +1,63 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "kelp_acts_as_water_source", 
+    "description": "A kelp block holds a full water source, so water flows from it sideways into an adjacent enclosed air space.", 
+    "tags": ["vegetation", "kelp", "water", "fluid", "neighbor-update"], 
+    "minecraftIds": ["minecraft:kelp", "minecraft:water", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [4, 3, 1] ]
+        }, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 0
+            }
+        }, 
+        "player": {"game_mode": "Survival"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [4, 3, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [0, 2, 0] ], 
+            "with": {"id": "minecraft:water"}
+        }, 
+        { "at": 2, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:kelp", "age": 4} }, 
+        {
+            "at": 3, 
+            "do": "fill", 
+            "region": [ [1, 1, 0], [3, 1, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:kelp", "age": 4} }
+            ]
+        }, 
+        {
+            "at": 20, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:kelp" , "age": 4            } }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:water",           "level": 1} }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:water",           "level": 2} }, 
+                { "pos": [3, 1, 0], "is": {"id": "minecraft:water",           "level": 3} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
