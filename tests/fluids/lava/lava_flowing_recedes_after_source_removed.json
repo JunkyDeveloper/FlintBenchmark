@@ -1,0 +1,87 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "lava_flowing_recedes_after_source_removed", 
+    "description": "After the source feeding a lava trail is removed, the trail recedes in steps: the block next to the old source drops to level 6, then the middle block dries up, and finally the whole trail is air.", 
+    "tags": ["fluids", "lava", "flow", "recede", "tick-delay"], 
+    "minecraftIds": ["minecraft:lava"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [6, 3, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [6, 0, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 1, -1], [6, 1, -1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 1, 1], [6, 1, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "place", "pos": [-1, 1, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 0, "do": "place", "pos": [4, 1, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 0, "do": "tp", "entity_alias": "player", "pos": [5.5, 1, 0.5] }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:lava", "level": 0} }, 
+        {
+            "at": 100, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:lava", "level": 2} }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:lava", "level": 4} }, 
+                { "pos": [3, 1, 0], "is": {"id": "minecraft:lava", "level": 6} }  
+            ]
+        }, 
+        { "at": 100, "do": "remove", "pos": [0, 1, 0] }, 
+        {
+            "at": 106, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:air"             } }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:lava", "level": 2} }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:lava", "level": 4} }, 
+                { "pos": [3, 1, 0], "is": {"id": "minecraft:lava", "level": 6} }  
+            ]
+        }, 
+        {
+            "at": 145, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:lava", "level": 6} }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:lava", "level": 4} }, 
+                { "pos": [3, 1, 0], "is": {"id": "minecraft:lava", "level": 6} }  
+            ]
+        }, 
+        {
+            "at": 175, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:lava", "level": 6} }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:air"             } }, 
+                { "pos": [3, 1, 0], "is": {"id": "minecraft:lava", "level": 6} }  
+            ]
+        }, 
+        {
+            "at": 215, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:air"} }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:air"} }, 
+                { "pos": [3, 1, 0], "is": {"id": "minecraft:air"} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

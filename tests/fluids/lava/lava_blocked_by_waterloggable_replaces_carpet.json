@@ -1,0 +1,103 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "lava_blocked_by_waterloggable_replaces_carpet", 
+    "description": "Flowing lava cannot enter blocks that only accept water (stairs and slabs stay untouched and stop the flow), but it washes away a carpet and keeps flowing through its position.", 
+    "tags": ["fluids", "lava", "flow", "waterloggable", "stairs", "slab", "carpet"], 
+    "minecraftIds": ["minecraft:lava", "minecraft:oak_stairs", "minecraft:oak_slab", "minecraft:white_carpet"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [5, 3, 9] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [5, 0, 9] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 1, -1], [3, 1, -1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 1, 1], [3, 1, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 1, 3], [3, 1, 3] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 1, 5], [3, 1, 5] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 1, 7], [3, 1, 7] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 1, 9], [3, 1, 9] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [-1, 1, 0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [ 3, 1, 0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [-1, 1, 4], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [ 3, 1, 4], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [-1, 1, 8], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [ 3, 1, 8], "block": {"id": "minecraft:stone"} }  
+            ]
+        }, 
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:oak_stairs", "facing": "east", "half": "bottom"} }, 
+                { "pos": [1, 1, 4], "block": {"id": "minecraft:oak_slab", "type": "bottom"}                     }, 
+                { "pos": [1, 1, 8], "block": {"id": "minecraft:white_carpet"}                                   }  
+            ]
+        }, 
+        { "at": 0, "do": "tp", "entity_alias": "player", "pos": [5.5, 1, 4.5] }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:lava", "level": 0} }, 
+                { "pos": [0, 1, 4], "block": {"id": "minecraft:lava", "level": 0} }, 
+                { "pos": [0, 1, 8], "block": {"id": "minecraft:lava", "level": 0} }  
+            ]
+        }, 
+        {
+            "at": 110, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:oak_stairs", "facing": "east", "waterlogged": false} }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:air"}                                                }, 
+                { "pos": [1, 1, 4], "is": {"id": "minecraft:oak_slab", "type": "bottom", "waterlogged": false}   }, 
+                { "pos": [2, 1, 4], "is": {"id": "minecraft:air"}                                                }, 
+                { "pos": [1, 1, 8], "is": {"id": "minecraft:lava", "level": 2}                                   }, 
+                { "pos": [2, 1, 8], "is": {"id": "minecraft:lava", "level": 4}                                   }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

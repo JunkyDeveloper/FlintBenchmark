@@ -1,0 +1,48 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "lava_over_water_turns_water_to_stone", 
+    "description": "A lava source directly above a water source is not converted, because lava only checks above and the four sides for water; when it tries to flow down it turns the water into stone and the lava source stays.", 
+    "tags": ["fluids", "lava", "water", "stone", "block-conversion", "flow"], 
+    "minecraftIds": ["minecraft:lava", "minecraft:water", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-2, 0, -2], [2, 4, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-2, 0, -2], [2, 0, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "place", "pos": [1, 1, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 0, "do": "place", "pos": [-1, 1, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 0, "do": "place", "pos": [0, 1, 1], "block": {"id": "minecraft:stone"} }, 
+        { "at": 0, "do": "place", "pos": [0, 1, -1], "block": {"id": "minecraft:stone"} }, 
+        { "at": 0, "do": "tp", "entity_alias": "player", "pos": [2.5, 1, 2.5] }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:water", "level": 0} }, 
+        { "at": 2, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:lava", "level": 0} }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:water", "level": 0} }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:lava" , "level": 0} }  
+            ]
+        }, 
+        {
+            "at": 38, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:stone"            } }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:lava" , "level": 0} }, 
+                { "pos": [1, 2, 0], "is": {"id": "minecraft:air"              } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
