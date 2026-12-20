@@ -1,0 +1,64 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "kelp_plant_stack_support_loss", 
+    "description": "Removing the stone under a kelp stack breaks every kelp plant and the kelp head above it, leaving water and dropping one kelp item per block.", 
+    "tags": ["vegetation", "kelp", "kelp-plant", "support", "neighbor-update", "drops"], 
+    "minecraftIds": ["minecraft:kelp", "minecraft:kelp_plant", "minecraft:stone", "minecraft:water"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [5, 6, 2] ]
+        }, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 0
+            }
+        }, 
+        "player": {"game_mode": "Survival"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [5, 6, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [3.5, 7, -0.5] }, 
+        {
+            "at": 1, 
+            "do": "fill", 
+            "region": [ [2, 3, 1], [2, 5, 1] ], 
+            "with": {"id": "minecraft:water"}
+        }, 
+        { "at": 2, "do": "place", "pos": [2, 3, 1], "block": {"id": "minecraft:kelp", "age": 3} }, 
+        { "at": 3, "do": "place", "pos": [2, 2, 1], "block": {"id": "minecraft:kelp_plant"} }, 
+        { "at": 4, "do": "place", "pos": [2, 1, 1], "block": {"id": "minecraft:kelp_plant"} }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 0, 1], "is": {"id": "minecraft:stone"               } }, 
+                { "pos": [2, 1, 1], "is": {"id": "minecraft:kelp_plant"          } }, 
+                { "pos": [2, 2, 1], "is": {"id": "minecraft:kelp_plant"          } }, 
+                { "pos": [2, 3, 1], "is": {"id": "minecraft:kelp"      , "age": 3} }  
+            ]
+        }, 
+        { "at": 6, "do": "remove", "pos": [2, 0, 1] }, 
+        {
+            "at": 14, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 1, 1], "is": {"id": "minecraft:water"}             }, 
+                { "pos": [2, 2, 1], "is": {"id": "minecraft:water"}             }, 
+                { "pos": [2, 3, 1], "is": {"id": "minecraft:water"}             }, 
+                {                   "is": "minecraft:item"         , "count": 3 }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

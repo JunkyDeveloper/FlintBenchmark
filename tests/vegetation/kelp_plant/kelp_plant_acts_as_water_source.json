@@ -1,0 +1,59 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "kelp_plant_acts_as_water_source", 
+    "description": "A kelp plant counts as a water source: when the stone beside it is removed, water flows from the plant into the enclosed pocket.", 
+    "tags": ["vegetation", "kelp", "kelp-plant", "water", "fluid", "neighbor-update"], 
+    "minecraftIds": ["minecraft:kelp", "minecraft:kelp_plant", "minecraft:stone", "minecraft:water"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [5, 5, 2] ]
+        }, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 0
+            }
+        }, 
+        "player": {"game_mode": "Survival"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [5, 5, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [3.5, 6, -0.5] }, 
+        {
+            "at": 1, 
+            "do": "fill", 
+            "region": [ [2, 2, 1], [2, 4, 1] ], 
+            "with": {"id": "minecraft:water"}
+        }, 
+        { "at": 2, "do": "place", "pos": [2, 2, 1], "block": {"id": "minecraft:kelp", "age": 3} }, 
+        { "at": 3, "do": "place", "pos": [2, 1, 1], "block": {"id": "minecraft:kelp_plant"} }, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 1, 1], "is": {"id": "minecraft:kelp_plant"} }, 
+                { "pos": [3, 1, 1], "is": {"id": "minecraft:stone"     } }  
+            ]
+        }, 
+        { "at": 5, "do": "remove", "pos": [3, 1, 1] }, 
+        {
+            "at": 12, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 1, 1], "is": {"id": "minecraft:kelp_plant"            } }, 
+                { "pos": [3, 1, 1], "is": {"id": "minecraft:water"     , "level": 1} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
