@@ -1,0 +1,62 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "lava_spread_tick_delay", 
+    "description": "In the overworld lava spreads slowly: the neighbour of a freshly placed source is still air after 15 ticks (the Nether would already have flowed at 10), the third block is still absent at tick 70, and the trail reaches level 6 by tick 130.", 
+    "tags": ["fluids", "lava", "flow", "tick-delay", "timing"], 
+    "minecraftIds": ["minecraft:lava"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [6, 3, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [6, 0, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 1, -1], [6, 1, -1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 1, 1], [6, 1, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "place", "pos": [-1, 1, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 0, "do": "tp", "entity_alias": "player", "pos": [5.5, 1, 0.5] }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:lava", "level": 0} }, 
+        {
+            "at": 15, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:air"} }
+            ]
+        }, 
+        {
+            "at": 70, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:lava", "level": 2} }, 
+                { "pos": [3, 1, 0], "is": {"id": "minecraft:air"             } }  
+            ]
+        }, 
+        {
+            "at": 130, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:lava", "level": 4} }, 
+                { "pos": [3, 1, 0], "is": {"id": "minecraft:lava", "level": 6} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

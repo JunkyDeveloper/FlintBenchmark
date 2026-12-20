@@ -1,0 +1,77 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "lava_horizontal_spread_levels", 
+    "description": "A lava source in a walled room on a flat floor spreads in all four directions and drops two fluid amounts per block, giving levels 2, 4 and 6 and nothing at distance 4 or beyond.", 
+    "tags": ["fluids", "lava", "flow", "spread", "level"], 
+    "minecraftIds": ["minecraft:lava"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-5, 0, -5], [5, 3, 5] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-5, 0, -5], [5, 0, 5] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-5, 1, -5], [5, 1, -5] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-5, 1, 5], [5, 1, 5] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-5, 1, -5], [-5, 1, 5] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [5, 1, -5], [5, 1, 5] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "tp", "entity_alias": "player", "pos": [4.5, 1, 4.5] }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:lava", "level": 0} }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:air"} }, 
+                { "pos": [0, 1, 1], "is": {"id": "minecraft:air"} }  
+            ]
+        }, 
+        {
+            "at": 130, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [ 0, 1,  0], "is": {"id": "minecraft:lava", "level": 0} }, 
+                { "pos": [ 1, 1,  0], "is": {"id": "minecraft:lava", "level": 2} }, 
+                { "pos": [-1, 1,  0], "is": {"id": "minecraft:lava", "level": 2} }, 
+                { "pos": [ 0, 1,  1], "is": {"id": "minecraft:lava", "level": 2} }, 
+                { "pos": [ 0, 1, -1], "is": {"id": "minecraft:lava", "level": 2} }, 
+                { "pos": [ 2, 1,  0], "is": {"id": "minecraft:lava", "level": 4} }, 
+                { "pos": [ 1, 1,  1], "is": {"id": "minecraft:lava", "level": 4} }, 
+                { "pos": [ 3, 1,  0], "is": {"id": "minecraft:lava", "level": 6} }, 
+                { "pos": [ 0, 1, -3], "is": {"id": "minecraft:lava", "level": 6} }, 
+                { "pos": [ 2, 1,  1], "is": {"id": "minecraft:lava", "level": 6} }, 
+                { "pos": [ 4, 1,  0], "is": {"id": "minecraft:air"             } }, 
+                { "pos": [ 2, 1,  2], "is": {"id": "minecraft:air"             } }, 
+                { "pos": [ 1, 1,  3], "is": {"id": "minecraft:air"             } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

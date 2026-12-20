@@ -1,0 +1,90 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "lava_falling_column", 
+    "description": "A lava source in mid-air first only drops a falling lava column (level 8) one block every 30 ticks. Lava cannot replace lava below it, so once the column block exists the source also spreads sideways at level 2, and that sideways block falls as its own column. The lowest block spreads sideways at level 2 once it lands on the floor.", 
+    "tags": ["fluids", "lava", "flow", "falling", "tick-delay"], 
+    "minecraftIds": ["minecraft:lava"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-2, 0, -2], [2, 5, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-2, 0, -2], [2, 0, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-2, 1, -2], [2, 1, -2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-2, 1, 2], [2, 1, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-2, 1, -2], [-2, 1, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [2, 1, -2], [2, 1, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "tp", "entity_alias": "player", "pos": [2.5, 2, 2.5] }, 
+        { "at": 1, "do": "place", "pos": [0, 4, 0], "block": {"id": "minecraft:lava", "level": 0} }, 
+        {
+            "at": 34, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 4, 0], "is": {"id": "minecraft:lava", "level": 0} }, 
+                { "pos": [0, 3, 0], "is": {"id": "minecraft:lava", "level": 8} }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:air"             } }, 
+                { "pos": [1, 4, 0], "is": {"id": "minecraft:air"             } }  
+            ]
+        }, 
+        {
+            "at": 64, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:lava", "level": 8} }, 
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:air"             } }  
+            ]
+        }, 
+        {
+            "at": 94, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:lava", "level": 8} }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:air"             } }  
+            ]
+        }, 
+        {
+            "at": 136, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [ 1, 1,  0], "is": {"id": "minecraft:lava", "level": 2} }, 
+                { "pos": [-1, 1,  0], "is": {"id": "minecraft:lava", "level": 2} }, 
+                { "pos": [ 0, 1,  1], "is": {"id": "minecraft:lava", "level": 2} }, 
+                { "pos": [ 0, 1, -1], "is": {"id": "minecraft:lava", "level": 2} }, 
+                { "pos": [ 0, 4,  0], "is": {"id": "minecraft:lava", "level": 0} }, 
+                { "pos": [ 1, 4,  0], "is": {"id": "minecraft:lava", "level": 2} }, 
+                { "pos": [ 1, 3,  0], "is": {"id": "minecraft:lava", "level": 8} }, 
+                { "pos": [ 1, 2,  0], "is": {"id": "minecraft:lava", "level": 8} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

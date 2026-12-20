@@ -1,0 +1,85 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "lava_flowing_next_to_water_becomes_cobblestone", 
+    "description": "Flowing lava (not a source) turns into cobblestone as soon as water appears on its east side, its north side or directly above it.", 
+    "tags": ["fluids", "lava", "water", "cobblestone", "block-conversion"], 
+    "minecraftIds": ["minecraft:lava", "minecraft:water", "minecraft:cobblestone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-2, 0, -1], [2, 3, 9] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-2, 0, -1], [2, 0, 9] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-2, 1, -1], [2, 2, -1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-2, 1, 9], [2, 2, 9] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-2, 1, -1], [-2, 2, 9] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [2, 1, -1], [2, 2, 9] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "tp", "entity_alias": "player", "pos": [2.5, 3, 4.5] }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 1], "block": {"id": "minecraft:lava", "level": 4} }, 
+                { "pos": [0, 1, 4], "block": {"id": "minecraft:lava", "level": 4} }, 
+                { "pos": [0, 1, 8], "block": {"id": "minecraft:lava", "level": 4} }  
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 1], "is": {"id": "minecraft:lava", "level": 4} }, 
+                { "pos": [0, 1, 4], "is": {"id": "minecraft:lava", "level": 4} }, 
+                { "pos": [0, 1, 8], "is": {"id": "minecraft:lava", "level": 4} }  
+            ]
+        }, 
+        {
+            "at": 3, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [1, 1, 1], "block": {"id": "minecraft:water", "level": 0} }, 
+                { "pos": [0, 2, 4], "block": {"id": "minecraft:water", "level": 0} }, 
+                { "pos": [0, 1, 7], "block": {"id": "minecraft:water", "level": 0} }  
+            ]
+        }, 
+        {
+            "at": 6, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 1], "is": {"id": "minecraft:cobblestone"} }, 
+                { "pos": [0, 1, 4], "is": {"id": "minecraft:cobblestone"} }, 
+                { "pos": [0, 1, 8], "is": {"id": "minecraft:cobblestone"} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
