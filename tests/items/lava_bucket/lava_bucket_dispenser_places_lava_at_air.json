@@ -1,0 +1,57 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "lava_bucket_dispenser_places_lava_at_air", 
+    "description": "A powered dispenser holding a lava bucket and facing air places a lava source in front of it and is left holding an empty bucket.", 
+    "tags": ["item", "lava-bucket", "dispenser"], 
+    "minecraftIds": ["minecraft:lava_bucket", "minecraft:dispenser", "minecraft:lava", "minecraft:redstone_block"], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [1, 3, 3] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [1, 0, 3] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 2], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [1, 2, 2], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [-1, 2, 2], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [0, 2, 3], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [0, 2, 2], "block": {"id": "minecraft:air"} }, 
+                {
+                    "pos": [0, 2, 1], 
+                    "block": {
+                        "id": "minecraft:dispenser", 
+                        "facing": "south", 
+                        "nbt": {"Items": "[{Slot: 0b, count: 1, id: \"minecraft:lava_bucket\"}]"}
+                    }
+                }, 
+                { "pos": [0, 3, 1], "block": {"id": "minecraft:redstone_block"} }
+            ]
+        }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 2], "is": {"id": "minecraft:lava", "level": 0} }, 
+                {
+                    "pos": [0, 2, 1], 
+                    "is": {
+                        "id": "minecraft:dispenser", 
+                        "nbt": {"Items[0].id": "minecraft:bucket", "Items[0].count": 1}
+                    }
+                }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
