@@ -1,0 +1,49 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "ladder_top_of_ladder_stacks", 
+    "description": "Using a ladder on the top face of an existing ladder places a second ladder above it with the same facing, attached to the wall block above the first support.", 
+    "tags": ["decoration", "ladder", "placement", "block-state", "player"], 
+    "minecraftIds": ["minecraft:ladder", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [4, 4, 1] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:ladder", "count": 1} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [4, 4, 1] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:stone"                   } }, 
+                { "pos": [0, 2, 0], "block": {"id": "minecraft:stone"                   } }, 
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:ladder", "facing": "east"} }  
+            ]
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [3.5, 3, 0.5], "rot": [90, 47.5] }, 
+        {"at": 1, "do": "interact"}, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:ladder", "facing": "east"}                    }, 
+                { "pos": [1, 2, 0], "is": {"id": "minecraft:ladder", "facing": "east"}                    }, 
+                {                   "is": {"id": "minecraft:air", "count": 0}         , "slot": "hotbar1" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

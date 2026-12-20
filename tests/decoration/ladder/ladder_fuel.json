@@ -1,0 +1,48 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "ladder_fuel", 
+    "description": "A ladder burns as furnace fuel and lights the furnace, while a non-fuel item in the fuel slot leaves it unlit.", 
+    "tags": ["decoration", "ladder", "fuel", "furnace", "item"], 
+    "minecraftIds": ["minecraft:ladder", "minecraft:furnace", "minecraft:cobblestone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [1, 0, 0] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place", 
+            "pos": [0, 0, 0], 
+            "block": {
+                "id": "minecraft:furnace", 
+                "nbt": {
+                    "Items": "[{Slot: 0b, id: \"minecraft:raw_iron\", count: 1}, {Slot: 1b, id: \"minecraft:ladder\", count: 1}]"
+                }
+            }
+        }, 
+        {
+            "at": 0, 
+            "do": "place", 
+            "pos": [1, 0, 0], 
+            "block": {
+                "id": "minecraft:furnace", 
+                "nbt": {
+                    "Items": "[{Slot: 0b, id: \"minecraft:raw_iron\", count: 1}, {Slot: 1b, id: \"minecraft:cobblestone\", count: 1}]"
+                }
+            }
+        }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:furnace", "lit": true } }, 
+                { "pos": [1, 0, 0], "is": {"id": "minecraft:furnace", "lit": false} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
