@@ -1,0 +1,88 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "kelp_plant_converts_to_head_when_solid_above", 
+    "description": "A kelp plant whose kelp head above is replaced by a stone block turns into a kelp head with an age from 0 to 24.", 
+    "tags": ["vegetation", "kelp", "kelp-plant", "neighbor-update", "water"], 
+    "minecraftIds": ["minecraft:kelp", "minecraft:kelp_plant", "minecraft:stone", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [5, 5, 2] ]
+        }, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 0
+            }
+        }, 
+        "player": {"game_mode": "Survival"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [5, 5, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [2.5, 6, -0.5] }, 
+        {
+            "at": 1, 
+            "do": "fill", 
+            "region": [ [2, 2, 1], [2, 4, 1] ], 
+            "with": {"id": "minecraft:water"}
+        }, 
+        { "at": 2, "do": "place", "pos": [2, 2, 1], "block": {"id": "minecraft:kelp", "age": 3} }, 
+        { "at": 3, "do": "place", "pos": [2, 1, 1], "block": {"id": "minecraft:kelp_plant"} }, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 1, 1], "is": {"id": "minecraft:kelp_plant"          } }, 
+                { "pos": [2, 2, 1], "is": {"id": "minecraft:kelp"      , "age": 3} }  
+            ]
+        }, 
+        { "at": 5, "do": "place", "pos": [2, 2, 1], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 7, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [2, 1, 1], 
+                    "is": [
+                        {"id": "minecraft:kelp", "age":  0}, 
+                        {"id": "minecraft:kelp", "age":  1}, 
+                        {"id": "minecraft:kelp", "age":  2}, 
+                        {"id": "minecraft:kelp", "age":  3}, 
+                        {"id": "minecraft:kelp", "age":  4}, 
+                        {"id": "minecraft:kelp", "age":  5}, 
+                        {"id": "minecraft:kelp", "age":  6}, 
+                        {"id": "minecraft:kelp", "age":  7}, 
+                        {"id": "minecraft:kelp", "age":  8}, 
+                        {"id": "minecraft:kelp", "age":  9}, 
+                        {"id": "minecraft:kelp", "age": 10}, 
+                        {"id": "minecraft:kelp", "age": 11}, 
+                        {"id": "minecraft:kelp", "age": 12}, 
+                        {"id": "minecraft:kelp", "age": 13}, 
+                        {"id": "minecraft:kelp", "age": 14}, 
+                        {"id": "minecraft:kelp", "age": 15}, 
+                        {"id": "minecraft:kelp", "age": 16}, 
+                        {"id": "minecraft:kelp", "age": 17}, 
+                        {"id": "minecraft:kelp", "age": 18}, 
+                        {"id": "minecraft:kelp", "age": 19}, 
+                        {"id": "minecraft:kelp", "age": 20}, 
+                        {"id": "minecraft:kelp", "age": 21}, 
+                        {"id": "minecraft:kelp", "age": 22}, 
+                        {"id": "minecraft:kelp", "age": 23}, 
+                        {"id": "minecraft:kelp", "age": 24}  
+                    ]
+                }, 
+                { "pos": [2, 2, 1], "is": {"id": "minecraft:stone"} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

@@ -1,0 +1,71 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "kelp_plant_breaks_on_magma_block", 
+    "description": "A kelp plant whose supporting block becomes a magma block (tag cannot_support_kelp) breaks together with its kelp head, while a stack on cobblestone stays intact.", 
+    "tags": ["vegetation", "kelp", "kelp-plant", "support", "magma", "neighbor-update"], 
+    "minecraftIds": [
+        "minecraft:kelp"       , "minecraft:kelp_plant" , "minecraft:magma_block", "minecraft:cobblestone", 
+        "minecraft:stone"      , "minecraft:water"      
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [5, 5, 2] ]
+        }, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 0
+            }
+        }, 
+        "player": {"game_mode": "Survival"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [5, 5, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [2.5, 6, -0.5] }, 
+        {
+            "at": 1, 
+            "do": "fill", 
+            "region": [ [0, 2, 1], [4, 4, 1] ], 
+            "with": {"id": "minecraft:water"}
+        }, 
+        { "at": 2, "do": "place", "pos": [0, 2, 1], "block": {"id": "minecraft:kelp", "age": 3} }, 
+        { "at": 2, "do": "place", "pos": [4, 2, 1], "block": {"id": "minecraft:kelp", "age": 3} }, 
+        { "at": 3, "do": "place", "pos": [0, 1, 1], "block": {"id": "minecraft:kelp_plant"} }, 
+        { "at": 3, "do": "place", "pos": [4, 1, 1], "block": {"id": "minecraft:kelp_plant"} }, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 1], "is": {"id": "minecraft:kelp_plant"          } }, 
+                { "pos": [0, 2, 1], "is": {"id": "minecraft:kelp"      , "age": 3} }, 
+                { "pos": [4, 1, 1], "is": {"id": "minecraft:kelp_plant"          } }, 
+                { "pos": [4, 2, 1], "is": {"id": "minecraft:kelp"      , "age": 3} }  
+            ]
+        }, 
+        { "at": 5, "do": "place", "pos": [0, 0, 1], "block": {"id": "minecraft:magma_block"} }, 
+        { "at": 5, "do": "place", "pos": [4, 0, 1], "block": {"id": "minecraft:cobblestone"} }, 
+        {
+            "at": 12, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 0, 1], "is": {"id": "minecraft:magma_block"          } }, 
+                { "pos": [0, 1, 1], "is": {"id": "minecraft:water"                } }, 
+                { "pos": [0, 2, 1], "is": {"id": "minecraft:water"                } }, 
+                { "pos": [4, 0, 1], "is": {"id": "minecraft:cobblestone"          } }, 
+                { "pos": [4, 1, 1], "is": {"id": "minecraft:kelp_plant"           } }, 
+                { "pos": [4, 2, 1], "is": {"id": "minecraft:kelp"       , "age": 3} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
