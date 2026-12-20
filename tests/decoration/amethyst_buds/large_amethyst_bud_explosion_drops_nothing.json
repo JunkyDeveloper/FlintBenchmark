@@ -1,0 +1,50 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "large_amethyst_bud_explosion_drops_nothing", 
+    "description": "A large amethyst bud destroyed by a TNT explosion drops no item, because its loot table only drops it with silk touch (unlike an amethyst cluster, which would drop shards).", 
+    "tags": ["decoration", "amethyst-bud", "explosion", "drops", "item"], 
+    "minecraftIds": ["minecraft:large_amethyst_bud", "minecraft:obsidian", "minecraft:tnt", "minecraft:item"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-2, 0, -2], [3, 3, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-2, 0, -2], [3, 0, 2] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:large_amethyst_bud", "facing": "up"} }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:large_amethyst_bud", "facing": "up"}                  }, 
+                {                   "is": "minecraft:item"                                      , "exists": false }  
+            ]
+        }, 
+        {
+            "at": 3, 
+            "do": "summon", 
+            "entity_alias": "tnt", 
+            "entity_type": "minecraft:tnt", 
+            "pos": [1.5, 1, 0.5], 
+            "nbt": {"fuse": "1s"}
+        }, 
+        {
+            "at": 40, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:air"}                       }, 
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:obsidian"}                  }, 
+                {                   "is": "minecraft:item"            , "exists": false }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
