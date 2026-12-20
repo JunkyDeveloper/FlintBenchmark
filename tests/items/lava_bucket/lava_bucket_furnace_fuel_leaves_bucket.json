@@ -1,0 +1,42 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "lava_bucket_furnace_fuel_leaves_bucket", 
+    "description": "A furnace with a smeltable item and a lava bucket in the fuel slot lights up and leaves an empty bucket in the fuel slot.", 
+    "tags": ["item", "lava-bucket", "furnace", "fuel"], 
+    "minecraftIds": ["minecraft:lava_bucket", "minecraft:furnace", "minecraft:cobblestone", "minecraft:bucket"], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [0, 1, 0] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place", 
+            "pos": [0, 1, 0], 
+            "block": {
+                "id": "minecraft:furnace", 
+                "nbt": {
+                    "Items": "[{Slot: 0b, count: 8, id: \"minecraft:cobblestone\"}, {Slot: 1b, count: 1, id: \"minecraft:lava_bucket\"}]"
+                }
+            }
+        }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 1, 0], 
+                    "is": {
+                        "id": "minecraft:furnace", 
+                        "lit": true, 
+                        "nbt": {"Items[1].Slot": "1b", "Items[1].id": "minecraft:bucket", "Items[1].count": 1}
+                    }
+                }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

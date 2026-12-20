@@ -1,0 +1,37 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "lava_bucket_adventure_places_nothing", 
+    "description": "An adventure-mode player using a lava bucket on the floor places no lava and keeps the lava bucket.", 
+    "tags": ["item", "lava-bucket", "bucket", "lava", "player", "adventure"], 
+    "minecraftIds": ["minecraft:lava_bucket", "minecraft:lava", "minecraft:bucket"], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [1, 4, 3] ]
+        }, 
+        "player": {
+            "game_mode": "Adventure", 
+            "inventory": { "hotbar1": {"id": "minecraft:lava_bucket", "count": 1} }
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [1, 0, 3] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        { "at": 0, "do": "tp", "entity_alias": "player", "pos": [0.5, 1, 0.5], "rot": [0, 50] }, 
+        {"at": 1, "do": "interact"}, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 1], "is": {"id": "minecraft:air"                    }                    }, 
+                {                   "is": {"id": "minecraft:lava_bucket", "count": 1}, "slot": "hotbar1" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
