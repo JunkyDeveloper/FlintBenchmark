@@ -1,0 +1,64 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "kelp_tip_converts_to_plant", 
+    "description": "Placing kelp on top of an existing kelp tip turns the lower tip into kelp_plant and the newly placed block becomes the kelp tip.", 
+    "tags": ["vegetation", "kelp", "kelp-plant", "placement", "neighbor-update", "player"], 
+    "minecraftIds": ["minecraft:kelp", "minecraft:kelp_plant", "minecraft:water", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [1, 5, 1] ]
+        }, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 0
+            }
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:kelp", "count": 2} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [1, 5, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [0, 5, 0] ], 
+            "with": {"id": "minecraft:water"}
+        }, 
+        { "at": 2, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:kelp", "age": 3} }, 
+        { "at": 3, "do": "tp", "entity_alias": "player", "pos": [0.5, 3, 0.5], "rot": [0, 90] }, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:kelp" , "age": 3} }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:water"          } }  
+            ]
+        }, 
+        {"at": 4, "do": "interact"}, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:kelp_plant"            }                    }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:kelp"                  }                    }, 
+                { "pos": [0, 3, 0], "is": {"id": "minecraft:water"                 }                    }, 
+                {                   "is": {"id": "minecraft:kelp"      , "count": 1}, "slot": "hotbar1" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

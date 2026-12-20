@@ -1,0 +1,80 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "kelp_bonemeal_blocked_above", 
+    "description": "Bone meal on a kelp tip does nothing and is kept when the block above the tip is air or cobweb, because kelp only grows into water.", 
+    "tags": ["vegetation", "kelp", "bone-meal", "growth", "player"], 
+    "minecraftIds": ["minecraft:kelp", "minecraft:bone_meal", "minecraft:cobweb", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [5, 5, 1] ]
+        }, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 0
+            }
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:bone_meal", "count": 3} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [5, 5, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "fill", 
+            "region": [ [0, 2, 0], [0, 5, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 1, 
+            "do": "fill", 
+            "region": [ [4, 2, 0], [4, 5, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 2, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:kelp"  , "age": 5} }, 
+                { "pos": [4, 1, 0], "block": {"id": "minecraft:kelp"  , "age": 5} }, 
+                { "pos": [4, 2, 0], "block": {"id": "minecraft:cobweb"          } }  
+            ]
+        }, 
+        { "at": 3, "do": "tp", "entity_alias": "player", "pos": [0.5, 3, 0.5], "rot": [0, 90] }, 
+        {"at": 4, "do": "interact"}, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:kelp"     , "age": 5            }                    }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:air"                            }                    }, 
+                {                   "is": {"id": "minecraft:bone_meal",           "count": 3}, "slot": "hotbar1" }  
+            ]
+        }, 
+        { "at": 6, "do": "tp", "entity_alias": "player", "pos": [4.5, 3, 0.5], "rot": [0, 90] }, 
+        {"at": 7, "do": "interact"}, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [4, 1, 0], "is": {"id": "minecraft:kelp"     , "age": 5            }                    }, 
+                { "pos": [4, 2, 0], "is": {"id": "minecraft:cobweb"                         }                    }, 
+                {                   "is": {"id": "minecraft:bone_meal",           "count": 3}, "slot": "hotbar1" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

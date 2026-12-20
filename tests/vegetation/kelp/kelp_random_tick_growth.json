@@ -1,0 +1,64 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "kelp_random_tick_growth", 
+    "description": "With a very high random tick speed a kelp tip at age 24 grows one block into the water above it, the new tip being at the maximum age 25, and then growth stops; a kelp tip already at age 25 never grows.", 
+    "tags": ["vegetation", "kelp", "random-tick", "growth", "age"], 
+    "minecraftIds": ["minecraft:kelp", "minecraft:kelp_plant", "minecraft:water", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [5, 5, 1] ]
+        }, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 4096
+            }
+        }, 
+        "player": {"game_mode": "Survival"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [5, 5, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [0, 5, 0] ], 
+            "with": {"id": "minecraft:water"}
+        }, 
+        {
+            "at": 1, 
+            "do": "fill", 
+            "region": [ [4, 1, 0], [4, 5, 0] ], 
+            "with": {"id": "minecraft:water"}
+        }, 
+        {
+            "at": 2, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:kelp", "age": 24} }, 
+                { "pos": [4, 1, 0], "block": {"id": "minecraft:kelp", "age": 25} }  
+            ]
+        }, 
+        {
+            "at": 40, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:kelp_plant"           } }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:kelp"      , "age": 25} }, 
+                { "pos": [0, 3, 0], "is": {"id": "minecraft:water"                } }, 
+                { "pos": [4, 1, 0], "is": {"id": "minecraft:kelp"      , "age": 25} }, 
+                { "pos": [4, 2, 0], "is": {"id": "minecraft:water"                } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

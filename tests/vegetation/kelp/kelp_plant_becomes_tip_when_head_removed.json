@@ -1,0 +1,86 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "kelp_plant_becomes_tip_when_head_removed", 
+    "description": "Removing the top kelp tip of a column turns the kelp_plant block below it into a kelp tip; removing a middle block turns the block below it into a tip and breaks the unsupported block above.", 
+    "tags": ["vegetation", "kelp", "kelp-plant", "neighbor-update", "drops"], 
+    "minecraftIds": ["minecraft:kelp", "minecraft:kelp_plant", "minecraft:water", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [5, 5, 1] ]
+        }, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 0
+            }
+        }, 
+        "player": {"game_mode": "Survival"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [5, 5, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [0, 5, 0] ], 
+            "with": {"id": "minecraft:water"}
+        }, 
+        {
+            "at": 1, 
+            "do": "fill", 
+            "region": [ [4, 1, 0], [4, 5, 0] ], 
+            "with": {"id": "minecraft:water"}
+        }, 
+        { "at": 2, "do": "tp", "entity_alias": "player", "pos": [2.5, 8, 0.5] }, 
+        {
+            "at": 3, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 3, 0], "block": {"id": "minecraft:kelp"      , "age": 6} }, 
+                { "pos": [0, 2, 0], "block": {"id": "minecraft:kelp_plant"          } }, 
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:kelp_plant"          } }, 
+                { "pos": [4, 4, 0], "block": {"id": "minecraft:kelp"      , "age": 6} }, 
+                { "pos": [4, 3, 0], "block": {"id": "minecraft:kelp_plant"          } }, 
+                { "pos": [4, 2, 0], "block": {"id": "minecraft:kelp_plant"          } }, 
+                { "pos": [4, 1, 0], "block": {"id": "minecraft:kelp_plant"          } }  
+            ]
+        }, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 3, 0], "is": {"id": "minecraft:kelp"      , "age": 6} }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:kelp_plant"          } }, 
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:kelp_plant"          } }, 
+                { "pos": [4, 4, 0], "is": {"id": "minecraft:kelp"      , "age": 6} }, 
+                { "pos": [4, 3, 0], "is": {"id": "minecraft:kelp_plant"          } }, 
+                { "pos": [4, 2, 0], "is": {"id": "minecraft:kelp_plant"          } }, 
+                { "pos": [4, 1, 0], "is": {"id": "minecraft:kelp_plant"          } }  
+            ]
+        }, 
+        { "at": 4, "do": "remove", "pos": [0, 3, 0] }, 
+        { "at": 4, "do": "remove", "pos": [4, 2, 0] }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:kelp"}                   }, 
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:kelp_plant"}             }, 
+                { "pos": [4, 1, 0], "is": {"id": "minecraft:kelp"}                   }, 
+                { "pos": [4, 3, 0], "is": {"id": "minecraft:water"}                  }, 
+                { "pos": [4, 4, 0], "is": {"id": "minecraft:water"}                  }, 
+                {                   "is": "minecraft:item"              , "count": 2 }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
