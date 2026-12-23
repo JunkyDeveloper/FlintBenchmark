@@ -1,0 +1,62 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "observer_pulses_when_block_removed_in_front", 
+    "description": "Removing the block in front of a settled observer makes it pulse the same way as placing one.", 
+    "tags": ["redstone", "observer", "pulse", "update"], 
+    "minecraftIds": ["minecraft:observer", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-3, 0, -2], [3, 3, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-3, 0, -2], [3, 0, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "place", "pos": [1, 1, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:observer", "facing": "east"} }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:observer", "facing": "east", "powered": false} }
+            ]
+        }, 
+        { "at": 9, "do": "remove", "pos": [1, 1, 0] }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:observer", "powered": false} }
+            ]
+        }, 
+        {
+            "at": 11, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:observer", "powered": true} }
+            ]
+        }, 
+        {
+            "at": 12, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:observer", "powered": true} }
+            ]
+        }, 
+        {
+            "at": 13, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:observer", "powered": false} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

@@ -1,0 +1,50 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "observer_pushed_by_piston_keeps_facing", 
+    "description": "A piston pushes an observer one block forward and it keeps its facing direction.", 
+    "tags": ["redstone", "observer", "piston", "push-reaction"], 
+    "minecraftIds": ["minecraft:observer", "minecraft:piston", "minecraft:redstone_block", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-3, 0, -2], [4, 3, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-3, 0, -2], [3, 0, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place", 
+            "pos": [0, 1, 0], 
+            "block": {"id": "minecraft:piston", "facing": "east", "extended": false}
+        }, 
+        { "at": 1, "do": "place", "pos": [1, 1, 0], "block": {"id": "minecraft:observer", "facing": "north"} }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:piston"  , "extended": false                   } }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:observer",                    "facing": "north"} }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:air"                                           } }  
+            ]
+        }, 
+        { "at": 9, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 16, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:piston"     , "extended": true                   } }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:piston_head",                   "facing": "east" } }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:observer"   ,                   "facing": "north"} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

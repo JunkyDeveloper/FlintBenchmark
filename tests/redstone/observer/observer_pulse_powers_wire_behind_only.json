@@ -1,0 +1,53 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "observer_pulse_powers_wire_behind_only", 
+    "description": "While pulsing, an observer powers redstone wire behind it to 15 but not wire beside it, and the wire drops back to 0 afterwards.", 
+    "tags": ["redstone", "observer", "redstone-wire", "power"], 
+    "minecraftIds": ["minecraft:observer", "minecraft:redstone_wire", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-3, 0, -2], [3, 3, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-3, 0, -2], [3, 0, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "place", "pos": [-1, 1, 0], "block": {"id": "minecraft:redstone_wire"} }, 
+        { "at": 0, "do": "place", "pos": [0, 1, 1], "block": {"id": "minecraft:redstone_wire"} }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:observer", "facing": "east"} }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [-1, 1, 0], "is": {"id": "minecraft:redstone_wire", "power": 0} }, 
+                { "pos": [ 0, 1, 1], "is": {"id": "minecraft:redstone_wire", "power": 0} }  
+            ]
+        }, 
+        { "at": 9, "do": "place", "pos": [1, 1, 0], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 11, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [ 0, 1, 0], "is": {"id": "minecraft:observer"     , "powered": true             } }, 
+                { "pos": [-1, 1, 0], "is": {"id": "minecraft:redstone_wire",                  "power": 15} }, 
+                { "pos": [ 0, 1, 1], "is": {"id": "minecraft:redstone_wire",                  "power":  0} }  
+            ]
+        }, 
+        {
+            "at": 14, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [ 0, 1, 0], "is": {"id": "minecraft:observer"     , "powered": false            } }, 
+                { "pos": [-1, 1, 0], "is": {"id": "minecraft:redstone_wire",                   "power": 0} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

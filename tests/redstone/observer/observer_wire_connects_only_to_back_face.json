@@ -1,0 +1,38 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "observer_wire_connects_only_to_back_face", 
+    "description": "Redstone wire connects toward an observer's back face but not toward its sides or front.", 
+    "tags": ["redstone", "observer", "redstone-wire", "connection"], 
+    "minecraftIds": ["minecraft:observer", "minecraft:redstone_wire", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-3, 0, -2], [3, 3, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-3, 0, -2], [3, 0, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:observer", "facing": "east"} }, 
+        { "at": 1, "do": "place", "pos": [-1, 1, 0], "block": {"id": "minecraft:redstone_wire"} }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 1], "block": {"id": "minecraft:redstone_wire"} }, 
+        { "at": 1, "do": "place", "pos": [0, 1, -1], "block": {"id": "minecraft:redstone_wire"} }, 
+        { "at": 1, "do": "place", "pos": [2, 1, 0], "block": {"id": "minecraft:redstone_wire"} }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [-1, 1, 0], "is": {"id": "minecraft:redstone_wire", "east": "side"}  }, 
+                { "pos": [0, 1, 1] , "is": {"id": "minecraft:redstone_wire", "north": "none"} }, 
+                { "pos": [0, 1, -1], "is": {"id": "minecraft:redstone_wire", "south": "none"} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

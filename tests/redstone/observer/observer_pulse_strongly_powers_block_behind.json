@@ -1,0 +1,56 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "observer_pulse_strongly_powers_block_behind", 
+    "description": "While pulsing, an observer strongly powers the solid block behind it, which lights a redstone lamp on that block's far side.", 
+    "tags": ["redstone", "observer", "redstone-lamp", "strong-power"], 
+    "minecraftIds": ["minecraft:observer", "minecraft:redstone_lamp", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-3, 0, -2], [3, 3, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-3, 0, -2], [3, 0, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "place", "pos": [-2, 1, 0], "block": {"id": "minecraft:redstone_lamp", "lit": false} }, 
+        { "at": 0, "do": "place", "pos": [-1, 1, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:observer", "facing": "east"} }, 
+        {
+            "at": 12, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [-2, 1, 0], "is": {"id": "minecraft:redstone_lamp", "lit": false} }
+            ]
+        }, 
+        { "at": 13, "do": "place", "pos": [1, 1, 0], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 15, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [-2, 1, 0], "is": {"id": "minecraft:redstone_lamp", "lit": true} }
+            ]
+        }, 
+        {
+            "at": 16, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [-2, 1, 0], "is": {"id": "minecraft:redstone_lamp", "lit": true} }
+            ]
+        }, 
+        {
+            "at": 26, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [-2, 1, 0], "is": {"id": "minecraft:redstone_lamp", "lit": false} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
