@@ -1,0 +1,43 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "nether_wart_mature_stays_mature", 
+    "description": "Fully grown nether warts stay at age three and in place while random ticks keep running.", 
+    "tags": ["vegetation", "nether_wart", "growth", "random-tick", "mature"], 
+    "minecraftIds": ["minecraft:nether_wart", "minecraft:soul_sand", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [1, 3, 1] ]
+        }, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 200
+            }
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [1, 3, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 4, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:air"} }, 
+        { "at": 4, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:soul_sand"} }, 
+        { "at": 4, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:nether_wart", "age": 3} }, 
+        { "at": 5, "do": "tp", "entity_alias": "player", "pos": [0.5, 4, 0.5] }, 
+        {
+            "at": [1000, 5000, 10000], 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:nether_wart", "age": 3} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

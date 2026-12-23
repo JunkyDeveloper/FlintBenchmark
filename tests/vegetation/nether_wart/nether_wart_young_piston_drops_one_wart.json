@@ -1,0 +1,60 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "nether_wart_young_piston_drops_one_wart", 
+    "description": "A piston pushing into an age-zero nether wart pops it and leaves exactly one item entity holding one nether wart; no item entities exist beforehand.", 
+    "tags": ["vegetation", "nether_wart", "drops", "piston"], 
+    "minecraftIds": [
+        "minecraft:nether_wart"   , "minecraft:soul_sand"     , "minecraft:piston"        , "minecraft:redstone_block", 
+        "minecraft:item"          
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [1, 4, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [1, 4, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 4, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [0, 4, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        { "at": 4, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:soul_sand"} }, 
+        { "at": 4, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:nether_wart", "age": 0} }, 
+        { "at": 4, "do": "place", "pos": [-1, 1, 0], "block": {"id": "minecraft:piston", "facing": "east"} }, 
+        { "at": 5, "do": "tp", "entity_alias": "player", "pos": [0.5, 12, 0.5] }, 
+        {
+            "at": 7, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:nether_wart", "age": 0}                  }, 
+                {                   "is": "minecraft:item"                         , "exists": false }  
+            ]
+        }, 
+        { "at": 8, "do": "place", "pos": [-1, 2, 0], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 16, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:piston_head"} }, 
+                {
+                    "is": "minecraft:item", 
+                    "exists": true, 
+                    "count": 1, 
+                    "Item.id": "minecraft:nether_wart", 
+                    "Item.count": 1
+                }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

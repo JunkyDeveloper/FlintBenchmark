@@ -1,0 +1,90 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "nether_wart_rejects_bonemeal", 
+    "description": "Bone meal used by a player on an age-zero nether wart does nothing and is not consumed, while the same bone meal used on young wheat grows it and is consumed, which proves the interaction reaches the target.", 
+    "tags": ["vegetation", "nether_wart", "bone-meal", "player"], 
+    "minecraftIds": [
+        "minecraft:nether_wart", "minecraft:soul_sand"  , "minecraft:bone_meal"  , "minecraft:wheat"      , 
+        "minecraft:farmland"   
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [3, 4, 1] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:bone_meal", "count": 4} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 0
+            }
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [3, 4, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 4, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [2, 4, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 4, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 0, 0], "block": {"id": "minecraft:soul_sand"                           } }, 
+                { "pos": [2, 0, 0], "block": {"id": "minecraft:farmland"   , "moisture": 7          } }, 
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:nether_wart",                "age": 0} }, 
+                { "pos": [2, 1, 0], "block": {"id": "minecraft:wheat"      ,                "age": 0} }  
+            ]
+        }, 
+        { "at": 5, "do": "tp", "entity_alias": "player", "pos": [0.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 6, "do": "interact"}, 
+        { "at": 6, "do": "tp", "entity_alias": "player", "pos": [1.5, 6, 0.5] }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:nether_wart", "age": 0            }                    }, 
+                {                   "is": {"id": "minecraft:bone_meal"  ,           "count": 4}, "slot": "hotbar1" }  
+            ]
+        }, 
+        { "at": 9, "do": "tp", "entity_alias": "player", "pos": [2.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 10, "do": "interact"}, 
+        { "at": 10, "do": "tp", "entity_alias": "player", "pos": [1.5, 6, 0.5] }, 
+        {
+            "at": 12, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:nether_wart", "age": 0} }, 
+                {
+                    "pos": [2, 1, 0], 
+                    "is": [
+                        {"id": "minecraft:wheat", "age": 1}, 
+                        {"id": "minecraft:wheat", "age": 2}, 
+                        {"id": "minecraft:wheat", "age": 3}, 
+                        {"id": "minecraft:wheat", "age": 4}, 
+                        {"id": "minecraft:wheat", "age": 5}, 
+                        {"id": "minecraft:wheat", "age": 6}, 
+                        {"id": "minecraft:wheat", "age": 7}  
+                    ]
+                }, 
+                { "slot": "hotbar1", "is": {"id": "minecraft:bone_meal", "count": 3} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
