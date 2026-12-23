@@ -1,0 +1,63 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "lilac_support_loss_drops_one", 
+    "description": "A lilac whose dirt is removed breaks both halves and drops exactly one lilac item, while a lilac on intact dirt is unaffected.", 
+    "tags": ["vegetation", "lilac", "tall-flower", "support", "neighbor-update", "drops"], 
+    "minecraftIds": ["minecraft:lilac", "minecraft:dirt"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [5, 4, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [5, 4, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [4, 3, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [4, 0, 0], "block": {"id": "minecraft:dirt"                  } }, 
+                { "pos": [4, 1, 0], "block": {"id": "minecraft:lilac", "half": "lower"} }, 
+                { "pos": [4, 2, 0], "block": {"id": "minecraft:lilac", "half": "upper"} }, 
+                { "pos": [0, 0, 0], "block": {"id": "minecraft:dirt"                  } }, 
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:lilac", "half": "lower"} }, 
+                { "pos": [0, 2, 0], "block": {"id": "minecraft:lilac", "half": "upper"} }  
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:lilac", "half": "lower"} }, 
+                { "pos": [4, 1, 0], "is": {"id": "minecraft:lilac", "half": "lower"} }  
+            ]
+        }, 
+        { "at": 3, "do": "remove", "pos": [4, 0, 0] }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [4, 0, 0], "is": {"id": "minecraft:air"} }                               , 
+                { "pos": [4, 1, 0], "is": {"id": "minecraft:air"} }                               , 
+                { "pos": [4, 2, 0], "is": {"id": "minecraft:air"} }                               , 
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:lilac", "half": "lower"} }            , 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:lilac", "half": "upper"} }            , 
+                {"is": "minecraft:item", "exists": true, "count": 1, "Item.id": "minecraft:lilac"}  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

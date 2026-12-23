@@ -1,0 +1,58 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "lilac_lower_half_removed_removes_upper", 
+    "description": "Removing the lower half of a lilac turns the upper half into air without dropping any item, because the upper half has no loot.", 
+    "tags": ["vegetation", "lilac", "tall-flower", "neighbor-update", "two-block"], 
+    "minecraftIds": ["minecraft:lilac", "minecraft:dirt"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [1, 4, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [1, 4, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [0, 3, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 0, 0], "block": {"id": "minecraft:dirt"                  } }, 
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:lilac", "half": "lower"} }, 
+                { "pos": [0, 2, 0], "block": {"id": "minecraft:lilac", "half": "upper"} }  
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:lilac", "half": "lower"} }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:lilac", "half": "upper"} }  
+            ]
+        }, 
+        { "at": 3, "do": "remove", "pos": [0, 1, 0] }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:air"}                   }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:air"}                   }, 
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:dirt"}                  }, 
+                {                   "is": "minecraft:item"        , "exists": false }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
