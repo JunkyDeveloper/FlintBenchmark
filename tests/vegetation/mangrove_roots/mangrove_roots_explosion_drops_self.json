@@ -1,0 +1,55 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "mangrove_roots_explosion_drops_self", 
+    "description": "Mangrove roots (blast resistance 0.7) destroyed by a TNT explosion drop exactly one mangrove roots item, as their loot table is dropSelf.", 
+    "tags": ["vegetation", "mangrove_roots", "explosion", "tnt", "drops"], 
+    "minecraftIds": ["minecraft:mangrove_roots", "minecraft:tnt", "minecraft:obsidian"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-3, 0, -3], [5, 4, 5] ]
+        }, 
+        "isolate": true
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-3, 0, -3], [5, 0, 5] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        {
+            "at": 0, 
+            "do": "place", 
+            "pos": [1, 1, 1], 
+            "block": {"id": "minecraft:mangrove_roots", "waterlogged": false}
+        }, 
+        {
+            "at": 1, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 1], "is": {"id": "minecraft:mangrove_roots"} }
+            ]
+        }, 
+        {
+            "at": 1, 
+            "do": "summon", 
+            "entity_alias": "tnt", 
+            "entity_type": "minecraft:tnt", 
+            "pos": [2.5, 1, 1.5], 
+            "nbt": {"fuse": "1s"}
+        }, 
+        {
+            "at": 40, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 1], "is": {"id": "minecraft:air"} }                        , 
+                { "pos": [1, 0, 1], "is": {"id": "minecraft:obsidian"} }                   , 
+                {"is": "minecraft:item", "count": 1, "Item.id": "minecraft:mangrove_roots"}  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

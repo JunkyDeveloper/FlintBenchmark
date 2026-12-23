@@ -1,0 +1,54 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "mangrove_roots_piston_push_removes_waterlogged", 
+    "description": "A piston pushes waterlogged mangrove roots one block along; when the moving block lands, PistonMovingBlockEntity clears waterlogged, so the roots arrive dry at the new position.", 
+    "tags": ["vegetation", "mangrove_roots", "piston", "push-reaction", "waterlogged"], 
+    "minecraftIds": [
+        "minecraft:mangrove_roots", "minecraft:piston"        , "minecraft:redstone_block", "minecraft:piston_head"   , 
+        "minecraft:stone"         
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, -1], [4, 3, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, -1], [4, 0, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 4, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:piston", "facing": "east", "extended": false} }, 
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:mangrove_roots", "waterlogged": true}         }  
+            ]
+        }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:piston", "facing": "east", "extended": false} }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:mangrove_roots", "waterlogged": true}         }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:air"}                                         }  
+            ]
+        }, 
+        { "at": 5, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 12, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:piston", "facing": "east", "extended": true} }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:piston_head", "facing": "east"}              }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:mangrove_roots", "waterlogged": false}       }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
