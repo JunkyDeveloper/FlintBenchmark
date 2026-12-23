@@ -1,0 +1,62 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "nether_sprouts_support_loss_drops_nothing", 
+    "description": "Nether sprouts whose support is replaced by netherrack or removed turn into air without dropping an item, because their loot table requires shears.", 
+    "tags": ["vegetation", "nether_sprouts", "support", "drops", "shears", "neighbor-update"], 
+    "minecraftIds": [
+        "minecraft:crimson_nylium", "minecraft:soul_soil"     , "minecraft:netherrack"    , "minecraft:nether_sprouts", 
+        "minecraft:item"          
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, -1], [12, 4, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, -1], [12, 2, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 4, 
+            "do": "fill", 
+            "region": [ [9, 1, 0], [10, 2, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 4, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [ 9, 0, 0], "block": {"id": "minecraft:crimson_nylium"} }, 
+                { "pos": [10, 0, 0], "block": {"id": "minecraft:soul_soil"     } }, 
+                { "pos": [ 9, 1, 0], "block": {"id": "minecraft:nether_sprouts"} }, 
+                { "pos": [10, 1, 0], "block": {"id": "minecraft:nether_sprouts"} }  
+            ]
+        }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [ 9, 1, 0], "is": {"id": "minecraft:nether_sprouts"} }, 
+                { "pos": [10, 1, 0], "is": {"id": "minecraft:nether_sprouts"} }  
+            ]
+        }, 
+        { "at": 5, "do": "place", "pos": [9, 0, 0], "block": {"id": "minecraft:netherrack"} }, 
+        { "at": 5, "do": "remove", "pos": [10, 0, 0] }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [ 9, 1, 0], "is": {"id": "minecraft:air"}                  }, 
+                { "pos": [10, 1, 0], "is": {"id": "minecraft:air"}                  }, 
+                {                    "is": "minecraft:item"       , "exists": false }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

@@ -1,0 +1,112 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "nether_sprouts_placement_on_supports", 
+    "description": "Nether sprouts items placed on every block of #supports_nether_sprouts (dirt, coarse dirt, rooted dirt, mud, muddy mangrove roots, moss block, pale moss block, grass block, podzol, mycelium, farmland, both nyliums, soul soil) create sprouts on each and consume all fourteen items.", 
+    "tags": ["vegetation", "nether_sprouts", "placement", "supports-nether-sprouts", "player"], 
+    "minecraftIds": [
+        "minecraft:nether_sprouts"      , "minecraft:dirt"                , "minecraft:coarse_dirt"         , 
+        "minecraft:rooted_dirt"         , "minecraft:mud"                 , "minecraft:muddy_mangrove_roots", 
+        "minecraft:moss_block"          , "minecraft:pale_moss_block"     , "minecraft:grass_block"         , 
+        "minecraft:podzol"              , "minecraft:mycelium"            , "minecraft:farmland"            , 
+        "minecraft:crimson_nylium"      , "minecraft:warped_nylium"       , "minecraft:soul_soil"           
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "world": { "gamerules": {"minecraft:random_tick_speed": 0} }, 
+        "cleanup": {
+            "region": [ [-1, 0, -1], [14, 4, 1] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:nether_sprouts", "count": 14} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [14, 4, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 4, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [13, 3, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 4, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [ 0, 0, 0], "block": {"id": "minecraft:dirt"                } }, 
+                { "pos": [ 1, 0, 0], "block": {"id": "minecraft:coarse_dirt"         } }, 
+                { "pos": [ 2, 0, 0], "block": {"id": "minecraft:rooted_dirt"         } }, 
+                { "pos": [ 3, 0, 0], "block": {"id": "minecraft:mud"                 } }, 
+                { "pos": [ 4, 0, 0], "block": {"id": "minecraft:muddy_mangrove_roots"} }, 
+                { "pos": [ 5, 0, 0], "block": {"id": "minecraft:moss_block"          } }, 
+                { "pos": [ 6, 0, 0], "block": {"id": "minecraft:pale_moss_block"     } }, 
+                { "pos": [ 7, 0, 0], "block": {"id": "minecraft:grass_block"         } }, 
+                { "pos": [ 8, 0, 0], "block": {"id": "minecraft:podzol"              } }, 
+                { "pos": [ 9, 0, 0], "block": {"id": "minecraft:mycelium"            } }, 
+                { "pos": [10, 0, 0], "block": {"id": "minecraft:farmland"            } }, 
+                { "pos": [11, 0, 0], "block": {"id": "minecraft:crimson_nylium"      } }, 
+                { "pos": [12, 0, 0], "block": {"id": "minecraft:warped_nylium"       } }, 
+                { "pos": [13, 0, 0], "block": {"id": "minecraft:soul_soil"           } }  
+            ]
+        }, 
+        { "at": 5, "do": "tp", "entity_alias": "player", "pos": [0.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 5, "do": "interact"}, 
+        { "at": 6, "do": "tp", "entity_alias": "player", "pos": [1.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 6, "do": "interact"}, 
+        { "at": 7, "do": "tp", "entity_alias": "player", "pos": [2.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 7, "do": "interact"}, 
+        { "at": 8, "do": "tp", "entity_alias": "player", "pos": [3.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 8, "do": "interact"}, 
+        { "at": 9, "do": "tp", "entity_alias": "player", "pos": [4.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 9, "do": "interact"}, 
+        { "at": 10, "do": "tp", "entity_alias": "player", "pos": [5.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 10, "do": "interact"}, 
+        { "at": 11, "do": "tp", "entity_alias": "player", "pos": [6.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 11, "do": "interact"}, 
+        { "at": 12, "do": "tp", "entity_alias": "player", "pos": [7.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 12, "do": "interact"}, 
+        { "at": 13, "do": "tp", "entity_alias": "player", "pos": [8.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 13, "do": "interact"}, 
+        { "at": 14, "do": "tp", "entity_alias": "player", "pos": [9.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 14, "do": "interact"}, 
+        { "at": 15, "do": "tp", "entity_alias": "player", "pos": [10.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 15, "do": "interact"}, 
+        { "at": 16, "do": "tp", "entity_alias": "player", "pos": [11.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 16, "do": "interact"}, 
+        { "at": 17, "do": "tp", "entity_alias": "player", "pos": [12.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 17, "do": "interact"}, 
+        { "at": 18, "do": "tp", "entity_alias": "player", "pos": [13.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 18, "do": "interact"}, 
+        { "at": 19, "do": "tp", "entity_alias": "player", "pos": [6.5, 6, 0.5] }, 
+        {
+            "at": 20, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [ 0, 1, 0], "is": {"id": "minecraft:nether_sprouts"}                    }, 
+                { "pos": [ 1, 1, 0], "is": {"id": "minecraft:nether_sprouts"}                    }, 
+                { "pos": [ 2, 1, 0], "is": {"id": "minecraft:nether_sprouts"}                    }, 
+                { "pos": [ 3, 1, 0], "is": {"id": "minecraft:nether_sprouts"}                    }, 
+                { "pos": [ 4, 1, 0], "is": {"id": "minecraft:nether_sprouts"}                    }, 
+                { "pos": [ 5, 1, 0], "is": {"id": "minecraft:nether_sprouts"}                    }, 
+                { "pos": [ 6, 1, 0], "is": {"id": "minecraft:nether_sprouts"}                    }, 
+                { "pos": [ 7, 1, 0], "is": {"id": "minecraft:nether_sprouts"}                    }, 
+                { "pos": [ 8, 1, 0], "is": {"id": "minecraft:nether_sprouts"}                    }, 
+                { "pos": [ 9, 1, 0], "is": {"id": "minecraft:nether_sprouts"}                    }, 
+                { "pos": [10, 1, 0], "is": {"id": "minecraft:nether_sprouts"}                    }, 
+                { "pos": [11, 1, 0], "is": {"id": "minecraft:nether_sprouts"}                    }, 
+                { "pos": [12, 1, 0], "is": {"id": "minecraft:nether_sprouts"}                    }, 
+                { "pos": [13, 1, 0], "is": {"id": "minecraft:nether_sprouts"}                    }, 
+                {                    "is": "empty"                           , "slot": "hotbar1" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
