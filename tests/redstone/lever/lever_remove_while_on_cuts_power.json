@@ -1,0 +1,52 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "lever_remove_while_on_cuts_power", 
+    "description": "Removing a switched-on lever updates its neighbours, so a lamp it powered directly and a lamp lit through the attached block both go dark.", 
+    "tags": ["redstone", "lever", "signal", "strong-power", "neighbor-update", "player"], 
+    "minecraftIds": ["minecraft:lever", "minecraft:redstone_lamp", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-2, 0, -3], [2, 4, 3] ]
+        }, 
+        "player": {"game_mode": "Survival"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 2, -1], "block": {"id": "minecraft:stone"} }, 
+                {
+                    "pos": [0, 2, 0], 
+                    "block": {"id": "minecraft:lever", "face": "wall", "facing": "south", "powered": false}
+                }, 
+                { "pos": [1, 2, 0], "block": {"id": "minecraft:redstone_lamp"} }, 
+                { "pos": [0, 2, -2], "block": {"id": "minecraft:redstone_lamp"} }
+            ]
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [0.5, 0.88, 2.5], "rot": [180, 0] }, 
+        {"at": 2, "do": "interact"}, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 2,  0], "is": {"id": "minecraft:redstone_lamp", "lit": true} }, 
+                { "pos": [0, 2, -2], "is": {"id": "minecraft:redstone_lamp", "lit": true} }  
+            ]
+        }, 
+        { "at": 6, "do": "remove", "pos": [0, 2, 0] }, 
+        {
+            "at": 12, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2,  0], "is": {"id": "minecraft:air"                        } }, 
+                { "pos": [1, 2,  0], "is": {"id": "minecraft:redstone_lamp", "lit": false} }, 
+                { "pos": [0, 2, -2], "is": {"id": "minecraft:redstone_lamp", "lit": false} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
