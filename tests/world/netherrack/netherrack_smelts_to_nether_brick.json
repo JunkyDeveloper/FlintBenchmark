@@ -1,0 +1,47 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "netherrack_smelts_to_nether_brick", 
+    "description": "A lit furnace holding netherrack smelts it into a nether brick in the output slot after the 200 tick cooking time.", 
+    "tags": ["world", "netherrack", "furnace", "smelting", "recipe"], 
+    "minecraftIds": ["minecraft:netherrack", "minecraft:furnace", "minecraft:nether_brick"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, -1, 0], [2, 0, 2] ]
+        }, 
+        "player": {"inventory": {}, "selected_hotbar": 1, "game_mode": "Survival"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, -1, 0], [2, -1, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "place", 
+            "pos": [0, 0, 0], 
+            "block": {
+                "id": "minecraft:furnace", 
+                "facing": "north", 
+                "lit": true, 
+                "nbt": {"lit_time_remaining": "400s", "Items": "[{Slot: 0b, id: \"minecraft:netherrack\", count: 1}]"}
+            }
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [1.5, 0, 1.5] }, 
+        {
+            "at": 215, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 0, 0], 
+                    "is": { "id": "minecraft:furnace", "nbt": {"Items[0].id": "minecraft:nether_brick"} }
+                }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
