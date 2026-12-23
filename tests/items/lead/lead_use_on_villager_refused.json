@@ -1,0 +1,41 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "minecraftIds": ["minecraft:lead", "minecraft:villager"], 
+    "name": "lead_use_on_villager_refused", 
+    "description": "Using a lead on a NoAI villager does nothing because villagers cannot be leashed: the stack keeps both leads and no lead item drops.", 
+    "tags": ["item", "lead", "entity", "villager"], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, -1, -1], [1, 3, 5] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:lead", "count": 2} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, -1, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 0, "do": "place", "pos": [0, -1, 2], "block": {"id": "minecraft:stone"} }, 
+        { "at": 0, "do": "tp", "entity_alias": "player", "pos": [0.5, 0, 0.5], "rot": [0, 20] }, 
+        {
+            "at": 0, 
+            "do": "summon", 
+            "entity_alias": "target", 
+            "entity_type": "minecraft:villager", 
+            "pos": [0.5, 0, 2.5], 
+            "NoAI": "1b"
+        }, 
+        {"at": 1, "do": "interact"}, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "slot": "hotbar1", "is": {"id": "minecraft:lead", "count": 2}                  }, 
+                {                    "is": "minecraft:item"                    , "exists": false }  
+            ]
+        }
+    ]
+}
+

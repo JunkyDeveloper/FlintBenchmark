@@ -1,0 +1,34 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "minecraftIds": ["minecraft:lead", "minecraft:stone", "minecraft:leash_knot"], 
+    "name": "lead_use_on_stone_top", 
+    "description": "Using a lead on the top of a stone block does nothing: the lead is kept, nothing is placed above the stone and no leash knot appears.", 
+    "tags": ["item", "lead", "block"], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, -1, -1], [1, 3, 5] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:lead", "count": 2} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, -1, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 0, "do": "tp", "entity_alias": "player", "pos": [0.5, 0, 0.5], "rot": [0, 90] }, 
+        {"at": 1, "do": "interact"}, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "slot": "hotbar1", "is": {"id": "minecraft:lead", "count": 2}                                     }, 
+                {                    "is": {"id": "minecraft:stone"}           , "pos": [0, -1, 0]                  }, 
+                {                    "is": {"id": "minecraft:air"}             , "pos": [0,  0, 0]                  }, 
+                {                    "is": "minecraft:leash_knot"              ,                    "exists": false }  
+            ]
+        }
+    ]
+}
+
