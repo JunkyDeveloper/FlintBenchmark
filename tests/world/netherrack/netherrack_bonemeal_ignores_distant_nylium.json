@@ -1,0 +1,43 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "netherrack_bonemeal_ignores_distant_nylium", 
+    "description": "Bone meal on netherrack does nothing when the nearest nylium is two blocks away, outside the 3x3x3 search cube, and the bone meal is kept.", 
+    "tags": ["world", "netherrack", "bone-meal", "nylium", "player"], 
+    "minecraftIds": ["minecraft:netherrack", "minecraft:crimson_nylium", "minecraft:bone_meal"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [2, 2, 0] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:bone_meal", "count": 1} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 0, 0], "block": {"id": "minecraft:netherrack"    } }, 
+                { "pos": [1, 0, 0], "block": {"id": "minecraft:netherrack"    } }, 
+                { "pos": [2, 0, 0], "block": {"id": "minecraft:crimson_nylium"} }  
+            ]
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [0.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 1, "do": "interact"}, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:netherrack"                }                    }, 
+                { "pos": [2, 0, 0], "is": {"id": "minecraft:crimson_nylium"            }                    }, 
+                {                   "is": {"id": "minecraft:bone_meal"     , "count": 1}, "slot": "hotbar1" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
