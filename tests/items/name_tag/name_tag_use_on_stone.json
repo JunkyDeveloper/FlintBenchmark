@@ -1,0 +1,38 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "minecraftIds": ["minecraft:name_tag", "minecraft:stone"], 
+    "name": "name_tag_use_on_stone", 
+    "description": "Using a named name tag on a stone block does nothing: NameTagItem only acts on living entities.", 
+    "tags": ["item", "name_tag", "block"], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [0, 3, 4] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:name_tag", "count": 1, "custom_name": "\"Bob\""} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [0, 0, 3] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "place", "pos": [0, 1, 2], "block": {"id": "minecraft:stone"} }, 
+        { "at": 0, "do": "tp", "entity_alias": "player", "pos": [0.5, 1, 0.5], "rot": [0, 0] }, 
+        {"at": 1, "do": "interact"}, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 2], "is": {"id": "minecraft:stone"               }                    }, 
+                {                   "is": {"id": "minecraft:name_tag", "count": 1}, "slot": "hotbar1" }  
+            ]
+        }
+    ]
+}
+
