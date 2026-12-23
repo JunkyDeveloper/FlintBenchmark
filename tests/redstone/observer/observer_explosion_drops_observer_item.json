@@ -1,0 +1,46 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "observer_explosion_drops_observer_item", 
+    "description": "A TNT explosion next to an observer destroys it and drops exactly one observer item, since the loot table drops the block itself without needing a tool.", 
+    "tags": ["redstone", "observer", "drops", "explosion"], 
+    "minecraftIds": ["minecraft:observer", "minecraft:obsidian", "minecraft:tnt"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-3, 0, -3], [3, 4, 3] ]
+        }, 
+        "isolate": true
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-3, 0, -3], [3, 0, 3] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:observer", "facing": "east"} }, 
+        {
+            "at": 8, 
+            "do": "summon", 
+            "entity_alias": "tnt", 
+            "entity_type": "minecraft:tnt", 
+            "pos": [1.5, 1, 0.5], 
+            "nbt": {"fuse": "1s"}
+        }, 
+        {
+            "at": 12, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:air"} }
+            ]
+        }, 
+        {
+            "at": 14, 
+            "do": "assert", 
+            "checks": [ {"is": "minecraft:item", "count": 1, "Item.id": "minecraft:observer"} ]
+        }
+    ], 
+    "breakpoints": []
+}
+

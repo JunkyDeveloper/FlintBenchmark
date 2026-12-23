@@ -1,0 +1,65 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "observer_ignores_changes_beside_and_behind", 
+    "description": "Placing blocks behind, beside, above and below an observer does not make it pulse; only the block in front counts.", 
+    "tags": ["redstone", "observer", "no-pulse", "update"], 
+    "minecraftIds": ["minecraft:observer", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-3, 0, -2], [3, 4, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-3, 0, -2], [3, 0, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 1, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:observer", "facing": "east"} }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:observer", "powered": false} }
+            ]
+        }, 
+        { "at": 9, "do": "place", "pos": [-1, 2, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 9, "do": "place", "pos": [0, 2, 1], "block": {"id": "minecraft:stone"} }, 
+        { "at": 9, "do": "place", "pos": [0, 2, -1], "block": {"id": "minecraft:stone"} }, 
+        { "at": 9, "do": "place", "pos": [0, 3, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 9, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:observer", "powered": false} }
+            ]
+        }, 
+        {
+            "at": 11, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:observer", "powered": false} }
+            ]
+        }, 
+        {
+            "at": 12, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:observer", "powered": false} }
+            ]
+        }, 
+        {
+            "at": 13, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:observer", "powered": false} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

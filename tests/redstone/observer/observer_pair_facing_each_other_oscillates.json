@@ -1,0 +1,82 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "observer_pair_facing_each_other_oscillates", 
+    "description": "Two observers facing each other keep re-triggering one another and pulse alternately with a six tick period.", 
+    "tags": ["redstone", "observer", "clock", "pulse"], 
+    "minecraftIds": ["minecraft:observer", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-3, 0, -2], [3, 3, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-3, 0, -2], [3, 0, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:observer", "facing": "east"} }, 
+        { "at": 1, "do": "place", "pos": [1, 1, 0], "block": {"id": "minecraft:observer", "facing": "west"} }, 
+        {
+            "at": 7, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:observer", "powered": false} }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:observer", "powered": true } }  
+            ]
+        }, 
+        {
+            "at": 9, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:observer", "powered": true } }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:observer", "powered": false} }  
+            ]
+        }, 
+        {
+            "at": 11, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:observer", "powered": false} }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:observer", "powered": false} }  
+            ]
+        }, 
+        {
+            "at": 13, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:observer", "powered": false} }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:observer", "powered": true } }  
+            ]
+        }, 
+        {
+            "at": 15, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:observer", "powered": true } }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:observer", "powered": false} }  
+            ]
+        }, 
+        {
+            "at": 19, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:observer", "powered": false} }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:observer", "powered": true } }  
+            ]
+        }, 
+        {
+            "at": 21, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:observer", "powered": true } }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:observer", "powered": false} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
