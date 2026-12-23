@@ -1,0 +1,63 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "note_block_tuning_activates_sculk_sensor", 
+    "description": "Tuning a note block with air above it sends a note_block_play vibration (frequency 10) that activates a nearby sculk sensor.", 
+    "tags": ["decoration", "note-block", "sculk-sensor", "vibration", "player"], 
+    "minecraftIds": ["minecraft:note_block", "minecraft:sculk_sensor", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, -1, 0], [5, 3, 0] ]
+        }, 
+        "player": {"selected_hotbar": 1, "game_mode": "Survival"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, -1, 0], [5, -1, 0] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:note_block"  } }, 
+                { "pos": [5, 0, 0], "block": {"id": "minecraft:sculk_sensor"} }  
+            ]
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [2.5, 0, 0.5], "rot": [90, 0] }, 
+        {
+            "at": 40, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [5, 0, 0], "is": {"id": "minecraft:sculk_sensor", "sculk_sensor_phase": "inactive"} }
+            ]
+        }, 
+        {"at": 41, "do": "interact"}, 
+        {
+            "at": 42, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:note_block", "note": 1} }
+            ]
+        }, 
+        {
+            "at": 50, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [5, 0, 0], 
+                    "is": {
+                        "id": "minecraft:sculk_sensor", 
+                        "sculk_sensor_phase": "active", 
+                        "nbt": {"last_vibration_frequency": 10}
+                    }
+                }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

@@ -1,0 +1,51 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "note_block_head_on_top_overrides_block_below", 
+    "description": "A mob head above a note block takes priority over the block below it: a zombie head gives zombie, a player head gives custom_head, and removing the head restores the instrument of the block below.", 
+    "tags": ["decoration", "note-block", "skull", "instrument", "block-state", "neighbor-update"], 
+    "minecraftIds": ["minecraft:note_block", "minecraft:stone", "minecraft:zombie_head", "minecraft:player_head"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [0, 3, 0] ]
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:note_block"} }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:note_block", "instrument": "basedrum"} }
+            ]
+        }, 
+        { "at": 3, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:zombie_head"} }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:note_block", "instrument": "zombie"} }
+            ]
+        }, 
+        { "at": 6, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:player_head"} }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:note_block", "instrument": "custom_head"} }
+            ]
+        }, 
+        { "at": 9, "do": "remove", "pos": [0, 2, 0] }, 
+        {
+            "at": 11, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:note_block", "instrument": "basedrum"} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

@@ -1,0 +1,28 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "note_block_on_top_of_note_block_is_bass", 
+    "description": "A note block takes the bass instrument when another note block is placed below it, because a note block's own base instrument is bass.", 
+    "tags": ["decoration", "note-block", "instrument", "block-state", "neighbor-update"], 
+    "minecraftIds": ["minecraft:note_block"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [0, 3, 0] ]
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:note_block"} }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:note_block"} }, 
+        {
+            "at": 3, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:note_block", "instrument": "bass"} }, 
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:note_block", "instrument": "harp"} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
