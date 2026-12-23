@@ -1,0 +1,57 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "leaf_litter_destroyed_by_piston", 
+    "description": "An extending piston destroys a leaf litter in front of it instead of pushing it, so the piston head takes its place and no leaf litter remains.", 
+    "tags": ["vegetation", "leaf_litter", "piston", "push-reaction", "redstone"], 
+    "minecraftIds": [
+        "minecraft:leaf_litter"   , "minecraft:piston"        , "minecraft:piston_head"   , "minecraft:redstone_block", 
+        "minecraft:stone"         
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [10, 3, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [10, 0, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "place", 
+            "pos": [8, 1, 0], 
+            "block": {"id": "minecraft:piston", "facing": "east", "extended": false}
+        }, 
+        {
+            "at": 0, 
+            "do": "place", 
+            "pos": [9, 1, 0], 
+            "block": {"id": "minecraft:leaf_litter", "segment_amount": 2, "facing": "north"}
+        }, 
+        {
+            "at": 1, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [8, 1, 0], "is": {"id": "minecraft:piston"     , "extended": false                     } }, 
+                { "pos": [9, 1, 0], "is": {"id": "minecraft:leaf_litter",                    "segment_amount": 2} }  
+            ]
+        }, 
+        { "at": 2, "do": "place", "pos": [8, 1, 1], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 12, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [ 8, 1, 0], "is": {"id": "minecraft:piston"     , "extended": true, "facing": "east"} }, 
+                { "pos": [ 9, 1, 0], "is": {"id": "minecraft:piston_head",                   "facing": "east"} }, 
+                { "pos": [10, 1, 0], "is": {"id": "minecraft:air"                                            } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

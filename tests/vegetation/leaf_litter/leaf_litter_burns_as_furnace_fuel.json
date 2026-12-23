@@ -1,0 +1,43 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "leaf_litter_burns_as_furnace_fuel", 
+    "description": "A leaf litter item in the fuel slot of a furnace with a smeltable input ignites the furnace and one item is consumed from the fuel stack.", 
+    "tags": ["vegetation", "leaf_litter", "furnace", "fuel", "block-entity"], 
+    "minecraftIds": ["minecraft:leaf_litter", "minecraft:furnace", "minecraft:cobblestone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [1, 2, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place", 
+            "pos": [0, 0, 0], 
+            "block": {
+                "id": "minecraft:furnace", 
+                "nbt": {
+                    "Items": "[{Slot: 0b, count: 4, id: \"minecraft:cobblestone\"}, {Slot: 1b, count: 2, id: \"minecraft:leaf_litter\"}]"
+                }
+            }
+        }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 0, 0], 
+                    "is": {
+                        "id": "minecraft:furnace", 
+                        "lit": "true", 
+                        "nbt": {"Items[1].id": "\"minecraft:leaf_litter\"", "Items[1].count": "1"}
+                    }
+                }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

@@ -1,0 +1,59 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "leaf_litter_support_loss_drops_segments", 
+    "description": "A leaf litter with three segments turns to air when the stone below it is removed and drops three leaf litter items.", 
+    "tags": ["vegetation", "leaf_litter", "support", "drops", "neighbor-update"], 
+    "minecraftIds": ["minecraft:leaf_litter", "minecraft:stone", "minecraft:item"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, -1, -1], [10, 3, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, -1, -1], [10, 3, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 4, 
+            "do": "fill", 
+            "region": [ [8, 1, 0], [8, 1, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 4, 
+            "do": "place", 
+            "pos": [8, 1, 0], 
+            "block": {"id": "minecraft:leaf_litter", "segment_amount": 3, "facing": "south"}
+        }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [8, 1, 0], "is": {"id": "minecraft:leaf_litter", "segment_amount": 3, "facing": "south"} }
+            ]
+        }, 
+        { "at": 6, "do": "remove", "pos": [8, 0, 0] }, 
+        {
+            "at": 9, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [8, 0, 0], "is": {"id": "minecraft:air"} }, 
+                { "pos": [8, 1, 0], "is": {"id": "minecraft:air"} }, 
+                {
+                    "is": "minecraft:item", 
+                    "exists": true, 
+                    "count": 1, 
+                    "Item.id": "minecraft:leaf_litter", 
+                    "Item.count": 3
+                }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

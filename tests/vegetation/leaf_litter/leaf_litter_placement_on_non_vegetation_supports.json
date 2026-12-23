@@ -1,0 +1,54 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "leaf_litter_placement_on_non_vegetation_supports", 
+    "description": "Leaf litter items used on glazed terracotta and glass place leaf litter, because only a sturdy top face is required rather than membership in the vegetation support tag.", 
+    "tags": ["vegetation", "leaf_litter", "placement", "support", "player"], 
+    "minecraftIds": [
+        "minecraft:leaf_litter"            , "minecraft:white_glazed_terracotta", "minecraft:glass"                  , 
+        "minecraft:stone"                  
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, -1, -1], [3, 4, 1] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:leaf_litter", "count": 2} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, -1, -1], [3, 4, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 4, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [2, 3, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        { "at": 4, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:white_glazed_terracotta"} }, 
+        { "at": 4, "do": "place", "pos": [1, 0, 0], "block": {"id": "minecraft:glass"} }, 
+        { "at": 5, "do": "tp", "entity_alias": "player", "pos": [0.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 5, "do": "interact"}, 
+        { "at": 6, "do": "tp", "entity_alias": "player", "pos": [1.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 6, "do": "interact"}, 
+        { "at": 7, "do": "tp", "entity_alias": "player", "pos": [0.5, 6, 0.5] }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:leaf_litter", "segment_amount": 1, "facing": "north"} }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:leaf_litter", "segment_amount": 1, "facing": "north"} }, 
+                {"is": "empty", "slot": "hotbar1"}                                                                   
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
