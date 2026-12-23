@@ -1,0 +1,51 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "magma_block_breaks_kelp_above", 
+    "description": "Kelp on stone under water is destroyed after the stone is replaced by a magma block, because magma is in the cannot_support_kelp tag (VanillaBlockTagsProvider.java:1159), which KelpBlock.canAttachTo reads at KelpBlock.java:40 and GrowingPlantBlock.canSurvive/tick (GrowingPlantBlock.java:43-58) uses to destroy the plant. The plant is gone and its position holds a drag=true bubble column instead (the freed water source sits on a block in enables_bubble_column_drag_down, VanillaBlockTagsProvider.java:1089, LiquidBlock.java:192).", 
+    "tags": ["world", "magma-block", "kelp", "tag", "support"], 
+    "minecraftIds": ["minecraft:magma_block", "minecraft:kelp", "minecraft:water", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [10, 3, 2] ]
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 0, "do": "tp", "entity_alias": "player", "pos": [0.5, 1, 0.5], "rot": [0, 0] }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [8, 1, 0], [10, 3, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [9, 1, 1], [9, 3, 1] ], 
+            "with": {"id": "minecraft:water", "level": 0}
+        }, 
+        { "at": 0, "do": "place", "pos": [9, 0, 1], "block": {"id": "minecraft:stone"} }, 
+        { "at": 1, "do": "place", "pos": [9, 1, 1], "block": {"id": "minecraft:kelp"} }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [9, 0, 1], "is": {"id": "minecraft:stone"} }, 
+                { "pos": [9, 1, 1], "is": {"id": "minecraft:kelp" } }  
+            ]
+        }, 
+        { "at": 6, "do": "place", "pos": [9, 0, 1], "block": {"id": "minecraft:magma_block"} }, 
+        {
+            "at": 30, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [9, 0, 1], "is": {"id": "minecraft:magma_block"                } }, 
+                { "pos": [9, 1, 1], "is": {"id": "minecraft:bubble_column", "drag": true} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

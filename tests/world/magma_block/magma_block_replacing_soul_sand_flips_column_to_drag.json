@@ -1,0 +1,50 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "magma_block_replacing_soul_sand_flips_column_to_drag", 
+    "description": "An upward bubble column (drag=false) over soul sand becomes drag=true after the soul sand is replaced by a magma block, because magma is in the enables_bubble_column_drag_down tag (VanillaBlockTagsProvider.java:1089) and BubbleColumnBlock.getColumnState picks the tag at BubbleColumnBlock.java:107-110.", 
+    "tags": ["world", "magma-block", "bubble-column", "tag"], 
+    "minecraftIds": [
+        "minecraft:magma_block"  , "minecraft:soul_sand"    , "minecraft:bubble_column", "minecraft:water"        , 
+        "minecraft:stone"        
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [1, 2, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [ 0, 0,  0], "block": {"id": "minecraft:soul_sand"} }, 
+                { "pos": [ 1, 1,  0], "block": {"id": "minecraft:stone"    } }, 
+                { "pos": [-1, 1,  0], "block": {"id": "minecraft:stone"    } }, 
+                { "pos": [ 0, 1,  1], "block": {"id": "minecraft:stone"    } }, 
+                { "pos": [ 0, 1, -1], "block": {"id": "minecraft:stone"    } }  
+            ]
+        }, 
+        { "at": 0, "do": "tp", "entity_alias": "player", "pos": [1.5, 2, 0.5], "rot": [0, 0] }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:water", "level": 0} }, 
+        {
+            "at": 40, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:bubble_column", "drag": false} }
+            ]
+        }, 
+        { "at": 41, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:magma_block"} }, 
+        {
+            "at": 80, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:magma_block"                } }, 
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:bubble_column", "drag": true} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

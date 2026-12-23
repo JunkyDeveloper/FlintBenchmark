@@ -1,0 +1,57 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "magma_block_tnt_drops_item", 
+    "description": "A magma block destroyed with no tool leaves exactly one magma block item, because its loot table is dropSelf (VanillaBlockLoot.java:397) and the table is not explosion-resistant (VanillaBlockLoot.java:64-80), so survivesExplosion applies (BlockLootSubProvider.java:118-124), with tnt_explosion_drop_decay false by default (GameRules.java:90). TNT is only the means to destroy the block (flint has no mining action); only the block's drop and the empty block position are asserted.", 
+    "tags": ["world", "magma-block", "drops", "loot"], 
+    "minecraftIds": ["minecraft:magma_block", "minecraft:obsidian", "minecraft:item"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [8, 3, 8] ]
+        }, 
+        "isolate": true
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [8, 0, 8] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        { "at": 0, "do": "place", "pos": [4, 1, 4], "block": {"id": "minecraft:magma_block"} }, 
+        { "at": 0, "do": "tp", "entity_alias": "player", "pos": [7.5, 1, 7.5], "rot": [0, 0] }, 
+        {
+            "at": 1, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [4, 1, 4], "is": {"id": "minecraft:magma_block"}                  }, 
+                {                   "is": "minecraft:item"               , "exists": false }  
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "summon", 
+            "entity_alias": "tnt", 
+            "entity_type": "minecraft:tnt", 
+            "pos": [5.5, 1, 4.5], 
+            "fuse": "1s"
+        }, 
+        {
+            "at": 20, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [4, 1, 4], "is": {"id": "minecraft:air"} }, 
+                {
+                    "is": "minecraft:item", 
+                    "exists": true, 
+                    "count": 1, 
+                    "Item.id": "minecraft:magma_block", 
+                    "Item.count": "1"
+                }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
