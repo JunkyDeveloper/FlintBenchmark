@@ -1,0 +1,77 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "nether_quartz_ore_blast_furnace_smelts", 
+    "description": "Nether quartz ore fed into a blast_furnace by a hopper is still cooking at tick 90 and has produced one quartz by tick 115.", 
+    "tags": ["nether-quartz-ore", "ore", "blast_furnace", "smelting", "block-entity", "hopper"], 
+    "minecraftIds": ["minecraft:nether_quartz_ore", "minecraft:blast_furnace", "minecraft:hopper", "minecraft:coal"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [1, 1, 0] ]
+        }, 
+        "player": {"game_mode": "Creative"}, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 0
+            }
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 0, 0], "block": {"id": "minecraft:blast_furnace"} }, 
+                {
+                    "pos": [0, 1, 0], 
+                    "block": {
+                        "id": "minecraft:hopper", 
+                        "facing": "down", 
+                        "nbt": {"Items": "[{Slot: 0b, count: 1, id: \"minecraft:nether_quartz_ore\"}]"}
+                    }
+                }, 
+                {
+                    "pos": [1, 0, 0], 
+                    "block": {
+                        "id": "minecraft:hopper", 
+                        "facing": "west", 
+                        "nbt": {"Items": "[{Slot: 0b, count: 1, id: \"minecraft:coal\"}]"}
+                    }
+                }
+            ]
+        }, 
+        {
+            "at": 90, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 0, 0], 
+                    "is": {
+                        "id": "minecraft:blast_furnace", 
+                        "lit": "true", 
+                        "nbt": {"Items[0].id": "\"minecraft:nether_quartz_ore\""}
+                    }
+                }
+            ]
+        }, 
+        {
+            "at": 115, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 0, 0], 
+                    "is": {
+                        "id": "minecraft:blast_furnace", 
+                        "nbt": {"Items[0].id": "\"minecraft:quartz\"", "Items[0].count": "1"}
+                    }
+                }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
