@@ -1,0 +1,54 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "lily_pad_destroyed_by_piston", 
+    "description": "An extending piston destroys a lily pad in front of it instead of pushing it, so the lily pad drops as an item, the piston head takes its space and nothing sits behind the piston head.", 
+    "tags": ["vegetation", "lily_pad", "piston", "push-reaction", "drops", "redstone"], 
+    "minecraftIds": [
+        "minecraft:lily_pad"      , "minecraft:ice"           , "minecraft:piston"        , "minecraft:piston_head"   , 
+        "minecraft:redstone_block", "minecraft:stone"         , "minecraft:item"          
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [4, 3, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [4, 0, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "place", "pos": [1, 0, 0], "block": {"id": "minecraft:ice"} }, 
+        {
+            "at": 0, 
+            "do": "place", 
+            "pos": [0, 1, 0], 
+            "block": {"id": "minecraft:piston", "facing": "east", "extended": false}
+        }, 
+        { "at": 0, "do": "place", "pos": [1, 1, 0], "block": {"id": "minecraft:lily_pad"} }, 
+        {
+            "at": 1, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:piston"  , "extended": false} }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:lily_pad"                   } }  
+            ]
+        }, 
+        { "at": 2, "do": "place", "pos": [0, 1, 1], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 12, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:piston", "extended": true, "facing": "east"} }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:piston_head", "facing": "east"} }             , 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:air"} }                                       , 
+                {"is": "minecraft:item", "exists": true, "Item.id": "\"minecraft:lily_pad\""}               
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
