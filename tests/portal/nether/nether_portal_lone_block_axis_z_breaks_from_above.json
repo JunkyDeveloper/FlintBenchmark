@@ -1,0 +1,35 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "nether_portal_lone_block_axis_z_breaks_from_above", 
+    "description": "A lone z-axis portal block turns to air when a block is placed above it", 
+    "tags": ["portal", "nether_portal"], 
+    "minecraftIds": ["minecraft:nether_portal", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [8, 6, 6] ]
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [2, 2, 2], "block": {"id": "minecraft:nether_portal", "axis": "z"} }, 
+        {
+            "at": 1, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 2, 2], "is": {"id": "minecraft:nether_portal", "axis": "z"} }
+            ]
+        }, 
+        { "at": 2, "do": "place", "pos": [2, 3, 2], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 2, 2], "is": {"id": "minecraft:air"  } }, 
+                { "pos": [2, 3, 2], "is": {"id": "minecraft:stone"} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

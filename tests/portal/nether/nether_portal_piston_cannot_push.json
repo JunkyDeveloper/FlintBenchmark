@@ -1,0 +1,43 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "nether_portal_piston_cannot_push", 
+    "description": "A powered piston facing a z-axis portal block does not extend because portal blocks are immovable", 
+    "tags": ["portal", "nether_portal"], 
+    "minecraftIds": ["minecraft:nether_portal", "minecraft:piston", "minecraft:redstone_block"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [8, 6, 6] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [2, 2, 2], "block": {"id": "minecraft:nether_portal", "axis": "z"}                  }, 
+                { "pos": [1, 2, 2], "block": {"id": "minecraft:piston", "facing": "east", "extended": false} }  
+            ]
+        }, 
+        {
+            "at": 1, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 2, 2], "is": {"id": "minecraft:nether_portal", "axis": "z"} }
+            ]
+        }, 
+        { "at": 2, "do": "place", "pos": [1, 2, 3], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 2, 2], "is": {"id": "minecraft:piston", "facing": "east", "extended": "false"} }, 
+                { "pos": [2, 2, 2], "is": {"id": "minecraft:nether_portal", "axis": "z"}                    }, 
+                { "pos": [3, 2, 2], "is": {"id": "minecraft:air"}                                           }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

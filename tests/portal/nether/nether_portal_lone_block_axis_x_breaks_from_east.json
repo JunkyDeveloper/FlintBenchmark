@@ -1,0 +1,52 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "nether_portal_lone_block_axis_x_breaks_from_east", 
+    "description": "A lone x-axis portal block turns to air when a block is placed east of it, but survives one placed north of it", 
+    "tags": ["portal", "nether_portal"], 
+    "minecraftIds": ["minecraft:nether_portal", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [8, 6, 6] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [2, 2, 2], "block": {"id": "minecraft:nether_portal"} }, 
+                { "pos": [6, 2, 2], "block": {"id": "minecraft:nether_portal"} }  
+            ]
+        }, 
+        {
+            "at": 1, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 2, 2], "is": {"id": "minecraft:nether_portal", "axis": "x"} }, 
+                { "pos": [6, 2, 2], "is": {"id": "minecraft:nether_portal", "axis": "x"} }  
+            ]
+        }, 
+        { "at": 2, "do": "place", "pos": [6, 2, 1], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [6, 2, 2], "is": {"id": "minecraft:nether_portal", "axis": "x"} }, 
+                { "pos": [2, 2, 2], "is": {"id": "minecraft:nether_portal", "axis": "x"} }  
+            ]
+        }, 
+        { "at": 5, "do": "place", "pos": [3, 2, 2], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 7, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 2, 2], "is": {"id": "minecraft:air"                       } }, 
+                { "pos": [6, 2, 2], "is": {"id": "minecraft:nether_portal", "axis": "x"} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
