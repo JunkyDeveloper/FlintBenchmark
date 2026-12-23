@@ -1,0 +1,72 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "mangrove_propagule_support_loss_drops_item", 
+    "description": "A grounded fully grown propagule breaks and drops one propagule item when its mud support is removed or its clay support is replaced with stone.", 
+    "tags": ["vegetation", "mangrove_propagule", "support", "neighbor-update", "drops"], 
+    "minecraftIds": [
+        "minecraft:mangrove_propagule", "minecraft:mud"               , "minecraft:clay"              , 
+        "minecraft:stone"             , "minecraft:item"              
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [9, 5, 1] ]
+        }, 
+        "player": {"game_mode": "Spectator"}, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 0
+            }
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [9, 5, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 4, 
+            "do": "fill", 
+            "region": [ [0, 1, -1], [9, 5, 1] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 4, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [6, 0, 0], "block": {"id": "minecraft:mud"                         } }, 
+                { "pos": [6, 1, 0], "block": {"id": "minecraft:mangrove_propagule", "age": 4} }, 
+                { "pos": [8, 0, 0], "block": {"id": "minecraft:clay"                        } }, 
+                { "pos": [8, 1, 0], "block": {"id": "minecraft:mangrove_propagule", "age": 4} }  
+            ]
+        }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [6, 1, 0], "is": {"id": "minecraft:mangrove_propagule", "age": 4, "hanging": false} }, 
+                { "pos": [8, 1, 0], "is": {"id": "minecraft:mangrove_propagule", "age": 4, "hanging": false} }, 
+                {"is": "minecraft:item", "exists": false}                                                       
+            ]
+        }, 
+        { "at": 5, "do": "remove", "pos": [6, 0, 0] }, 
+        { "at": 5, "do": "place", "pos": [8, 0, 0], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 7, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [6, 1, 0], "is": {"id": "minecraft:air"}                             }, 
+                { "pos": [8, 1, 0], "is": {"id": "minecraft:air"}                             }, 
+                {                   "is": "minecraft:item"       , "exists": true, "count": 2 }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
