@@ -1,0 +1,71 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "mangrove_propagule_placement_rejected_on_invalid_support", 
+    "description": "Mangrove propagule items used on stone, sand and the top of mangrove leaves place nothing and stay in the hotbar, since none of them support a grounded propagule. The sand rests on stone so it does not fall.", 
+    "tags": ["vegetation", "mangrove_propagule", "placement", "rejected", "player"], 
+    "minecraftIds": ["minecraft:mangrove_propagule", "minecraft:stone", "minecraft:sand", "minecraft:mangrove_leaves"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, -1, -1], [4, 4, 1] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:mangrove_propagule", "count": 3} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 0
+            }
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, -1, -1], [4, 4, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 4, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [3, 3, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 4, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [1, 0, 0], "block": {"id": "minecraft:sand"                               } }, 
+                { "pos": [2, 0, 0], "block": {"id": "minecraft:mangrove_leaves", "persistent": true} }  
+            ]
+        }, 
+        { "at": 5, "do": "tp", "entity_alias": "player", "pos": [0.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 5, "do": "interact"}, 
+        { "at": 6, "do": "tp", "entity_alias": "player", "pos": [1.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 6, "do": "interact"}, 
+        { "at": 7, "do": "tp", "entity_alias": "player", "pos": [2.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 7, "do": "interact"}, 
+        { "at": 8, "do": "tp", "entity_alias": "player", "pos": [2.5, 6, 0.5] }, 
+        {
+            "at": 9, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:air"                           }                    }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:air"                           }                    }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:air"                           }                    }, 
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:stone"                         }                    }, 
+                { "pos": [1, 0, 0], "is": {"id": "minecraft:sand"                          }                    }, 
+                { "pos": [2, 0, 0], "is": {"id": "minecraft:mangrove_leaves"               }                    }, 
+                {                   "is": {"id": "minecraft:mangrove_propagule", "count": 3}, "slot": "hotbar1" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
