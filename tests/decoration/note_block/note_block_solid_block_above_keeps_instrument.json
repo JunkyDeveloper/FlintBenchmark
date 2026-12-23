@@ -1,0 +1,28 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "note_block_solid_block_above_keeps_instrument", 
+    "description": "A stone block placed above a note block does not change its instrument, which keeps coming from the block below.", 
+    "tags": ["decoration", "note-block", "instrument", "block-state", "neighbor-update"], 
+    "minecraftIds": ["minecraft:note_block", "minecraft:stone", "minecraft:hay_block"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [0, 3, 0] ]
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:hay_block"} }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:note_block"} }, 
+        { "at": 2, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:note_block", "instrument": "banjo"} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

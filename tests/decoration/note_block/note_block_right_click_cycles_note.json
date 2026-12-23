@@ -1,0 +1,53 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "note_block_right_click_cycles_note", 
+    "description": "Right-clicking a note block with an empty hand raises its note by one each time and leaves the instrument and powered state unchanged.", 
+    "tags": ["decoration", "note-block", "interaction", "block-state", "player"], 
+    "minecraftIds": ["minecraft:note_block"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [0, 3, 0] ]
+        }, 
+        "player": {"selected_hotbar": 1, "game_mode": "Survival"}
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:note_block"} }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [0.5, 3, 0.5], "rot": [0, 90] }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 1, 0], 
+                    "is": {"id": "minecraft:note_block", "note": 0, "instrument": "harp", "powered": false}
+                }
+            ]
+        }, 
+        {"at": 3, "do": "interact"}, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 1, 0], 
+                    "is": {"id": "minecraft:note_block", "note": 1, "instrument": "harp", "powered": false}
+                }
+            ]
+        }, 
+        {"at": 5, "do": "interact"}, 
+        {
+            "at": 6, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 1, 0], 
+                    "is": {"id": "minecraft:note_block", "note": 2, "instrument": "harp", "powered": false}
+                }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

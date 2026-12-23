@@ -1,0 +1,60 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "note_block_power_through_solid_block", 
+    "description": "A note block next to a stone block powered strongly by a lever on top becomes powered, while one next to stone beside a plain redstone block stays unpowered.", 
+    "tags": ["decoration", "note-block", "redstone", "block-state", "neighbor-update"], 
+    "minecraftIds": [
+        "minecraft:note_block"    , "minecraft:stone"         , "minecraft:lever"         , "minecraft:redstone_block", 
+        "minecraft:dirt"          
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [3, 3, 5] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:stone"         } }, 
+                { "pos": [2, 1, 0], "block": {"id": "minecraft:redstone_block"} }, 
+                { "pos": [1, 1, 4], "block": {"id": "minecraft:stone"         } }  
+            ]
+        }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:note_block"} }, 
+                { "pos": [0, 1, 4], "block": {"id": "minecraft:note_block"} }  
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "place", 
+            "pos": [1, 2, 4], 
+            "block": {"id": "minecraft:lever", "face": "floor", "facing": "north", "powered": true}
+        }, 
+        {
+            "at": 3, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 0, 0], "block": {"id": "minecraft:dirt"} }, 
+                { "pos": [0, 0, 4], "block": {"id": "minecraft:dirt"} }  
+            ]
+        }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:note_block", "powered": false} }, 
+                { "pos": [0, 1, 4], "is": {"id": "minecraft:note_block", "powered": true } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

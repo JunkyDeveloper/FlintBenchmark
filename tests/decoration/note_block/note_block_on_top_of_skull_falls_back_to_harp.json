@@ -1,0 +1,35 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "note_block_on_top_of_skull_falls_back_to_harp", 
+    "description": "A basedrum note block over stone switches to harp, not to the skull's instrument, when the stone below is replaced by a skeleton skull.", 
+    "tags": ["decoration", "note-block", "skull", "instrument", "block-state", "neighbor-update"], 
+    "minecraftIds": ["minecraft:note_block", "minecraft:stone", "minecraft:skeleton_skull"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [0, 3, 0] ]
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:note_block"} }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:note_block", "instrument": "basedrum"} }
+            ]
+        }, 
+        { "at": 3, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:skeleton_skull"} }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:note_block", "instrument": "harp"} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
