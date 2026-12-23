@@ -1,0 +1,58 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "moss_carpet_replaced_by_flowing_water", 
+    "description": "Water flowing sideways along a stone channel into the space of a moss carpet replaces the carpet with water and the carpet drops itself as one item.", 
+    "tags": ["vegetation", "moss_carpet", "fluid", "water", "replaced", "drops"], 
+    "minecraftIds": ["minecraft:moss_carpet", "minecraft:water", "minecraft:stone", "minecraft:item"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [4, 3, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [4, 0, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 1, -1], [4, 1, -1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 1, 1], [4, 1, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "place", "pos": [-1, 1, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 0, "do": "place", "pos": [4, 1, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 1, "do": "place", "pos": [2, 1, 0], "block": {"id": "minecraft:moss_carpet"} }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:moss_carpet"}                  }, 
+                {                   "is": "minecraft:item"               , "exists": false }  
+            ]
+        }, 
+        { "at": 3, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:water", "level": 0} }, 
+        {
+            "at": 40, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:water"} }                                    , 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:water"} }                                    , 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:water"} }                                    , 
+                {"is": "minecraft:item", "count": 1, "Item.id": "minecraft:moss_carpet", "Item.count": 1}  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

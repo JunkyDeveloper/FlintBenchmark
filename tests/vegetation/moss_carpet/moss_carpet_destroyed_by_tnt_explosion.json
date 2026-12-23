@@ -1,0 +1,50 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "moss_carpet_destroyed_by_tnt_explosion", 
+    "description": "A TNT explosion next to a moss carpet destroys it and, since explosion drops do not decay by default, the carpet drops itself as exactly one item.", 
+    "tags": ["vegetation", "moss_carpet", "explosion", "drops"], 
+    "minecraftIds": ["minecraft:moss_carpet", "minecraft:tnt", "minecraft:obsidian", "minecraft:item"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [4, 2, 2] ]
+        }, 
+        "isolate": true
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [4, 0, 2] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        { "at": 1, "do": "place", "pos": [1, 1, 1], "block": {"id": "minecraft:moss_carpet"} }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 1], "is": {"id": "minecraft:moss_carpet"}                  }, 
+                {                   "is": "minecraft:item"               , "exists": false }  
+            ]
+        }, 
+        {
+            "at": 3, 
+            "do": "summon", 
+            "entity_alias": "tnt", 
+            "entity_type": "minecraft:tnt", 
+            "pos": [3.5, 1, 1.5], 
+            "nbt": {"fuse": "1s"}
+        }, 
+        {
+            "at": 30, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 1], "is": {"id": "minecraft:air"} }                                      , 
+                {"is": "minecraft:item", "count": 1, "Item.id": "minecraft:moss_carpet", "Item.count": 1}  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

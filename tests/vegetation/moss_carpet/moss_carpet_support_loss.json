@@ -1,0 +1,53 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "moss_carpet_support_loss", 
+    "description": "A moss carpet turns into air when the block beneath it is removed, while a moss carpet whose support stays in place is unaffected.", 
+    "tags": ["vegetation", "moss_carpet", "support", "neighbor-update"], 
+    "minecraftIds": ["minecraft:moss_carpet", "minecraft:dirt"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [3, 3, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 0, 0], "block": {"id": "minecraft:dirt"} }, 
+                { "pos": [2, 0, 0], "block": {"id": "minecraft:dirt"} }  
+            ]
+        }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:moss_carpet"} }, 
+                { "pos": [2, 1, 0], "block": {"id": "minecraft:moss_carpet"} }  
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:moss_carpet"} }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:moss_carpet"} }  
+            ]
+        }, 
+        { "at": 3, "do": "remove", "pos": [0, 0, 0] }, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:air"        } }, 
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:air"        } }, 
+                { "pos": [2, 0, 0], "is": {"id": "minecraft:dirt"       } }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:moss_carpet"} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

@@ -1,0 +1,76 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "moss_carpet_survives_on_non_air_supports", 
+    "description": "A moss carpet survives on any non-air block below it, including glass, a bottom slab, a fence, leaves, a water source and another moss carpet, because it only requires the block below to be non-empty.", 
+    "tags": ["vegetation", "moss_carpet", "support", "placement"], 
+    "minecraftIds": [
+        "minecraft:moss_carpet", "minecraft:glass"      , "minecraft:stone_slab" , "minecraft:oak_fence"  , 
+        "minecraft:oak_leaves" , "minecraft:water"      , "minecraft:stone"      
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, -1], [6, 3, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, -1], [6, 0, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 1, -1], [6, 1, -1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 1, 1], [6, 1, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:glass"}                          }, 
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:stone_slab", "type": "bottom"}   }, 
+                { "pos": [2, 1, 0], "block": {"id": "minecraft:oak_fence"}                      }, 
+                { "pos": [3, 1, 0], "block": {"id": "minecraft:oak_leaves", "persistent": true} }, 
+                { "pos": [4, 1, 0], "block": {"id": "minecraft:moss_carpet"}                    }, 
+                { "pos": [5, 1, 0], "block": {"id": "minecraft:water", "level": 0}              }, 
+                { "pos": [6, 1, 0], "block": {"id": "minecraft:stone"}                          }  
+            ]
+        }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 2, 0], "block": {"id": "minecraft:moss_carpet"} }, 
+                { "pos": [1, 2, 0], "block": {"id": "minecraft:moss_carpet"} }, 
+                { "pos": [2, 2, 0], "block": {"id": "minecraft:moss_carpet"} }, 
+                { "pos": [3, 2, 0], "block": {"id": "minecraft:moss_carpet"} }, 
+                { "pos": [4, 2, 0], "block": {"id": "minecraft:moss_carpet"} }, 
+                { "pos": [5, 2, 0], "block": {"id": "minecraft:moss_carpet"} }  
+            ]
+        }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:moss_carpet"} }, 
+                { "pos": [1, 2, 0], "is": {"id": "minecraft:moss_carpet"} }, 
+                { "pos": [2, 2, 0], "is": {"id": "minecraft:moss_carpet"} }, 
+                { "pos": [3, 2, 0], "is": {"id": "minecraft:moss_carpet"} }, 
+                { "pos": [4, 2, 0], "is": {"id": "minecraft:moss_carpet"} }, 
+                { "pos": [5, 2, 0], "is": {"id": "minecraft:moss_carpet"} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
