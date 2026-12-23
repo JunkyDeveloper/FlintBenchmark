@@ -1,0 +1,35 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "minecraftIds": ["minecraft:lead", "minecraft:cobblestone_wall", "minecraft:leash_knot"], 
+    "name": "lead_use_on_cobblestone_wall", 
+    "description": "Using a lead on a cobblestone wall does nothing, because walls are not in the fences tag: the lead is kept and no leash knot appears.", 
+    "tags": ["item", "lead", "wall", "knot"], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, -1, -1], [1, 3, 5] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:lead", "count": 2} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, -1, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 0, "do": "place", "pos": [0, -1, 2], "block": {"id": "minecraft:stone"} }, 
+        { "at": 0, "do": "place", "pos": [0, 0, 2], "block": {"id": "minecraft:cobblestone_wall"} }, 
+        { "at": 0, "do": "tp", "entity_alias": "player", "pos": [0.5, 0, 0.5], "rot": [0, 30] }, 
+        {"at": 1, "do": "interact"}, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "slot": "hotbar1", "is": {"id": "minecraft:lead", "count": 2}                                    }, 
+                {                    "is": {"id": "minecraft:cobblestone_wall"}, "pos": [0, 0, 2]                  }, 
+                {                    "is": "minecraft:leash_knot"              ,                   "exists": false }  
+            ]
+        }
+    ]
+}
+
