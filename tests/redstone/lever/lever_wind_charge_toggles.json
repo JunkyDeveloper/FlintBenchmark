@@ -1,0 +1,67 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "lever_wind_charge_toggles", 
+    "description": "A wind charge bursting next to a lever flips it on without destroying it, and a second burst flips it back off.", 
+    "tags": ["redstone", "lever", "explosion", "wind-charge"], 
+    "minecraftIds": ["minecraft:lever", "minecraft:obsidian", "minecraft:wind_charge"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-2, 0, -2], [3, 4, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-2, 0, -2], [3, 0, 2] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place", 
+            "pos": [0, 1, 0], 
+            "block": {"id": "minecraft:lever", "face": "floor", "facing": "north", "powered": false}
+        }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:lever", "powered": false} }
+            ]
+        }, 
+        {
+            "at": 3, 
+            "do": "summon", 
+            "entity_alias": "wind1", 
+            "entity_type": "minecraft:wind_charge", 
+            "pos": [1.5, 2.5, 0.5], 
+            "nbt": {"Motion": "[0.0d, -1.0d, 0.0d]"}
+        }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:lever", "face": "floor", "powered": true} }
+            ]
+        }, 
+        {
+            "at": 11, 
+            "do": "summon", 
+            "entity_alias": "wind2", 
+            "entity_type": "minecraft:wind_charge", 
+            "pos": [1.5, 2.5, 0.5], 
+            "nbt": {"Motion": "[0.0d, -1.0d, 0.0d]"}
+        }, 
+        {
+            "at": 18, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:lever", "face": "floor", "powered": false} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

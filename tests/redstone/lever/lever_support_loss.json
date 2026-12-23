@@ -1,0 +1,57 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "lever_support_loss", 
+    "description": "Floor, wall and ceiling levers break when the block they are attached to is removed, while removing an unrelated neighbouring block leaves them in place.", 
+    "tags": ["redstone", "lever", "support", "neighbor-update"], 
+    "minecraftIds": ["minecraft:lever", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [8, 3, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 0, 0], "block": {"id": "minecraft:stone"                                      } }, 
+                { "pos": [2, 1, 1], "block": {"id": "minecraft:stone"                                      } }, 
+                { "pos": [4, 2, 0], "block": {"id": "minecraft:stone"                                      } }, 
+                { "pos": [6, 0, 0], "block": {"id": "minecraft:stone"                                      } }, 
+                { "pos": [7, 0, 0], "block": {"id": "minecraft:stone"                                      } }, 
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:lever", "face": "floor"  , "facing": "north"} }, 
+                { "pos": [2, 1, 0], "block": {"id": "minecraft:lever", "face": "wall"   , "facing": "north"} }, 
+                { "pos": [4, 1, 0], "block": {"id": "minecraft:lever", "face": "ceiling", "facing": "north"} }, 
+                { "pos": [6, 1, 0], "block": {"id": "minecraft:lever", "face": "floor"  , "facing": "north"} }  
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:lever", "face": "floor"  , "facing": "north"} }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:lever", "face": "wall"   , "facing": "north"} }, 
+                { "pos": [4, 1, 0], "is": {"id": "minecraft:lever", "face": "ceiling", "facing": "north"} }, 
+                { "pos": [6, 1, 0], "is": {"id": "minecraft:lever", "face": "floor"  , "facing": "north"} }  
+            ]
+        }, 
+        { "at": 3, "do": "remove", "pos": [0, 0, 0] }, 
+        { "at": 3, "do": "remove", "pos": [2, 1, 1] }, 
+        { "at": 3, "do": "remove", "pos": [4, 2, 0] }, 
+        { "at": 3, "do": "remove", "pos": [7, 0, 0] }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:air"                                      } }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:air"                                      } }, 
+                { "pos": [4, 1, 0], "is": {"id": "minecraft:air"                                      } }, 
+                { "pos": [6, 1, 0], "is": {"id": "minecraft:lever", "face": "floor", "facing": "north"} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

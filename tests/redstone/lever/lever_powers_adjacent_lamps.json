@@ -1,0 +1,69 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "lever_powers_adjacent_lamps", 
+    "description": "A switched-on lever powers redstone lamps on its open sides, above and below it, and they go dark again when the lever is switched off.", 
+    "tags": ["redstone", "lever", "signal", "player"], 
+    "minecraftIds": ["minecraft:lever", "minecraft:redstone_lamp", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-2, 0, -2], [2, 4, 3] ]
+        }, 
+        "player": {"game_mode": "Survival"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 2, -1], "block": {"id": "minecraft:stone"} }, 
+                {
+                    "pos": [0, 2, 0], 
+                    "block": {"id": "minecraft:lever", "face": "wall", "facing": "south", "powered": false}
+                }, 
+                { "pos": [1, 2, 0], "block": {"id": "minecraft:redstone_lamp"} }, 
+                { "pos": [-1, 2, 0], "block": {"id": "minecraft:redstone_lamp"} }, 
+                { "pos": [0, 3, 0], "block": {"id": "minecraft:redstone_lamp"} }, 
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:redstone_lamp"} }
+            ]
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [0.5, 0.88, 2.5], "rot": [180, 0] }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [ 1, 2, 0], "is": {"id": "minecraft:redstone_lamp", "lit": false} }, 
+                { "pos": [-1, 2, 0], "is": {"id": "minecraft:redstone_lamp", "lit": false} }, 
+                { "pos": [ 0, 3, 0], "is": {"id": "minecraft:redstone_lamp", "lit": false} }, 
+                { "pos": [ 0, 1, 0], "is": {"id": "minecraft:redstone_lamp", "lit": false} }  
+            ]
+        }, 
+        {"at": 3, "do": "interact"}, 
+        {
+            "at": 6, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [ 0, 2, 0], "is": {"id": "minecraft:lever"        , "powered": true             } }, 
+                { "pos": [ 1, 2, 0], "is": {"id": "minecraft:redstone_lamp",                  "lit": true} }, 
+                { "pos": [-1, 2, 0], "is": {"id": "minecraft:redstone_lamp",                  "lit": true} }, 
+                { "pos": [ 0, 3, 0], "is": {"id": "minecraft:redstone_lamp",                  "lit": true} }, 
+                { "pos": [ 0, 1, 0], "is": {"id": "minecraft:redstone_lamp",                  "lit": true} }  
+            ]
+        }, 
+        {"at": 7, "do": "interact"}, 
+        {
+            "at": 13, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [ 0, 2, 0], "is": {"id": "minecraft:lever"        , "powered": false              } }, 
+                { "pos": [ 1, 2, 0], "is": {"id": "minecraft:redstone_lamp",                   "lit": false} }, 
+                { "pos": [-1, 2, 0], "is": {"id": "minecraft:redstone_lamp",                   "lit": false} }, 
+                { "pos": [ 0, 3, 0], "is": {"id": "minecraft:redstone_lamp",                   "lit": false} }, 
+                { "pos": [ 0, 1, 0], "is": {"id": "minecraft:redstone_lamp",                   "lit": false} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
