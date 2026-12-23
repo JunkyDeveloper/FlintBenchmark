@@ -1,0 +1,45 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "moving_piston_keeps_placed_state", 
+    "description": "A moving_piston placed without a block entity never finishes: it keeps its facing and type, and a bare one defaults to facing north and type normal.", 
+    "tags": ["moving_piston", "piston", "block-state"], 
+    "minecraftIds": ["minecraft:moving_piston"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [3, 2, 0] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:moving_piston"                                    } }, 
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:moving_piston", "facing": "east", "type": "sticky"} }, 
+                { "pos": [2, 1, 0], "block": {"id": "minecraft:moving_piston", "facing": "down", "type": "normal"} }  
+            ]
+        }, 
+        {
+            "at": 1, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:moving_piston", "facing": "north", "type": "normal"} }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:moving_piston", "facing": "east" , "type": "sticky"} }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:moving_piston", "facing": "down" , "type": "normal"} }  
+            ]
+        }, 
+        {
+            "at": 40, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:moving_piston", "facing": "north", "type": "normal"} }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:moving_piston", "facing": "east" , "type": "sticky"} }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:moving_piston", "facing": "down" , "type": "normal"} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

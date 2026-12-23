@@ -1,0 +1,39 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "sticky_piston_one_tick_pulse_leaves_block_pushed", 
+    "description": "A one-tick pulse makes a sticky piston retract while its pushed block is still a moving_piston at progress below 0.5; the quick retract finishes that moving_piston at the pushed position instead of pulling the block back.", 
+    "tags": ["moving_piston", "sticky_piston", "piston", "redstone", "pulse"], 
+    "minecraftIds": [
+        "minecraft:moving_piston" , "minecraft:sticky_piston" , "minecraft:stone"         , "minecraft:redstone_block"
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [4, 3, 0] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:sticky_piston", "facing": "east", "extended": false} }, 
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:stone"                                             } }  
+            ]
+        }, 
+        { "at": 2, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:redstone_block"} }, 
+        { "at": 3, "do": "remove", "pos": [0, 2, 0] }, 
+        {
+            "at": 20, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:sticky_piston", "facing": "east", "extended": false} }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:air"                                               } }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:stone"                                             } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
