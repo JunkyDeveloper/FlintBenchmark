@@ -1,0 +1,53 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "mangrove_roots_not_flooded_by_flowing_water", 
+    "description": "Water flowing along a corridor reaches dry mangrove roots but neither replaces nor waterlogs them, since their full-cube collision shape stops the flow.", 
+    "tags": ["vegetation", "mangrove_roots", "fluid", "waterlogged"], 
+    "minecraftIds": ["minecraft:mangrove_roots", "minecraft:water", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [4, 2, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [4, 2, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [2, 1, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 2, 
+            "do": "place", 
+            "pos": [0, 1, 0], 
+            "block": {"id": "minecraft:mangrove_roots", "waterlogged": false}
+        }, 
+        {
+            "at": 3, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:mangrove_roots", "waterlogged": false} }
+            ]
+        }, 
+        { "at": 3, "do": "place", "pos": [2, 1, 0], "block": {"id": "minecraft:water"} }, 
+        {
+            "at": 30, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:water"                               } }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:water"                               } }, 
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:mangrove_roots", "waterlogged": false} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
