@@ -1,0 +1,63 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "mycelium_needs_light_to_spread", 
+    "description": "With a high random tick speed, mycelium in a sealed dark stone chamber does not spread to the dirt beside it, while mycelium in an identical chamber with a glowstone in the ceiling does spread (light above must be at least 9).", 
+    "tags": ["block", "mycelium", "random-tick", "spread", "light", "edge-case", "modifies-gamerule"], 
+    "minecraftIds": ["minecraft:mycelium", "minecraft:dirt", "minecraft:stone", "minecraft:glowstone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-2, 0, -1], [2, 4, 5] ]
+        }, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 4096
+            }
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-2, 1, -1], [2, 4, 5] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 2, 0], [1, 3, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 2, 4], [1, 3, 4] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        { "at": 0, "do": "place", "pos": [0, 4, 4], "block": {"id": "minecraft:glowstone"} }, 
+        { "at": 0, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:mycelium"} }, 
+        { "at": 0, "do": "place", "pos": [1, 2, 0], "block": {"id": "minecraft:dirt"} }, 
+        { "at": 0, "do": "place", "pos": [-1, 2, 0], "block": {"id": "minecraft:dirt"} }, 
+        { "at": 0, "do": "place", "pos": [0, 2, 4], "block": {"id": "minecraft:mycelium"} }, 
+        { "at": 0, "do": "place", "pos": [1, 2, 4], "block": {"id": "minecraft:dirt"} }, 
+        { "at": 0, "do": "place", "pos": [-1, 2, 4], "block": {"id": "minecraft:dirt"} }, 
+        {
+            "at": 150, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [ 0, 2, 0], "is": {"id": "minecraft:mycelium"} }, 
+                { "pos": [ 1, 2, 0], "is": {"id": "minecraft:dirt"    } }, 
+                { "pos": [-1, 2, 0], "is": {"id": "minecraft:dirt"    } }, 
+                { "pos": [ 0, 2, 4], "is": {"id": "minecraft:mycelium"} }, 
+                { "pos": [ 1, 2, 4], "is": {"id": "minecraft:mycelium"} }, 
+                { "pos": [-1, 2, 4], "is": {"id": "minecraft:mycelium"} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

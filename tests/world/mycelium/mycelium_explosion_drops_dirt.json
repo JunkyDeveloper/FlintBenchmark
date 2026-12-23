@@ -1,0 +1,58 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "mycelium_explosion_drops_dirt", 
+    "description": "A TNT explosion next to mycelium destroys it and drops exactly one dirt item and no mycelium item, since there is no silk touch (loot table: dirt unless silk touch).", 
+    "tags": ["block", "mycelium", "loot", "explosion", "drops"], 
+    "minecraftIds": ["minecraft:mycelium", "minecraft:dirt", "minecraft:tnt", "minecraft:obsidian", "minecraft:item"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [4, 2, 2] ]
+        }, 
+        "isolate": true, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 0
+            }
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [4, 0, 2] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        { "at": 0, "do": "place", "pos": [3, 1, 1], "block": {"id": "minecraft:mycelium"} }, 
+        {
+            "at": 1, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [3, 1, 1], "is": {"id": "minecraft:mycelium"} }
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "summon", 
+            "entity_alias": "tnt", 
+            "entity_type": "minecraft:tnt", 
+            "pos": [1.5, 1, 1.5], 
+            "nbt": {"fuse": "1s"}
+        }, 
+        {
+            "at": 30, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [3, 1, 1], "is": {"id": "minecraft:air"} }                              , 
+                {"is": "minecraft:item", "exists": true, "count": 1, "Item.id": "minecraft:dirt"}, 
+                {"is": "minecraft:item", "exists": true, "count": 1}                               
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
