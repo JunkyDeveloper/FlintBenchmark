@@ -1,0 +1,53 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "lingering_potion_dispenser_water_potion_does_not_make_mud", 
+    "description": "A dispenser facing dirt fires a water lingering potion as a projectile and the dirt stays dirt: only minecraft:potion has the dispenser behaviour that turns convertible_to_mud blocks into mud.", 
+    "tags": ["item", "lingering-potion", "dispenser", "mud", "edge-case", "redstone"], 
+    "minecraftIds": [
+        "minecraft:lingering_potion", "minecraft:dispenser"       , "minecraft:dirt"            , 
+        "minecraft:redstone_block"  
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [3, 2, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [3, 0, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [3.5, 1, 2.5] }, 
+        {
+            "at": 1, 
+            "do": "place", 
+            "pos": [0, 1, 0], 
+            "block": {
+                "id": "minecraft:dispenser", 
+                "facing": "east", 
+                "nbt": {
+                    "Items": "[{Slot: 0b, count: 1, id: \"minecraft:lingering_potion\", components: {\"minecraft:potion_contents\": {potion: \"minecraft:water\"}}}]"
+                }
+            }
+        }, 
+        { "at": 1, "do": "place", "pos": [1, 1, 0], "block": {"id": "minecraft:dirt"} }, 
+        { "at": 2, "do": "place", "pos": [0, 1, 1], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 1, 0], 
+                    "is": { "id": "minecraft:dispenser", "nbt": {"Items": []} }
+                }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:dirt"} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

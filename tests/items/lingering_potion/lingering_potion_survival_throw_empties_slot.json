@@ -1,0 +1,31 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "lingering_potion_survival_throw_empties_slot", 
+    "description": "A survival player using a lingering potion while looking at the sky throws it and the slot empties: ThrowablePotionItem.use calls itemStack.consume(1, player), which shrinks the stack for players without infinite materials.", 
+    "tags": ["item", "lingering-potion", "survival", "player"], 
+    "minecraftIds": ["minecraft:lingering_potion"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [0, 1, 0] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:lingering_potion", "count": 1} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [0.5, 1, 0.5], "rot": [0, -90] }, 
+        {"at": 2, "do": "interact"}, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [ {"slot": "hotbar1", "is": "empty"} ]
+        }
+    ], 
+    "breakpoints": []
+}
+

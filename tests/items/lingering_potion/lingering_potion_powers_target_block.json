@@ -1,0 +1,57 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "lingering_potion_powers_target_block", 
+    "description": "A lingering potion falling onto the centre of a target block makes it output power 15 (TargetBlock.onProjectileHit). Non-arrow projectiles get the 8-tick duration instead of 20, so the power is back to 0 a few ticks after the pulse. The hit lands on tick 7 or 8, so the checks avoid those edges.", 
+    "tags": ["item", "lingering-potion", "target", "redstone", "projectile"], 
+    "minecraftIds": ["minecraft:lingering_potion", "minecraft:target"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-2, 0, -2], [2, 6, 2] ]
+        }, 
+        "isolate": true
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-2, 0, -2], [2, 0, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [8.5, 1, 8.5] }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:target", "power": 0} }, 
+        {
+            "at": 3, 
+            "do": "summon", 
+            "entity_alias": "potion", 
+            "entity_type": "minecraft:lingering_potion", 
+            "pos": [0.5, 4, 0.5], 
+            "Item": "{count: 1, id: \"minecraft:lingering_potion\"}", 
+            "Motion": "[0.0d, -0.5d, 0.0d]"
+        }, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:target", "power": 0} }
+            ]
+        }, 
+        {
+            "at": [9, 13], 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:target", "power": 15} }
+            ]
+        }, 
+        {
+            "at": 17, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:target", "power": 0} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

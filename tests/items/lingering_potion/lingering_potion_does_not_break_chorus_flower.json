@@ -1,0 +1,59 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "lingering_potion_does_not_break_chorus_flower", 
+    "description": "A lingering potion landing on a chorus flower leaves it in place even with projectiles_can_break_blocks on, because the lingering potion is not an impact projectile (ChorusFlowerBlock.onProjectileHit needs Projectile.mayBreak).", 
+    "tags": ["item", "lingering-potion", "chorus-flower", "edge-case", "projectile"], 
+    "minecraftIds": ["minecraft:lingering_potion", "minecraft:chorus_flower", "minecraft:end_stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-2, 0, -2], [2, 6, 2] ]
+        }, 
+        "isolate": true, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:projectiles_can_break_blocks": true, 
+                "minecraft:random_tick_speed": 0
+            }
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-2, 0, -2], [2, 0, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [8.5, 1, 8.5] }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:end_stone"              } }, 
+                { "pos": [0, 2, 0], "block": {"id": "minecraft:chorus_flower", "age": 0} }  
+            ]
+        }, 
+        {
+            "at": 3, 
+            "do": "summon", 
+            "entity_alias": "potion", 
+            "entity_type": "minecraft:lingering_potion", 
+            "pos": [0.5, 5, 0.5], 
+            "Item": "{count: 1, id: \"minecraft:lingering_potion\"}", 
+            "Motion": "[0.0d, -0.5d, 0.0d]"
+        }, 
+        {
+            "at": 17, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:chorus_flower", "age": 0} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

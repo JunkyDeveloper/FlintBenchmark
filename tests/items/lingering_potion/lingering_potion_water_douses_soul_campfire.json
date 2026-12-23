@@ -1,0 +1,77 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "lingering_potion_water_douses_soul_campfire", 
+    "description": "A water lingering potion landing on a lit soul campfire puts it out (AbstractThrownPotion.douseFire sets lit=false after CampfireBlock.douse) and keeps its other properties.", 
+    "tags": ["item", "lingering-potion", "soul-campfire", "water", "projectile"], 
+    "minecraftIds": ["minecraft:lingering_potion", "minecraft:soul_campfire", "minecraft:hay_block"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-2, 0, -2], [2, 6, 2] ]
+        }, 
+        "isolate": true, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:fire_spread_radius_around_player": 0, 
+                "minecraft:random_tick_speed": 0
+            }
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-2, 0, -2], [2, 0, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [8.5, 1, 8.5] }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 0, 0], "block": {"id": "minecraft:hay_block", "axis": "y"} }, 
+                {
+                    "pos": [0, 1, 0], 
+                    "block": {
+                        "id": "minecraft:soul_campfire", 
+                        "signal_fire": true, 
+                        "waterlogged": false, 
+                        "facing": "south", 
+                        "lit": true
+                    }
+                }
+            ]
+        }, 
+        {
+            "at": 3, 
+            "do": "summon", 
+            "entity_alias": "potion", 
+            "entity_type": "minecraft:lingering_potion", 
+            "pos": [0.5, 4, 0.5], 
+            "Item": "{count: 1, id: \"minecraft:lingering_potion\", components: {\"minecraft:potion_contents\": {potion: \"minecraft:water\"}}}", 
+            "Motion": "[0.0d, -0.5d, 0.0d]"
+        }, 
+        {
+            "at": 15, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 1, 0], 
+                    "is": {
+                        "id": "minecraft:soul_campfire", 
+                        "signal_fire": true, 
+                        "waterlogged": false, 
+                        "facing": "south", 
+                        "lit": false
+                    }
+                }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

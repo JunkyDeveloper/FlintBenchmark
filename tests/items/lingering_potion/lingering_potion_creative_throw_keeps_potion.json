@@ -1,0 +1,33 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "lingering_potion_creative_throw_keeps_potion", 
+    "description": "A creative player throwing a lingering potion keeps it, because ItemStack.consume skips shrink when the owner has infinite materials.", 
+    "tags": ["item", "lingering-potion", "creative", "player"], 
+    "minecraftIds": ["minecraft:lingering_potion"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [0, 1, 0] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:lingering_potion", "count": 1} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Creative"
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [0.5, 1, 0.5], "rot": [0, -90] }, 
+        {"at": 2, "do": "interact"}, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "slot": "hotbar1", "is": {"id": "minecraft:lingering_potion", "count": 1} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

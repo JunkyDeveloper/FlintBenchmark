@@ -1,0 +1,40 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "lingering_potion_water_on_dirt_makes_mud", 
+    "description": "A survival player using a water lingering potion on the top of dirt turns it into mud and is left with a glass bottle, through PotionItem.useOn inherited by LingeringPotionItem.", 
+    "tags": ["item", "lingering-potion", "mud", "water", "survival", "player"], 
+    "minecraftIds": ["minecraft:lingering_potion", "minecraft:dirt", "minecraft:mud", "minecraft:glass_bottle"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [0, 2, 0] ]
+        }, 
+        "player": {
+            "inventory": {
+                "hotbar1": {
+                    "id": "minecraft:lingering_potion", 
+                    "count": 1, 
+                    "potion_contents": "{potion:\"minecraft:water\"}"
+                }
+            }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:dirt"} }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [0.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 2, "do": "interact"}, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:mud"                     }                    }, 
+                {                   "is": {"id": "minecraft:glass_bottle", "count": 1}, "slot": "hotbar1" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
