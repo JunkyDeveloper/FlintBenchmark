@@ -1,0 +1,48 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "nether_quartz_ore_tnt_drops_quartz", 
+    "description": "A TNT explosion next to a nether quartz ore on an obsidian floor destroys the ore and drops exactly one quartz item (no ore item, since silk touch is absent).", 
+    "tags": ["nether-quartz-ore", "explosion", "drops", "loot-table"], 
+    "minecraftIds": ["minecraft:nether_quartz_ore", "minecraft:tnt", "minecraft:obsidian", "minecraft:item"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [4, 3, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [4, 0, 2] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        { "at": 0, "do": "place", "pos": [3, 1, 1], "block": {"id": "minecraft:nether_quartz_ore"} }, 
+        {
+            "at": 1, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [3, 1, 1], "is": {"id": "minecraft:nether_quartz_ore"} }
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "summon", 
+            "entity_alias": "tnt", 
+            "entity_type": "minecraft:tnt", 
+            "pos": [2.5, 1, 1.5], 
+            "nbt": {"fuse": "1s"}
+        }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [3, 1, 1], "is": {"id": "minecraft:air"} }                                 , 
+                {"is": "minecraft:item", "count": 1, "Item.id": "minecraft:quartz", "Item.count": 1}  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
