@@ -1,0 +1,57 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "mycelium_keeps_mushrooms_in_light", 
+    "description": "A brown or red mushroom keeps growing on mycelium even in bright light, while the same mushrooms on stone next to a glowstone pop off (mycelium overrides the mushroom light requirement).", 
+    "tags": ["block", "mycelium", "mushroom", "support", "light", "neighbor-update"], 
+    "minecraftIds": [
+        "minecraft:mycelium"      , "minecraft:brown_mushroom", "minecraft:red_mushroom"  , "minecraft:glowstone"     , 
+        "minecraft:stone"         
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [8, 3, 2] ]
+        }, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 0
+            }
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [8, 0, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "place", "pos": [0, 2, 1], "block": {"id": "minecraft:glowstone"} }, 
+        { "at": 0, "do": "place", "pos": [2, 2, 1], "block": {"id": "minecraft:glowstone"} }, 
+        { "at": 0, "do": "place", "pos": [5, 2, 1], "block": {"id": "minecraft:glowstone"} }, 
+        { "at": 0, "do": "place", "pos": [7, 2, 1], "block": {"id": "minecraft:glowstone"} }, 
+        { "at": 0, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:brown_mushroom"} }, 
+        { "at": 0, "do": "place", "pos": [2, 2, 0], "block": {"id": "minecraft:red_mushroom"} }, 
+        { "at": 0, "do": "place", "pos": [5, 2, 0], "block": {"id": "minecraft:brown_mushroom"} }, 
+        { "at": 0, "do": "place", "pos": [7, 2, 0], "block": {"id": "minecraft:red_mushroom"} }, 
+        { "at": 2, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:mycelium"} }, 
+        { "at": 2, "do": "place", "pos": [2, 1, 0], "block": {"id": "minecraft:mycelium"} }, 
+        { "at": 2, "do": "place", "pos": [5, 1, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 2, "do": "place", "pos": [7, 1, 0], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 6, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:brown_mushroom"} }, 
+                { "pos": [2, 2, 0], "is": {"id": "minecraft:red_mushroom"  } }, 
+                { "pos": [5, 2, 0], "is": {"id": "minecraft:air"           } }, 
+                { "pos": [7, 2, 0], "is": {"id": "minecraft:air"           } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
