@@ -1,0 +1,49 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "mud_conducts_redstone_to_lamp", 
+    "description": "A lever switched on at the side of a mud block strongly powers the mud, which lights a redstone lamp on its opposite side, because mud is a redstone conductor.", 
+    "tags": ["building", "mud", "redstone", "conductor"], 
+    "minecraftIds": ["minecraft:mud", "minecraft:lever", "minecraft:redstone_lamp", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-2, 0, 0], [2, 1, 0] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [2, 0, 0] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 1, "do": "place", "pos": [1, 1, 0], "block": {"id": "minecraft:mud"} }, 
+        { "at": 1, "do": "place", "pos": [2, 1, 0], "block": {"id": "minecraft:redstone_lamp"} }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:redstone_lamp", "lit": false} }
+            ]
+        }, 
+        {
+            "at": 3, 
+            "do": "place", 
+            "pos": [0, 1, 0], 
+            "block": {"id": "minecraft:lever", "face": "wall", "facing": "west", "powered": false}
+        }, 
+        { "at": 4, "do": "tp", "entity_alias": "player", "pos": [-1.5, 0, 0.5], "rot": [-90, 0] }, 
+        {"at": 4, "do": "interact"}, 
+        {
+            "at": 7, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:mud"                       } }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:redstone_lamp", "lit": true} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

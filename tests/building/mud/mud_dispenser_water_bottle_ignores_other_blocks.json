@@ -1,0 +1,80 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "mud_dispenser_water_bottle_ignores_other_blocks", 
+    "description": "A powered dispenser holding a water bottle facing a grass block or a mud block does not convert it: the potion is shot out instead and the dispenser ends up empty.", 
+    "tags": ["building", "mud", "dispenser", "water-bottle", "edge-case", "redstone"], 
+    "minecraftIds": [
+        "minecraft:mud"           , "minecraft:grass_block"   , "minecraft:dispenser"     , "minecraft:potion"        , 
+        "minecraft:redstone_block"
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [2, 3, 3] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [2, 0, 3] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                {
+                    "pos": [0, 1, 0], 
+                    "block": {
+                        "id": "minecraft:dispenser", 
+                        "facing": "east", 
+                        "nbt": {
+                            "Items": "[{Slot: 0b, count: 1, id: \"minecraft:potion\", components: {\"minecraft:potion_contents\": {potion: \"minecraft:water\"}}}]"
+                        }
+                    }
+                }, 
+                {
+                    "pos": [0, 1, 3], 
+                    "block": {
+                        "id": "minecraft:dispenser", 
+                        "facing": "east", 
+                        "nbt": {
+                            "Items": "[{Slot: 0b, count: 1, id: \"minecraft:potion\", components: {\"minecraft:potion_contents\": {potion: \"minecraft:water\"}}}]"
+                        }
+                    }
+                }, 
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:grass_block"} }, 
+                { "pos": [1, 1, 3], "block": {"id": "minecraft:mud"} }
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 2, 0], "block": {"id": "minecraft:redstone_block"} }, 
+                { "pos": [0, 2, 3], "block": {"id": "minecraft:redstone_block"} }  
+            ]
+        }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:grass_block"} }, 
+                { "pos": [1, 1, 3], "is": {"id": "minecraft:mud"} }, 
+                {
+                    "pos": [0, 1, 0], 
+                    "is": { "id": "minecraft:dispenser", "nbt": {"Items": "[]"} }
+                }, 
+                {
+                    "pos": [0, 1, 3], 
+                    "is": { "id": "minecraft:dispenser", "nbt": {"Items": "[]"} }
+                }, 
+                {"is": "minecraft:item", "exists": true}
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

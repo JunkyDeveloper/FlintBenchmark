@@ -1,0 +1,105 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "mud_dispenser_water_bottle_converts_dirt", 
+    "description": "A powered dispenser holding a water bottle turns dirt, coarse dirt and rooted dirt (the convertible_to_mud tag) in front of it into mud and leaves an empty glass bottle.", 
+    "tags": ["building", "mud", "dispenser", "water-bottle", "redstone"], 
+    "minecraftIds": [
+        "minecraft:mud"           , "minecraft:dirt"          , "minecraft:coarse_dirt"   , "minecraft:rooted_dirt"   , 
+        "minecraft:dispenser"     , "minecraft:potion"        , "minecraft:redstone_block"
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [2, 3, 6] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [2, 0, 6] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                {
+                    "pos": [0, 1, 0], 
+                    "block": {
+                        "id": "minecraft:dispenser", 
+                        "facing": "east", 
+                        "nbt": {
+                            "Items": "[{Slot: 0b, count: 1, id: \"minecraft:potion\", components: {\"minecraft:potion_contents\": {potion: \"minecraft:water\"}}}]"
+                        }
+                    }
+                }, 
+                {
+                    "pos": [0, 1, 3], 
+                    "block": {
+                        "id": "minecraft:dispenser", 
+                        "facing": "east", 
+                        "nbt": {
+                            "Items": "[{Slot: 0b, count: 1, id: \"minecraft:potion\", components: {\"minecraft:potion_contents\": {potion: \"minecraft:water\"}}}]"
+                        }
+                    }
+                }, 
+                {
+                    "pos": [0, 1, 6], 
+                    "block": {
+                        "id": "minecraft:dispenser", 
+                        "facing": "east", 
+                        "nbt": {
+                            "Items": "[{Slot: 0b, count: 1, id: \"minecraft:potion\", components: {\"minecraft:potion_contents\": {potion: \"minecraft:water\"}}}]"
+                        }
+                    }
+                }, 
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:dirt"} }, 
+                { "pos": [1, 1, 3], "block": {"id": "minecraft:coarse_dirt"} }, 
+                { "pos": [1, 1, 6], "block": {"id": "minecraft:rooted_dirt"} }
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 2, 0], "block": {"id": "minecraft:redstone_block"} }, 
+                { "pos": [0, 2, 3], "block": {"id": "minecraft:redstone_block"} }, 
+                { "pos": [0, 2, 6], "block": {"id": "minecraft:redstone_block"} }  
+            ]
+        }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:mud"} }, 
+                { "pos": [1, 1, 3], "is": {"id": "minecraft:mud"} }, 
+                { "pos": [1, 1, 6], "is": {"id": "minecraft:mud"} }, 
+                {
+                    "pos": [0, 1, 0], 
+                    "is": {
+                        "id": "minecraft:dispenser", 
+                        "nbt": {"Items": "[{count: 1, Slot: 0b, id: \"minecraft:glass_bottle\"}]"}
+                    }
+                }, 
+                {
+                    "pos": [0, 1, 3], 
+                    "is": {
+                        "id": "minecraft:dispenser", 
+                        "nbt": {"Items": "[{count: 1, Slot: 0b, id: \"minecraft:glass_bottle\"}]"}
+                    }
+                }, 
+                {
+                    "pos": [0, 1, 6], 
+                    "is": {
+                        "id": "minecraft:dispenser", 
+                        "nbt": {"Items": "[{count: 1, Slot: 0b, id: \"minecraft:glass_bottle\"}]"}
+                    }
+                }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
