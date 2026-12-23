@@ -1,0 +1,66 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "lily_pad_survives_on_supports", 
+    "description": "A lily pad on a still water source, ice, frosted ice and a waterlogged slab stays in place after a neighbor update, because each has still water or a supports_lily_pad block below it.", 
+    "tags": ["vegetation", "lily_pad", "support", "water", "ice", "neighbor-update"], 
+    "minecraftIds": [
+        "minecraft:lily_pad"   , "minecraft:water"      , "minecraft:ice"        , "minecraft:frosted_ice", 
+        "minecraft:stone_slab" , "minecraft:stone"      
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, -1, -1], [5, 3, 3] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, -1, -1], [5, 0, 3] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:water", "level": 0} }, 
+        { "at": 0, "do": "place", "pos": [1, 0, 0], "block": {"id": "minecraft:ice"} }, 
+        { "at": 0, "do": "place", "pos": [2, 0, 0], "block": {"id": "minecraft:frosted_ice", "age": 0} }, 
+        {
+            "at": 0, 
+            "do": "place", 
+            "pos": [3, 0, 0], 
+            "block": {"id": "minecraft:stone_slab", "type": "bottom", "waterlogged": true}
+        }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:lily_pad"} }, 
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:lily_pad"} }, 
+                { "pos": [2, 1, 0], "block": {"id": "minecraft:lily_pad"} }, 
+                { "pos": [3, 1, 0], "block": {"id": "minecraft:lily_pad"} }  
+            ]
+        }, 
+        {
+            "at": 3, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 1], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [1, 1, 1], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [2, 1, 1], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [3, 1, 1], "block": {"id": "minecraft:stone"} }  
+            ]
+        }, 
+        {
+            "at": 6, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:lily_pad"} }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:lily_pad"} }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:lily_pad"} }, 
+                { "pos": [3, 1, 0], "is": {"id": "minecraft:lily_pad"} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

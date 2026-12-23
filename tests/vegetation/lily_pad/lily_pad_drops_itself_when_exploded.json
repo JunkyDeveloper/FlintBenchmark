@@ -1,0 +1,56 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "lily_pad_drops_itself_when_exploded", 
+    "description": "A lily pad destroyed by a nearby TNT explosion drops exactly one lily pad item from its block loot table (drop_self).", 
+    "tags": ["vegetation", "lily_pad", "drops", "explosion", "loot-table"], 
+    "minecraftIds": ["minecraft:lily_pad", "minecraft:ice", "minecraft:obsidian", "minecraft:tnt", "minecraft:item"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-3, -1, -3], [4, 3, 3] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-3, -1, -3], [4, 0, 3] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:ice"} }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:lily_pad"} }, 
+        {
+            "at": 3, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:lily_pad"}                  }, 
+                {                   "is": "minecraft:item"            , "exists": false }  
+            ]
+        }, 
+        {
+            "at": 4, 
+            "do": "summon", 
+            "entity_alias": "tnt", 
+            "entity_type": "minecraft:tnt", 
+            "pos": [2.5, 1, 0.5], 
+            "nbt": {"fuse": "1s"}
+        }, 
+        {
+            "at": 15, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:air"} }, 
+                {
+                    "is": "minecraft:item", 
+                    "exists": true, 
+                    "count": 1, 
+                    "Item.id": "\"minecraft:lily_pad\"", 
+                    "Item.count": "1"
+                }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

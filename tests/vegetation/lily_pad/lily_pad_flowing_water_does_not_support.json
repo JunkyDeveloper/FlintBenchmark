@@ -1,0 +1,53 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "lily_pad_flowing_water_does_not_support", 
+    "description": "A lily pad whose ice support is replaced by flowing water pops off, while one whose ice support is replaced by a water source stays, because only the source fluid is in supports_lily_pad.", 
+    "tags": ["vegetation", "lily_pad", "support", "water", "neighbor-update"], 
+    "minecraftIds": ["minecraft:lily_pad", "minecraft:ice", "minecraft:water", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, -1, -1], [5, 3, 3] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, -1, -1], [5, 0, 3] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:ice"} }, 
+        { "at": 0, "do": "place", "pos": [3, 0, 0], "block": {"id": "minecraft:ice"} }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:lily_pad"} }, 
+                { "pos": [3, 1, 0], "block": {"id": "minecraft:lily_pad"} }  
+            ]
+        }, 
+        {
+            "at": 3, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:lily_pad"} }, 
+                { "pos": [3, 1, 0], "is": {"id": "minecraft:lily_pad"} }  
+            ]
+        }, 
+        { "at": 4, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:water", "level": 3} }, 
+        { "at": 4, "do": "place", "pos": [3, 0, 0], "block": {"id": "minecraft:water", "level": 0} }, 
+        {
+            "at": 7, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:air"     } }, 
+                { "pos": [3, 1, 0], "is": {"id": "minecraft:lily_pad"} }, 
+                { "pos": [3, 0, 0], "is": {"id": "minecraft:water"   } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
