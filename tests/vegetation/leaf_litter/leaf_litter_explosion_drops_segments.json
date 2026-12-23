@@ -1,0 +1,67 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "leaf_litter_explosion_drops_segments", 
+    "description": "A leaf litter with three segments next to a primed TNT on an obsidian floor is destroyed by the explosion and drops three leaf litter items from its loot table. The tnt_explosion_drop_decay gamerule is pinned to false so the drop count is not reduced by explosion decay.", 
+    "tags": ["vegetation", "leaf_litter", "drops", "explosion", "tnt"], 
+    "minecraftIds": ["minecraft:leaf_litter", "minecraft:obsidian", "minecraft:tnt", "minecraft:item"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, -1, -1], [12, 4, 2] ]
+        }, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs"              : false, 
+                "minecraft:advance_time"            : false, 
+                "minecraft:advance_weather"         : false, 
+                "minecraft:tnt_explosion_drop_decay": false  
+            }
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, -1, -1], [12, 0, 2] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place", 
+            "pos": [8, 1, 0], 
+            "block": {"id": "minecraft:leaf_litter", "segment_amount": 3, "facing": "north"}
+        }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [8, 1, 0], "is": {"id": "minecraft:leaf_litter", "segment_amount": 3} }
+            ]
+        }, 
+        {
+            "at": 3, 
+            "do": "summon", 
+            "entity_alias": "tnt", 
+            "entity_type": "minecraft:tnt", 
+            "pos": [10.5, 1, 0.5], 
+            "nbt": {"fuse": "1s"}
+        }, 
+        {
+            "at": 40, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [8, 1, 0], "is": {"id": "minecraft:air"} }, 
+                {
+                    "is": "minecraft:item", 
+                    "exists": true, 
+                    "count": 1, 
+                    "Item.id": "minecraft:leaf_litter", 
+                    "Item.count": 3
+                }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
