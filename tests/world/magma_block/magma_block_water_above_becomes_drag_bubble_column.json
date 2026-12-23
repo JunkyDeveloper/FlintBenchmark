@@ -1,0 +1,38 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "magma_block_water_above_becomes_drag_bubble_column", 
+    "description": "A water source on top of a magma block turns into a bubble column with drag=true, because magma is in the enables_bubble_column_drag_down tag (VanillaBlockTagsProvider.java:1089), which LiquidBlock.java:192 uses to schedule the update and BubbleColumnBlock.java:109-110 uses to pick drag=true.", 
+    "tags": ["world", "magma-block", "bubble-column", "tag"], 
+    "minecraftIds": ["minecraft:magma_block", "minecraft:water", "minecraft:bubble_column", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [1, 2, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [ 0, 0,  0], "block": {"id": "minecraft:magma_block"} }, 
+                { "pos": [ 1, 1,  0], "block": {"id": "minecraft:stone"      } }, 
+                { "pos": [-1, 1,  0], "block": {"id": "minecraft:stone"      } }, 
+                { "pos": [ 0, 1,  1], "block": {"id": "minecraft:stone"      } }, 
+                { "pos": [ 0, 1, -1], "block": {"id": "minecraft:stone"      } }  
+            ]
+        }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:water", "level": 0} }, 
+        {
+            "at": 40, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:magma_block"                } }, 
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:bubble_column", "drag": true} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
