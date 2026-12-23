@@ -1,0 +1,42 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "mud_dripstone_turns_mud_into_clay", 
+    "description": "A mud block two blocks above the root of a downward pointed dripstone stalactite is turned into clay by the stalactite's random ticks.", 
+    "tags": ["building", "mud", "dripstone", "clay", "random-tick"], 
+    "minecraftIds": ["minecraft:mud", "minecraft:clay", "minecraft:pointed_dripstone", "minecraft:dripstone_block"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [0, 6, 0] ]
+        }, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 4096
+            }
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 5, 0], "block": {"id": "minecraft:mud"} }, 
+        { "at": 0, "do": "place", "pos": [0, 4, 0], "block": {"id": "minecraft:dripstone_block"} }, 
+        {
+            "at": 1, 
+            "do": "place", 
+            "pos": [0, 3, 0], 
+            "block": {"id": "minecraft:pointed_dripstone", "vertical_direction": "down", "thickness": "tip"}
+        }, 
+        {
+            "at": 15, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 5, 0], "is": {"id": "minecraft:clay"           } }, 
+                { "pos": [0, 4, 0], "is": {"id": "minecraft:dripstone_block"} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
