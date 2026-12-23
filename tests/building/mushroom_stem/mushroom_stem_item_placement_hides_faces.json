@@ -1,0 +1,65 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "mushroom_stem_item_placement_hides_faces", 
+    "description": "A survival player placing a stem on top of a stem that has stems on both sides gets a stem with down, east and west false and the other faces true, and one item is used up.", 
+    "tags": ["building", "mushroom-stem", "placement", "block-state", "player"], 
+    "minecraftIds": ["minecraft:mushroom_stem"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [1, 5, 1] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:mushroom_stem", "count": 2} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [1, 0, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 1, -1], [1, 5, 1] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [ 0, 1, 0], "block": {"id": "minecraft:mushroom_stem"} }, 
+                { "pos": [ 1, 2, 0], "block": {"id": "minecraft:mushroom_stem"} }, 
+                { "pos": [-1, 2, 0], "block": {"id": "minecraft:mushroom_stem"} }  
+            ]
+        }, 
+        { "at": 2, "do": "tp", "entity_alias": "player", "pos": [0.5, 4, 0.5], "rot": [0, 90] }, 
+        {"at": 2, "do": "interact"}, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 2, 0], 
+                    "is": {
+                        "id": "minecraft:mushroom_stem", 
+                        "down": false, 
+                        "east": false, 
+                        "west": false, 
+                        "up": true, 
+                        "north": true, 
+                        "south": true
+                    }
+                }, 
+                { "slot": "hotbar1", "is": {"id": "minecraft:mushroom_stem", "count": 1} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
