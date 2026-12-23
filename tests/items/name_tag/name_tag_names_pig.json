@@ -1,0 +1,42 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "minecraftIds": ["minecraft:name_tag", "minecraft:pig"], 
+    "name": "name_tag_names_pig", 
+    "description": "Using a name tag called Bob on a pig sets the pig's CustomName and uses up the tag.", 
+    "tags": ["item", "name_tag", "entity", "pig"], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [0, 3, 4] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:name_tag", "count": 1, "custom_name": "\"Bob\""} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [0, 0, 3] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "tp", "entity_alias": "player", "pos": [0.5, 1, 0.5], "rot": [0, 30] }, 
+        {
+            "at": 0, 
+            "do": "summon", 
+            "entity_alias": "pig", 
+            "entity_type": "minecraft:pig", 
+            "pos": [0.5, 1, 2.5], 
+            "NoAI": "1b"
+        }, 
+        {"at": 1, "do": "interact"}, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [ {"entity_alias": "pig", "CustomName": "Bob"}, {"slot": "hotbar1", "is": "empty"} ]
+        }
+    ]
+}
+
