@@ -1,0 +1,88 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "melon_stem_mature_no_melon_without_valid_spot", 
+    "description": "A mature melon stem whose free neighbours have no suitable ground below, or are not air, never grows a melon, while a control stem with one valid dirt side does.", 
+    "tags": ["vegetation", "stem", "melon", "fruit", "support", "random-tick"], 
+    "minecraftIds": [
+        "minecraft:farmland"           , "minecraft:water"              , "minecraft:dirt"               , 
+        "minecraft:melon_stem"         , "minecraft:melon"              , "minecraft:attached_melon_stem"
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-2, 0, -1], [9, 4, 1] ]
+        }, 
+        "player": {"game_mode": "Spectator"}, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 4096
+            }
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-2, 0, -1], [9, 4, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 4, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [0, 4, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 4, 
+            "do": "fill", 
+            "region": [ [8, 1, 0], [8, 4, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        { "at": 4, "do": "place", "pos": [1, 1, 0], "block": {"id": "minecraft:air"} }, 
+        { "at": 4, "do": "place", "pos": [-1, 1, 0], "block": {"id": "minecraft:air"} }, 
+        { "at": 4, "do": "place", "pos": [-1, 0, 0], "block": {"id": "minecraft:air"} }, 
+        { "at": 4, "do": "place", "pos": [9, 1, 0], "block": {"id": "minecraft:air"} }, 
+        {
+            "at": 4, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 0, 0], "block": {"id": "minecraft:farmland"  , "moisture": 7          } }, 
+                { "pos": [0, 0, 1], "block": {"id": "minecraft:water"                              } }, 
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:melon_stem",                "age": 7} }, 
+                { "pos": [8, 0, 0], "block": {"id": "minecraft:farmland"  , "moisture": 7          } }, 
+                { "pos": [8, 0, 1], "block": {"id": "minecraft:water"                              } }, 
+                { "pos": [9, 0, 0], "block": {"id": "minecraft:dirt"                               } }, 
+                { "pos": [8, 1, 0], "block": {"id": "minecraft:melon_stem",                "age": 7} }  
+            ]
+        }, 
+        {
+            "at": [100, 200, 300, 400, 500], 
+            "do": "assert", 
+            "checks": [
+                { "pos": [ 0, 1, 0], "is": {"id": "minecraft:melon_stem", "age": 7} }, 
+                { "pos": [ 1, 1, 0], "is": {"id": "minecraft:air"                 } }, 
+                { "pos": [-1, 1, 0], "is": {"id": "minecraft:air"                 } }, 
+                { "pos": [ 8, 0, 0], "is": {"id": "minecraft:farmland"            } }  
+            ]
+        }, 
+        {
+            "at": 600, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [ 0, 1,  0], "is": {"id": "minecraft:melon_stem"         , "age": 7                  } }, 
+                { "pos": [ 1, 1,  0], "is": {"id": "minecraft:air"                                            } }, 
+                { "pos": [-1, 1,  0], "is": {"id": "minecraft:air"                                            } }, 
+                { "pos": [ 0, 1,  1], "is": {"id": "minecraft:stone"                                          } }, 
+                { "pos": [ 0, 1, -1], "is": {"id": "minecraft:stone"                                          } }, 
+                { "pos": [ 8, 1,  0], "is": {"id": "minecraft:attached_melon_stem",           "facing": "east"} }, 
+                { "pos": [ 9, 1,  0], "is": {"id": "minecraft:melon"                                          } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
