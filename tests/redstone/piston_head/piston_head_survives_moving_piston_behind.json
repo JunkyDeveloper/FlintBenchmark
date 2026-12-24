@@ -1,0 +1,60 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "piston_head_survives_moving_piston_behind", 
+    "description": "A piston head stays when a moving_piston facing the same way is placed behind it, but turns to air when the moving_piston behind it faces another direction.", 
+    "tags": ["piston", "piston-head", "moving-piston", "update-shape"], 
+    "minecraftIds": ["minecraft:piston_head", "minecraft:moving_piston", "minecraft:obsidian"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [8, 4, 4] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [8, 0, 4] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                {
+                    "pos": [5, 1, 1], 
+                    "block": {"id": "minecraft:piston_head", "facing": "east", "type": "normal", "short": "false"}
+                }, 
+                {
+                    "pos": [5, 1, 3], 
+                    "block": {"id": "minecraft:piston_head", "facing": "east", "type": "normal", "short": "false"}
+                }
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "place", 
+            "pos": [4, 1, 1], 
+            "block": {"id": "minecraft:moving_piston", "facing": "east", "type": "normal"}
+        }, 
+        {
+            "at": 3, 
+            "do": "place", 
+            "pos": [4, 1, 3], 
+            "block": {"id": "minecraft:moving_piston", "facing": "north", "type": "normal"}
+        }, 
+        {
+            "at": 6, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [4, 1, 1], "is": {"id": "minecraft:moving_piston", "facing": "east"                   } }, 
+                { "pos": [5, 1, 1], "is": {"id": "minecraft:piston_head"  , "facing": "east" , "type": "normal"} }, 
+                { "pos": [4, 1, 3], "is": {"id": "minecraft:moving_piston", "facing": "north"                  } }, 
+                { "pos": [5, 1, 3], "is": {"id": "minecraft:air"                                               } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
