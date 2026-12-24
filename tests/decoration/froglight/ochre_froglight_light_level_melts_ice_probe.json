@@ -1,0 +1,50 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "ochre_froglight_light_level_melts_ice_probe", 
+    "description": "An ochre froglight emits block light 15. Ice is only used as a light probe: ice melts when block light is above 10, so ice 4 blocks away through air (light 11) melts into water while ice 5 blocks away (light 10) stays ice. Representative of ochre, verdant and pearlescent froglight.", 
+    "tags": ["decoration", "froglight", "light", "random-tick", "modifies-gamerule"], 
+    "minecraftIds": ["minecraft:ochre_froglight", "minecraft:ice", "minecraft:water", "minecraft:obsidian"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [10, 3, 10] ]
+        }, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 4096
+            }
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [10, 0, 10] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [1.5, 1, 1.5] }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [5, 1,  5], "block": {"id": "minecraft:ochre_froglight", "axis": "y"} }, 
+                { "pos": [9, 1,  5], "block": {"id": "minecraft:ice"                         } }, 
+                { "pos": [5, 1, 10], "block": {"id": "minecraft:ice"                         } }  
+            ]
+        }, 
+        {
+            "at": 150, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [9, 1,  5], "is": {"id": "minecraft:water"} }, 
+                { "pos": [5, 1, 10], "is": {"id": "minecraft:ice"  } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
