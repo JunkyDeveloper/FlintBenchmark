@@ -1,0 +1,67 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "pale_hanging_moss_piston_pops", 
+    "description": "A piston extending into pale hanging moss destroys it without dropping an item.", 
+    "tags": ["vegetation", "pale-hanging-moss", "piston", "push-reaction", "drops"], 
+    "minecraftIds": [
+        "minecraft:pale_hanging_moss", "minecraft:piston"           , "minecraft:redstone_block"   , 
+        "minecraft:piston_head"      , "minecraft:stone"            
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [5, 5, 3] ]
+        }, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 0
+            }
+        }, 
+        "player": {"game_mode": "Survival"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [5, 5, 3] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 4, 
+            "do": "fill", 
+            "region": [ [0, 3, 0], [0, 3, 1] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 4, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 3, 0], "block": {"id": "minecraft:pale_hanging_moss", "tip": true}               }, 
+                { "pos": [0, 3, 1], "block": {"id": "minecraft:piston", "facing": "north", "extended": false} }  
+            ]
+        }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 3, 0], "is": {"id": "minecraft:pale_hanging_moss"} }
+            ]
+        }, 
+        { "at": 5, "do": "place", "pos": [0, 3, 2], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 12, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 3, 1], "is": {"id": "minecraft:piston", "extended": true, "facing": "north"} }, 
+                { "pos": [0, 3, 0], "is": {"id": "minecraft:piston_head", "facing": "north"} }             , 
+                {"is": "minecraft:item", "exists": false}                                                    
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

@@ -1,0 +1,63 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "pale_hanging_moss_bonemeal_blocked_below", 
+    "description": "Bone meal on a moss tip with a solid block below it does nothing and the bone meal is kept.", 
+    "tags": ["vegetation", "pale-hanging-moss", "bone-meal", "growth", "player"], 
+    "minecraftIds": ["minecraft:pale_hanging_moss", "minecraft:bone_meal", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [5, 5, 3] ]
+        }, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 0
+            }
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:bone_meal", "count": 2} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [5, 5, 3] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 4, 
+            "do": "fill", 
+            "region": [ [0, 2, 0], [0, 4, 2] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 4, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 3, 0], "block": {"id": "minecraft:stone"                         } }, 
+                { "pos": [0, 4, 0], "block": {"id": "minecraft:pale_hanging_moss", "tip": true} }  
+            ]
+        }, 
+        { "at": 5, "do": "tp", "entity_alias": "player", "pos": [0.5, 2, 2.5], "rot": [180, -29] }, 
+        {"at": 5, "do": "interact"}, 
+        {
+            "at": 7, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 3, 0], "is": {"id": "minecraft:stone"}                                             }, 
+                { "pos": [0, 4, 0], "is": {"id": "minecraft:pale_hanging_moss", "tip": true}                    }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:air"}                                               }, 
+                {                   "is": {"id": "minecraft:bone_meal", "count": 2}         , "slot": "hotbar1" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
