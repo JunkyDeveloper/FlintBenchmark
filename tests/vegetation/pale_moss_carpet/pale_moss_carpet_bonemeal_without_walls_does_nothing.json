@@ -1,0 +1,52 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "pale_moss_carpet_bonemeal_without_walls_does_nothing", 
+    "description": "Bone meal on a carpet with no walls nearby cannot create a top layer, so nothing changes and the bone meal is not consumed.", 
+    "tags": ["vegetation", "pale_moss_carpet", "bone-meal", "player"], 
+    "minecraftIds": ["minecraft:pale_moss_carpet", "minecraft:stone", "minecraft:bone_meal"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-2, 0, -2], [2, 5, 2] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:bone_meal", "count": 1} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:stone"           } }, 
+                { "pos": [0, 2, 0], "block": {"id": "minecraft:pale_moss_carpet"} }  
+            ]
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [0.5, 4, 0.5], "rot": [0, 90] }, 
+        {"at": 2, "do": "interact"}, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 2, 0], 
+                    "is": {
+                        "id"    : "minecraft:pale_moss_carpet", 
+                        "bottom": "true"                      , 
+                        "north" : "none"                      , 
+                        "east"  : "none"                      , 
+                        "south" : "none"                      , 
+                        "west"  : "none"                        
+                    }
+                }, 
+                { "pos": [0, 3, 0], "is": {"id": "minecraft:air"} }, 
+                { "is": {"id": "minecraft:bone_meal", "count": 1}, "slot": "hotbar1" }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

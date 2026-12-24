@@ -1,0 +1,61 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "pale_moss_carpet_explosion_drops_one_item", 
+    "description": "A TNT explosion destroys a two-layer carpet and drops exactly one pale moss carpet item, because only the base layer has loot.", 
+    "tags": ["vegetation", "pale_moss_carpet", "explosion", "drops"], 
+    "minecraftIds": ["minecraft:pale_moss_carpet", "minecraft:obsidian", "minecraft:tnt"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-3, 0, -2], [2, 5, 2] ]
+        }, 
+        "isolate": true
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-3, 0, -2], [2, 0, 2] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:obsidian"                                           } }, 
+                { "pos": [1, 2, 0], "block": {"id": "minecraft:obsidian"                                           } }, 
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:pale_moss_carpet", "bottom": "true" , "east": "tall"} }, 
+                { "pos": [0, 2, 0], "block": {"id": "minecraft:pale_moss_carpet", "bottom": "false", "east": "low" } }  
+            ]
+        }, 
+        {
+            "at": 1, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:pale_moss_carpet", "bottom": "true" , "east": "tall"} }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:pale_moss_carpet", "bottom": "false", "east": "low" } }  
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "summon", 
+            "entity_alias": "tnt", 
+            "entity_type": "minecraft:tnt", 
+            "pos": [-1.5, 1, 0.5], 
+            "nbt": {"fuse": "1s"}
+        }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:air"} }                          , 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:air"} }                          , 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:obsidian"} }                     , 
+                {"is": "minecraft:item", "count": 1, "Item.id": "minecraft:pale_moss_carpet"}  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
