@@ -1,0 +1,48 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "piston_not_powered_by_block_in_front", 
+    "description": "A redstone block directly in front of a piston does not power it (getNeighborSignal skips the facing direction), so it stays retracted, while a control piston with a redstone block above it extends.", 
+    "tags": ["piston", "redstone", "edge-case", "facing"], 
+    "minecraftIds": ["minecraft:piston", "minecraft:piston_head", "minecraft:redstone_block", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [3, 2, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:piston", "facing": "east", "extended": false} }, 
+                { "pos": [0, 1, 2], "block": {"id": "minecraft:piston", "facing": "east", "extended": false} }, 
+                { "pos": [2, 1, 0], "block": {"id": "minecraft:stone"                                      } }, 
+                { "pos": [1, 1, 2], "block": {"id": "minecraft:stone"                                      } }  
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:redstone_block"} }, 
+                { "pos": [0, 2, 2], "block": {"id": "minecraft:redstone_block"} }  
+            ]
+        }, 
+        {
+            "at": 12, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:piston"        , "extended": false} }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:redstone_block"                   } }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:stone"                            } }, 
+                { "pos": [0, 1, 2], "is": {"id": "minecraft:piston"        , "extended": true } }, 
+                { "pos": [1, 1, 2], "is": {"id": "minecraft:piston_head"                      } }, 
+                { "pos": [2, 1, 2], "is": {"id": "minecraft:stone"                            } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

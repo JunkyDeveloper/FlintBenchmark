@@ -1,0 +1,45 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "piston_blocked_at_build_height_limit", 
+    "description": "At the top of the world (y=319) a powered piston facing up does not extend, and a piston one block lower cannot push a stone block sitting at y=319 upward (isPushable rejects positions beyond the maximum Y and pushing UP at the maximum Y).", 
+    "tags": ["piston", "build-height", "edge-case", "redstone"], 
+    "minecraftIds": ["minecraft:piston", "minecraft:redstone_block", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "center": true, 
+        "cleanup": {
+            "region": [ [0, 0, 0], [4, 319, 0] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 319, 0], "block": {"id": "minecraft:piston", "facing": "up", "extended": false} }, 
+                { "pos": [3, 318, 0], "block": {"id": "minecraft:piston", "facing": "up", "extended": false} }, 
+                { "pos": [3, 319, 0], "block": {"id": "minecraft:stone"                                    } }  
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [1, 319, 0], "block": {"id": "minecraft:redstone_block"} }, 
+                { "pos": [4, 318, 0], "block": {"id": "minecraft:redstone_block"} }  
+            ]
+        }, 
+        {
+            "at": 12, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 319, 0], "is": {"id": "minecraft:piston", "facing": "up", "extended": false} }, 
+                { "pos": [3, 318, 0], "is": {"id": "minecraft:piston", "facing": "up", "extended": false} }, 
+                { "pos": [3, 319, 0], "is": {"id": "minecraft:stone"                                    } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

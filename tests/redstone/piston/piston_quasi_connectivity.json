@@ -1,0 +1,57 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "piston_quasi_connectivity", 
+    "description": "A piston is powered by a redstone block two cells above it (quasi-connectivity through the cell above): placed after the block it extends at once; placed before, it stays retracted until a block update at the cell above (a stone placed there) makes it re-check.", 
+    "tags": ["piston", "redstone", "quasi-connectivity", "edge-case"], 
+    "minecraftIds": ["minecraft:piston", "minecraft:piston_head", "minecraft:redstone_block", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [3, 3, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 3, 0], "block": {"id": "minecraft:redstone_block"                                     } }, 
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:stone"                                              } }, 
+                { "pos": [1, 1, 2], "block": {"id": "minecraft:stone"                                              } }, 
+                { "pos": [0, 1, 2], "block": {"id": "minecraft:piston"        , "facing": "east", "extended": false} }  
+            ]
+        }, 
+        {
+            "at": 1, 
+            "do": "place", 
+            "pos": [0, 1, 0], 
+            "block": {"id": "minecraft:piston", "facing": "east", "extended": false}
+        }, 
+        { "at": 2, "do": "place", "pos": [0, 3, 2], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:piston"     , "extended": true } }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:piston_head"                   } }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:stone"                         } }, 
+                { "pos": [0, 1, 2], "is": {"id": "minecraft:piston"     , "extended": false} }, 
+                { "pos": [1, 1, 2], "is": {"id": "minecraft:stone"                         } }, 
+                { "pos": [2, 1, 2], "is": {"id": "minecraft:air"                           } }  
+            ]
+        }, 
+        { "at": 11, "do": "place", "pos": [0, 2, 2], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 20, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 2], "is": {"id": "minecraft:piston"     , "extended": true} }, 
+                { "pos": [1, 1, 2], "is": {"id": "minecraft:piston_head"                  } }, 
+                { "pos": [2, 1, 2], "is": {"id": "minecraft:stone"                        } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

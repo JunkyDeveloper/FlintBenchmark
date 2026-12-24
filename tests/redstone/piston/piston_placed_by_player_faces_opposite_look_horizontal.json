@@ -1,0 +1,45 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "piston_placed_by_player_faces_opposite_look_horizontal", 
+    "description": "A piston placed by a player looking horizontally east at a wall faces west, back toward the player (getNearestLookingDirection().getOpposite()), and starts retracted.", 
+    "tags": ["piston", "placement", "facing", "player"], 
+    "minecraftIds": ["minecraft:piston", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [3, 3, 1] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:piston", "count": 1} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [3, 0, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [3, 1, 0], [3, 3, 0] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [1.5, 1, 0.5], "rot": [-90, 0] }, 
+        {"at": 2, "do": "interact"}, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 2, 0], "is": {"id": "minecraft:piston", "facing": "west", "extended": false} }, 
+                { "pos": [3, 2, 0], "is": {"id": "minecraft:stone"                                      } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
