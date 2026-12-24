@@ -1,0 +1,49 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "piston_head_removed_destroys_base_with_drop", 
+    "description": "Removing the head of an extended piston destroys the matching base too (PistonHeadBlock.affectNeighborsAfterRemoval calls destroyBlock with drops), so both cells become air and one piston item drops.", 
+    "tags": ["piston", "piston-head", "drops", "edge-case"], 
+    "minecraftIds": ["minecraft:piston", "minecraft:piston_head", "minecraft:redstone_block", "minecraft:obsidian"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [7, 2, 0] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [7, 0, 0] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place", 
+            "pos": [6, 1, 0], 
+            "block": {"id": "minecraft:piston", "facing": "east", "extended": false}
+        }, 
+        { "at": 2, "do": "place", "pos": [6, 2, 0], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [6, 1, 0], "is": {"id": "minecraft:piston"     , "extended": true                  } }, 
+                { "pos": [7, 1, 0], "is": {"id": "minecraft:piston_head",                   "facing": "east"} }  
+            ]
+        }, 
+        { "at": 11, "do": "remove", "pos": [7, 1, 0] }, 
+        {
+            "at": 14, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [6, 1, 0], "is": {"id": "minecraft:air"}                                            }, 
+                { "pos": [7, 1, 0], "is": {"id": "minecraft:air"}                                            }, 
+                {                   "is": "minecraft:item"       , "count": 1, "Item.id": "minecraft:piston" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

@@ -1,0 +1,43 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "piston_pushes_twelve_blocks", 
+    "description": "A piston pushes a line of exactly 12 blocks (the push limit): every stone block moves one cell forward and the head takes the first cell.", 
+    "tags": ["piston", "push-limit", "redstone"], 
+    "minecraftIds": ["minecraft:piston", "minecraft:piston_head", "minecraft:redstone_block", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [14, 2, 0] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [1, 1, 0], [12, 1, 0] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "place", 
+            "pos": [0, 1, 0], 
+            "block": {"id": "minecraft:piston", "facing": "east", "extended": false}
+        }, 
+        { "at": 2, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 15, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [ 0, 1, 0], "is": {"id": "minecraft:piston"     , "extended": true} }, 
+                { "pos": [ 1, 1, 0], "is": {"id": "minecraft:piston_head"                  } }, 
+                { "pos": [ 2, 1, 0], "is": {"id": "minecraft:stone"                        } }, 
+                { "pos": [ 7, 1, 0], "is": {"id": "minecraft:stone"                        } }, 
+                { "pos": [13, 1, 0], "is": {"id": "minecraft:stone"                        } }, 
+                { "pos": [14, 1, 0], "is": {"id": "minecraft:air"                          } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

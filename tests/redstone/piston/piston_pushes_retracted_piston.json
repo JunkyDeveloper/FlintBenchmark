@@ -1,0 +1,38 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "piston_pushes_retracted_piston", 
+    "description": "A retracted piston is pushable even though pistons are IMMOVEABLE (isPushable special-cases them): a powered piston pushes a retracted piston and the stone block behind it one cell forward, and the pushed piston keeps its facing and stays retracted.", 
+    "tags": ["piston", "push-reaction", "redstone"], 
+    "minecraftIds": ["minecraft:piston", "minecraft:piston_head", "minecraft:redstone_block", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, 0], [4, 2, 0] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:piston", "facing": "east" , "extended": false} }, 
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:piston", "facing": "north", "extended": false} }, 
+                { "pos": [2, 1, 0], "block": {"id": "minecraft:stone"                                       } }  
+            ]
+        }, 
+        { "at": 2, "do": "place", "pos": [-1, 1, 0], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 12, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:piston"     , "facing": "east" , "extended": true } }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:piston_head", "facing": "east"                    } }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:piston"     , "facing": "north", "extended": false} }, 
+                { "pos": [3, 1, 0], "is": {"id": "minecraft:stone"                                            } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

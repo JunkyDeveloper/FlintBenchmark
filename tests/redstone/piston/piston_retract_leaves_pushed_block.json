@@ -1,0 +1,46 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "piston_retract_leaves_pushed_block", 
+    "description": "When the power is removed, a non-sticky piston retracts and removes only its head: the block it pushed stays one block further, and the cell in front of the piston is empty.", 
+    "tags": ["piston", "retract", "redstone"], 
+    "minecraftIds": ["minecraft:piston", "minecraft:piston_head", "minecraft:redstone_block", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [3, 2, 0] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:piston", "facing": "east", "extended": false} }, 
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:stone"                                      } }  
+            ]
+        }, 
+        { "at": 2, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:piston"     , "extended": true} }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:piston_head"                  } }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:stone"                        } }  
+            ]
+        }, 
+        { "at": 11, "do": "remove", "pos": [0, 2, 0] }, 
+        {
+            "at": 20, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:piston", "facing": "east", "extended": false} }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:air"                                        } }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:stone"                                      } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
