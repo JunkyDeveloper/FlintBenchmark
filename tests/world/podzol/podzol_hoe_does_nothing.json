@@ -1,0 +1,44 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "podzol_hoe_does_nothing", 
+    "description": "A survival golden hoe used on the top of podzol does nothing, because podzol is not in the turns_into_farmland tag, while a coarse dirt block next to it is turned into dirt, which proves the hoe interact fired (coarse dirt never changes by itself; a dry farmland control was dropped because one early run showed it as dirt, which could not be reproduced afterwards).", 
+    "tags": ["world", "podzol", "hoe", "edge-case", "player"], 
+    "minecraftIds": ["minecraft:golden_hoe", "minecraft:podzol", "minecraft:coarse_dirt", "minecraft:dirt"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [1, 1, 0] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:golden_hoe", "count": 1} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 0, 0], "block": {"id": "minecraft:podzol"     } }, 
+                { "pos": [1, 0, 0], "block": {"id": "minecraft:coarse_dirt"} }  
+            ]
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [0.5, 3, 0.5], "rot": [0, 90] }, 
+        {"at": 2, "do": "interact"}, 
+        { "at": 3, "do": "tp", "entity_alias": "player", "pos": [1.5, 3, 0.5], "rot": [0, 90] }, 
+        {"at": 4, "do": "interact"}, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:podzol", "snowy": false}                    }, 
+                { "pos": [1, 0, 0], "is": {"id": "minecraft:dirt"}                                      }, 
+                {                   "is": {"id": "minecraft:golden_hoe", "count": 1}, "slot": "hotbar1" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

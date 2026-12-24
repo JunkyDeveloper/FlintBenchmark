@@ -1,0 +1,66 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "podzol_snowy_follows_block_above", 
+    "description": "Podzol becomes snowy=true when snow, a snow block or powder snow is placed on it, stays snowy=false under stone or with snow only at its side, and returns to snowy=false once the snow above is removed.", 
+    "tags": ["world", "podzol", "snowy", "neighbor-update"], 
+    "minecraftIds": [
+        "minecraft:podzol"     , "minecraft:snow"       , "minecraft:snow_block" , "minecraft:powder_snow", 
+        "minecraft:stone"      
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [6, 3, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 0, 0], "block": {"id": "minecraft:podzol"} }, 
+                { "pos": [1, 0, 0], "block": {"id": "minecraft:podzol"} }, 
+                { "pos": [2, 0, 0], "block": {"id": "minecraft:podzol"} }, 
+                { "pos": [3, 0, 0], "block": {"id": "minecraft:podzol"} }, 
+                { "pos": [4, 0, 0], "block": {"id": "minecraft:podzol"} }, 
+                { "pos": [5, 0, 0], "block": {"id": "minecraft:podzol"} }  
+            ]
+        }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:snow"       , "layers": 1} }, 
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:snow_block"              } }, 
+                { "pos": [2, 1, 0], "block": {"id": "minecraft:powder_snow"             } }, 
+                { "pos": [3, 1, 0], "block": {"id": "minecraft:stone"                   } }, 
+                { "pos": [4, 0, 1], "block": {"id": "minecraft:snow_block"              } }, 
+                { "pos": [5, 1, 0], "block": {"id": "minecraft:snow_block"              } }  
+            ]
+        }, 
+        {
+            "at": 3, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:podzol", "snowy": true } }, 
+                { "pos": [1, 0, 0], "is": {"id": "minecraft:podzol", "snowy": true } }, 
+                { "pos": [2, 0, 0], "is": {"id": "minecraft:podzol", "snowy": true } }, 
+                { "pos": [3, 0, 0], "is": {"id": "minecraft:podzol", "snowy": false} }, 
+                { "pos": [4, 0, 0], "is": {"id": "minecraft:podzol", "snowy": false} }, 
+                { "pos": [5, 0, 0], "is": {"id": "minecraft:podzol", "snowy": true } }  
+            ]
+        }, 
+        { "at": 4, "do": "remove", "pos": [5, 1, 0] }, 
+        {
+            "at": 6, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [5, 0, 0], "is": {"id": "minecraft:podzol", "snowy": false} }, 
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:podzol", "snowy": true } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

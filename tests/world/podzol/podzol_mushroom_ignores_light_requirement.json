@@ -1,0 +1,46 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "podzol_mushroom_ignores_light_requirement", 
+    "description": "A survival player can place a red mushroom on podzol even in bright light (next to glowstone), because podzol overrides the mushroom light requirement, while the same placement on stone is refused and the item is kept.", 
+    "tags": ["world", "podzol", "mushroom", "light", "placement", "edge-case", "player"], 
+    "minecraftIds": ["minecraft:red_mushroom", "minecraft:podzol", "minecraft:stone", "minecraft:glowstone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [2, 3, 1] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:red_mushroom", "count": 2} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 0, 0], "block": {"id": "minecraft:podzol"   } }, 
+                { "pos": [2, 0, 0], "block": {"id": "minecraft:stone"    } }, 
+                { "pos": [0, 1, 1], "block": {"id": "minecraft:glowstone"} }, 
+                { "pos": [2, 1, 1], "block": {"id": "minecraft:glowstone"} }  
+            ]
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [2.5, 3, 0.5], "rot": [0, 90] }, 
+        {"at": 2, "do": "interact"}, 
+        { "at": 3, "do": "tp", "entity_alias": "player", "pos": [0.5, 3, 0.5], "rot": [0, 90] }, 
+        {"at": 4, "do": "interact"}, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:air"                     }                    }, 
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:red_mushroom"            }                    }, 
+                {                   "is": {"id": "minecraft:red_mushroom", "count": 1}, "slot": "hotbar1" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

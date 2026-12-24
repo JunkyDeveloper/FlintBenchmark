@@ -1,0 +1,42 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "podzol_explosion_drops_dirt", 
+    "description": "Podzol destroyed by a TNT explosion (no silk touch) drops exactly one dirt item and no podzol item.", 
+    "tags": ["world", "podzol", "drops", "explosion", "loot"], 
+    "minecraftIds": ["minecraft:podzol", "minecraft:tnt", "minecraft:obsidian", "minecraft:dirt", "minecraft:item"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [6, 4, 4] ]
+        }, 
+        "isolate": true
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [6, 0, 4] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        { "at": 0, "do": "place", "pos": [3, 1, 2], "block": {"id": "minecraft:podzol"} }, 
+        {
+            "at": 1, 
+            "do": "summon", 
+            "entity_alias": "tnt", 
+            "entity_type": "minecraft:tnt", 
+            "pos": [4.5, 1, 2.5], 
+            "fuse": "1s"
+        }, 
+        {
+            "at": 30, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [3, 1, 2], "is": {"id": "minecraft:air"} }                              , 
+                {"is": "minecraft:item", "exists": true, "count": 1, "Item.id": "minecraft:dirt"}  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
