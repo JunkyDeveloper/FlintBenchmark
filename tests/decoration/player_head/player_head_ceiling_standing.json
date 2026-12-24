@@ -1,0 +1,40 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "player_head_ceiling_standing", 
+    "description": "Using a player head on the underside of a block with nothing next to the target space places a standing player_head floating in the air: StandingAndWallBlockItem skips UP (the opposite of its DOWN attachment), the wall variant has no wall to attach to, and the standing block has no survival check.", 
+    "tags": ["decoration", "player-head", "placement", "ceiling", "player"], 
+    "minecraftIds": ["minecraft:player_head", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-2, 0, -2], [4, 4, 2] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:player_head", "count": 1} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [3, 0, 0] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "place", "pos": [0, 3, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [2.5, 1, 0.5], "rot": [90, -10.7] }, 
+        {"at": 2, "do": "interact"}, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:player_head", "rotation": 4, "powered": false} }, 
+                {"slot": "hotbar1", "is": "empty"}                                                            
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

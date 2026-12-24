@@ -1,0 +1,41 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "player_head_dispenser_drops_item", 
+    "description": "A powered dispenser holding a player head with no mob in front of it shoots it out as an item instead of placing it as a block: the head only has the equipment dispense behavior, which finds nothing to equip and falls back to the default drop.", 
+    "tags": ["decoration", "player-head", "dispenser", "redstone", "drops"], 
+    "minecraftIds": ["minecraft:player_head", "minecraft:dispenser", "minecraft:redstone_block"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [8, 3, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place", 
+            "pos": [6, 1, 0], 
+            "block": {
+                "id": "minecraft:dispenser", 
+                "facing": "east", 
+                "nbt": {"Items": "[{Slot: 0b, count: 1, id: \"minecraft:player_head\"}]"}
+            }
+        }, 
+        { "at": 2, "do": "place", "pos": [6, 2, 0], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [7, 1, 0], "is": {"id": "minecraft:air"} }, 
+                {
+                    "pos": [6, 1, 0], 
+                    "is": { "id": "minecraft:dispenser", "nbt": {"Items": []} }
+                }, 
+                {"is": "minecraft:item", "exists": true, "count": 1, "Item.id": "minecraft:player_head"}
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

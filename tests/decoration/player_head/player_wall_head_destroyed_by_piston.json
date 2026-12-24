@@ -1,0 +1,40 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "player_wall_head_destroyed_by_piston", 
+    "description": "An extending piston destroys a player_wall_head in front of it (push reaction POPPED) and the wall variant drops the same player_head item as the standing block.", 
+    "tags": ["decoration", "player-head", "wall-head", "piston", "push-reaction", "drops"], 
+    "minecraftIds": [
+        "minecraft:player_head"     , "minecraft:player_wall_head", "minecraft:piston"          , 
+        "minecraft:redstone_block"  , "minecraft:stone"           
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, -2], [10, 3, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [8, 0, 0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [8, 1, 0], "block": {"id": "minecraft:piston", "facing": "east", "extended": false} }, 
+                { "pos": [9, 1, 0], "block": {"id": "minecraft:player_wall_head", "facing": "north", "powered": false} }
+            ]
+        }, 
+        { "at": 3, "do": "place", "pos": [8, 2, 0], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [8, 1, 0], "is": {"id": "minecraft:piston", "extended": true, "facing": "east"} }, 
+                { "pos": [9, 1, 0], "is": {"id": "minecraft:piston_head", "facing": "east"} }             , 
+                {"is": "minecraft:item", "exists": true, "count": 1, "Item.id": "minecraft:player_head"}    
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

@@ -1,0 +1,39 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "player_head_survives_support_removal", 
+    "description": "Neither the standing player head nor the player_wall_head has a survival check (SkullBlock and WallSkullBlock do not override canSurvive or updateShape), so removing the block underneath or behind them leaves the heads in place and drops nothing.", 
+    "tags": ["decoration", "player-head", "support", "no-drop"], 
+    "minecraftIds": ["minecraft:player_head", "minecraft:player_wall_head", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [8, 2, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [6, 0, 0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [6, 1, 0], "block": {"id": "minecraft:player_head", "rotation": 0, "powered": false} }, 
+                { "pos": [4, 1, 0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [5, 1, 0], "block": {"id": "minecraft:player_wall_head", "facing": "east", "powered": false} }
+            ]
+        }, 
+        { "at": 2, "do": "remove", "pos": [6, 0, 0] }, 
+        { "at": 2, "do": "remove", "pos": [4, 1, 0] }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [6, 1, 0], "is": {"id": "minecraft:player_head", "rotation": 0}                          }, 
+                { "pos": [5, 1, 0], "is": {"id": "minecraft:player_wall_head", "facing": "east"}                  }, 
+                {                   "is": "minecraft:item"                                      , "exists": false }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

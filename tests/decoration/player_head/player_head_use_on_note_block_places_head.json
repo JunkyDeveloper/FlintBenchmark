@@ -1,0 +1,41 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "player_head_use_on_note_block_places_head", 
+    "description": "Using a player head on the top of a note block places the head on it instead of tuning the note block, because NoteBlock.useItemOn passes for items in the note_block_top_instruments tag when the top face is clicked; the note block then gets the custom_head instrument and its note stays 0.", 
+    "tags": ["decoration", "player-head", "note-block", "placement", "player"], 
+    "minecraftIds": ["minecraft:player_head", "minecraft:note_block", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [1, 3, 1] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:player_head", "count": 1} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 0, 
+            "do": "place", 
+            "pos": [0, 1, 0], 
+            "block": {"id": "minecraft:note_block", "instrument": "basedrum", "note": 0, "powered": false}
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [0.5, 4, 0.5], "rot": [0, 90] }, 
+        {"at": 2, "do": "interact"}, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:player_head", "powered": false} }                     , 
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:note_block", "instrument": "custom_head", "note": 0} }, 
+                {"slot": "hotbar1", "is": "empty"}                                                                  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
