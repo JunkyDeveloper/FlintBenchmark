@@ -1,0 +1,59 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "peony_washed_away_by_water", 
+    "description": "Flowing water spreading into the lower half of a peony replaces it with water and drops one peony item; the upper half then breaks and drops nothing.", 
+    "tags": ["vegetation", "peony", "fluid", "drops"], 
+    "minecraftIds": ["minecraft:peony", "minecraft:dirt", "minecraft:water"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [12, 4, 1] ]
+        }, 
+        "player": {"inventory": {}, "selected_hotbar": 1, "game_mode": "Survival"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [12, 4, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "fill", 
+            "region": [ [10, 1, 0], [11, 3, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [1.5, 6, 0.5] }, 
+        {
+            "at": 2, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [10, 2, 0], "block": {"id": "minecraft:peony", "half": "upper"} }, 
+                { "pos": [10, 1, 0], "block": {"id": "minecraft:peony", "half": "lower"} }, 
+                { "pos": [10, 0, 0], "block": {"id": "minecraft:dirt"                  } }  
+            ]
+        }, 
+        {
+            "at": 3, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [10, 1, 0], "is": {"id": "minecraft:peony", "half": "lower"} }, 
+                { "pos": [10, 2, 0], "is": {"id": "minecraft:peony", "half": "upper"} }  
+            ]
+        }, 
+        { "at": 4, "do": "place", "pos": [11, 1, 0], "block": {"id": "minecraft:water", "level": 0} }, 
+        {
+            "at": 30, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [10, 1, 0], "is": {"id": "minecraft:water"}                                           }, 
+                { "pos": [10, 2, 0], "is": {"id": "minecraft:air"}                                             }, 
+                {                    "is": "minecraft:item"         , "count": 1, "Item.id": "minecraft:peony" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
