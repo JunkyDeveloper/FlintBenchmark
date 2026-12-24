@@ -1,0 +1,72 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "open_eyeblossom_tnt_explosion_drops_item", 
+    "description": "An open eyeblossom caught in a TNT explosion inside a shielded obsidian corridor is destroyed and drops exactly one open eyeblossom item, since its loot table has a single unconditional entry and the surviving dirt below it drops nothing.", 
+    "tags": ["vegetation", "open_eyeblossom", "flower", "drops", "explosion"], 
+    "minecraftIds": ["minecraft:open_eyeblossom", "minecraft:dirt", "minecraft:obsidian", "minecraft:tnt"], 
+    "dependencies": [], 
+    "setup": {
+        "world": {
+            "time": "minecraft:midnight", 
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 0
+            }
+        }, 
+        "cleanup": {
+            "region": [ [-1, -1, -2], [10, 3, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [4, -1, -2], [10, 3, 2] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        {
+            "at": 1, 
+            "do": "fill", 
+            "region": [ [5, 1, 0], [9, 1, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        { "at": 1, "do": "place", "pos": [7, 0, 0], "block": {"id": "minecraft:dirt"} }, 
+        { "at": 1, "do": "place", "pos": [7, 1, 0], "block": {"id": "minecraft:open_eyeblossom"} }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [7, 0, 0], "is": {"id": "minecraft:dirt"           } }, 
+                { "pos": [7, 1, 0], "is": {"id": "minecraft:open_eyeblossom"} }  
+            ]
+        }, 
+        {
+            "at": 3, 
+            "do": "summon", 
+            "entity_alias": "tnt", 
+            "entity_type": "minecraft:tnt", 
+            "pos": [9.5, 1, 0.5], 
+            "nbt": {"fuse": "1s"}
+        }, 
+        {
+            "at": 40, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [7, 1, 0], "is": {"id": "minecraft:air"} }, 
+                { "pos": [7, 0, 0], "is": {"id": "minecraft:dirt"} }, 
+                {
+                    "is": "minecraft:item", 
+                    "exists": true, 
+                    "count": 1, 
+                    "Item.id": "minecraft:open_eyeblossom", 
+                    "Item.count": 1
+                }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

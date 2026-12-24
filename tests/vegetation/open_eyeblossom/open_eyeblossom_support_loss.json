@@ -1,0 +1,56 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "open_eyeblossom_support_loss", 
+    "description": "An open eyeblossom breaks into air when the dirt beneath it is replaced by stone, while an open eyeblossom whose dirt stays in place is unaffected.", 
+    "tags": ["vegetation", "open_eyeblossom", "flower", "support", "neighbor-update"], 
+    "minecraftIds": ["minecraft:open_eyeblossom", "minecraft:dirt", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "world": {
+            "time": "minecraft:midnight", 
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 0
+            }
+        }, 
+        "cleanup": {
+            "region": [ [-1, 0, -1], [9, 3, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [6, 0, 0], "block": {"id": "minecraft:dirt"           } }, 
+                { "pos": [8, 0, 0], "block": {"id": "minecraft:dirt"           } }, 
+                { "pos": [6, 1, 0], "block": {"id": "minecraft:open_eyeblossom"} }, 
+                { "pos": [8, 1, 0], "block": {"id": "minecraft:open_eyeblossom"} }  
+            ]
+        }, 
+        {
+            "at": 1, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [6, 1, 0], "is": {"id": "minecraft:open_eyeblossom"} }, 
+                { "pos": [8, 1, 0], "is": {"id": "minecraft:open_eyeblossom"} }  
+            ]
+        }, 
+        { "at": 2, "do": "place", "pos": [6, 0, 0], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 3, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [6, 0, 0], "is": {"id": "minecraft:stone"          } }, 
+                { "pos": [6, 1, 0], "is": {"id": "minecraft:air"            } }, 
+                { "pos": [8, 0, 0], "is": {"id": "minecraft:dirt"           } }, 
+                { "pos": [8, 1, 0], "is": {"id": "minecraft:open_eyeblossom"} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
