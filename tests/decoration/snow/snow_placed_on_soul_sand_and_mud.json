@@ -1,0 +1,49 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "snow_placed_on_soul_sand_and_mud", 
+    "description": "A snow item used on top of soul sand or mud places a snow layer, because both blocks are in the snow support override tag despite their short collision boxes.", 
+    "tags": ["decoration", "snow", "placement", "support"], 
+    "minecraftIds": ["minecraft:snow", "minecraft:soul_sand", "minecraft:mud"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [2, 3, 0] ]
+        }, 
+        "player": {"game_mode": "Survival"}, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 3
+            }
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [2, 0, 0] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:soul_sand"} }, 
+        { "at": 0, "do": "place", "pos": [2, 1, 0], "block": {"id": "minecraft:mud"} }, 
+        {"at": 1, "do": "set_slot", "slot": "hotbar1", "item": "minecraft:snow", "count": 2}, 
+        { "at": 2, "do": "tp", "entity_alias": "player", "pos": [0.5, 3, 0.5], "rot": [0, 90] }, 
+        {"at": 3, "do": "interact"}, 
+        { "at": 5, "do": "tp", "entity_alias": "player", "pos": [2.5, 3, 0.5], "rot": [0, 90] }, 
+        {"at": 6, "do": "interact"}, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:snow", "layers": 1}                    }, 
+                { "pos": [2, 2, 0], "is": {"id": "minecraft:snow", "layers": 1}                    }, 
+                {                   "is": "empty"                              , "slot": "hotbar1" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

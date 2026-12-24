@@ -1,0 +1,42 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "powder_snow_destroyed_by_explosion_without_drops", 
+    "description": "A primed TNT exploding next to powder snow destroys it and drops no items, because its loot table is empty.", 
+    "tags": ["decoration", "powder_snow", "loot", "explosion"], 
+    "minecraftIds": ["minecraft:powder_snow", "minecraft:tnt", "minecraft:obsidian"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-2, 0, -2], [3, 4, 2] ]
+        }, 
+        "isolate": true
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-2, 0, -2], [3, 0, 2] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        { "at": 0, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:powder_snow"} }, 
+        {
+            "at": 1, 
+            "do": "summon", 
+            "entity_alias": "tnt", 
+            "entity_type": "minecraft:tnt", 
+            "pos": [1.5, 1, 0.5], 
+            "nbt": {"fuse": "1s"}
+        }, 
+        {
+            "at": 60, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:air"}                  }, 
+                {                   "is": "minecraft:item"       , "exists": false }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

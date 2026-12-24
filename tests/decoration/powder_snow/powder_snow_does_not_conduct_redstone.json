@@ -1,0 +1,53 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "powder_snow_does_not_conduct_redstone", 
+    "description": "A repeater powering stone lights the redstone lamp on top of it, but a repeater facing powder snow does not light the lamp, because powder snow is not a redstone conductor.", 
+    "tags": ["decoration", "powder_snow", "redstone", "conductor"], 
+    "minecraftIds": [
+        "minecraft:powder_snow"   , "minecraft:stone"         , "minecraft:repeater"      , "minecraft:redstone_lamp" , 
+        "minecraft:redstone_block"
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, 0], [3, 3, 4] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [3, 0, 4] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "place", "pos": [1, 2, 0], "block": {"id": "minecraft:redstone_lamp", "lit": false} }, 
+        { "at": 0, "do": "place", "pos": [1, 2, 4], "block": {"id": "minecraft:redstone_lamp", "lit": false} }, 
+        { "at": 0, "do": "place", "pos": [1, 1, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 0, "do": "place", "pos": [1, 1, 4], "block": {"id": "minecraft:powder_snow"} }, 
+        {
+            "at": 0, 
+            "do": "place", 
+            "pos": [0, 1, 0], 
+            "block": {"id": "minecraft:repeater", "facing": "west", "delay": 1}
+        }, 
+        {
+            "at": 0, 
+            "do": "place", 
+            "pos": [0, 1, 4], 
+            "block": {"id": "minecraft:repeater", "facing": "west", "delay": 1}
+        }, 
+        { "at": 2, "do": "place", "pos": [-1, 1, 0], "block": {"id": "minecraft:redstone_block"} }, 
+        { "at": 2, "do": "place", "pos": [-1, 1, 4], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 2, 0], "is": {"id": "minecraft:redstone_lamp", "lit": true } }, 
+                { "pos": [1, 2, 4], "is": {"id": "minecraft:redstone_lamp", "lit": false} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
