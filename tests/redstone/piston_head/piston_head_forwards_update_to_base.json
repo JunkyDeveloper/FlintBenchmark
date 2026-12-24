@@ -1,0 +1,61 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "piston_head_forwards_update_to_base", 
+    "description": "A piston kept extended only by quasi-connectivity stays extended after the power block is removed (the piston gets no update), until a block placed next to its head sends the update on to the base, which then retracts.", 
+    "tags": ["piston", "piston-head", "redstone", "quasi-connectivity"], 
+    "minecraftIds": [
+        "minecraft:piston_head"   , "minecraft:piston"        , "minecraft:redstone_block", "minecraft:stone"         , 
+        "minecraft:obsidian"      
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [8, 4, 3] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [8, 0, 3] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        { "at": 0, "do": "place", "pos": [5, 3, 1], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 1, 
+            "do": "place", 
+            "pos": [5, 1, 1], 
+            "block": {"id": "minecraft:piston", "facing": "east", "extended": "false"}
+        }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [5, 1, 1], "is": {"id": "minecraft:piston", "facing": "east", "extended": "true"}    }, 
+                { "pos": [6, 1, 1], "is": {"id": "minecraft:piston_head", "facing": "east", "type": "normal"} }  
+            ]
+        }, 
+        { "at": 11, "do": "remove", "pos": [5, 3, 1] }, 
+        {
+            "at": 16, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [5, 3, 1], "is": {"id": "minecraft:air"}                                             }, 
+                { "pos": [5, 1, 1], "is": {"id": "minecraft:piston", "facing": "east", "extended": "true"}    }, 
+                { "pos": [6, 1, 1], "is": {"id": "minecraft:piston_head", "facing": "east", "type": "normal"} }  
+            ]
+        }, 
+        { "at": 17, "do": "place", "pos": [6, 2, 1], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 26, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [5, 1, 1], "is": {"id": "minecraft:piston", "facing": "east", "extended": "false"} }, 
+                { "pos": [6, 1, 1], "is": {"id": "minecraft:air"                                          } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

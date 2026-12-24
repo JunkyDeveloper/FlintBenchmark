@@ -1,0 +1,55 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "piston_head_type_mismatch_keeps_base", 
+    "description": "A sticky piston head in front of a powered extended normal piston is not its head, so removing it leaves the piston extended and drops nothing.", 
+    "tags": ["piston", "piston-head", "redstone", "drops"], 
+    "minecraftIds": ["minecraft:piston_head", "minecraft:piston", "minecraft:redstone_block", "minecraft:obsidian"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [8, 4, 3] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [8, 0, 3] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        { "at": 0, "do": "place", "pos": [5, 2, 1], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 1, 
+            "do": "place", 
+            "pos": [5, 1, 1], 
+            "block": {"id": "minecraft:piston", "facing": "east", "extended": "true"}
+        }, 
+        {
+            "at": 2, 
+            "do": "place", 
+            "pos": [6, 1, 1], 
+            "block": {"id": "minecraft:piston_head", "facing": "east", "type": "sticky"}
+        }, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [5, 1, 1], "is": {"id": "minecraft:piston", "facing": "east", "extended": "true"}    }, 
+                { "pos": [6, 1, 1], "is": {"id": "minecraft:piston_head", "facing": "east", "type": "sticky"} }  
+            ]
+        }, 
+        { "at": 5, "do": "remove", "pos": [6, 1, 1] }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [5, 1, 1], "is": {"id": "minecraft:piston", "facing": "east", "extended": "true"} }, 
+                { "pos": [6, 1, 1], "is": {"id": "minecraft:air"} }                                         , 
+                {"is": "minecraft:item", "exists": false}                                                     
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

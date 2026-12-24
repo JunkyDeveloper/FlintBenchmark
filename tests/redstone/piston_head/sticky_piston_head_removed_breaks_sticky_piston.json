@@ -1,0 +1,57 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "sticky_piston_head_removed_breaks_sticky_piston", 
+    "description": "Removing the head of an extended sticky piston destroys its base too, and the base drops exactly one sticky_piston item.", 
+    "tags": ["piston", "piston-head", "redstone", "drops"], 
+    "minecraftIds": [
+        "minecraft:piston_head"   , "minecraft:sticky_piston" , "minecraft:redstone_block", "minecraft:obsidian"      
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [8, 4, 3] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [8, 0, 3] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        {
+            "at": 0, 
+            "do": "place", 
+            "pos": [5, 1, 1], 
+            "block": {"id": "minecraft:sticky_piston", "facing": "east", "extended": "false"}
+        }, 
+        { "at": 1, "do": "place", "pos": [5, 2, 1], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [5, 1, 1], "is": {"id": "minecraft:sticky_piston", "facing": "east", "extended": "true"} }, 
+                { "pos": [6, 1, 1], "is": {"id": "minecraft:piston_head", "facing": "east", "type": "sticky"}     }  
+            ]
+        }, 
+        { "at": 11, "do": "remove", "pos": [6, 1, 1] }, 
+        {
+            "at": 14, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [5, 1, 1], "is": {"id": "minecraft:air"} }, 
+                { "pos": [6, 1, 1], "is": {"id": "minecraft:air"} }, 
+                {
+                    "is": "minecraft:item", 
+                    "exists": true, 
+                    "count": 1, 
+                    "Item.id": "minecraft:sticky_piston", 
+                    "Item.count": 1
+                }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
