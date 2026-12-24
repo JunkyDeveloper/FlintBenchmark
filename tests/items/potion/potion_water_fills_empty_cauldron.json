@@ -1,0 +1,41 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "potion_water_fills_empty_cauldron", 
+    "description": "A water potion used on an empty cauldron makes a level 1 water cauldron and the potion becomes a glass bottle.", 
+    "tags": ["item", "potion", "player", "interaction", "cauldron"], 
+    "minecraftIds": ["minecraft:potion", "minecraft:cauldron", "minecraft:water_cauldron", "minecraft:glass_bottle"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [2, 5, 2] ]
+        }, 
+        "player": {
+            "game_mode": "Survival", 
+            "inventory": {
+                "hotbar1": {"id": "minecraft:potion", "count": 1, "potion_contents": "{potion: \"minecraft:water\"}"}
+            }
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [2, 0, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:cauldron"} }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [0.5, 3, 0.5], "rot": [0, 90] }, 
+        {"at": 2, "do": "interact"}, 
+        {
+            "at": 3, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:water_cauldron", "level": 1}                    }, 
+                {                   "is": {"id": "minecraft:glass_bottle", "count": 1}  , "slot": "hotbar1" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
