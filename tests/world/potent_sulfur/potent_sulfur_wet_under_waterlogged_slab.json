@@ -1,0 +1,52 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "potent_sulfur_wet_under_waterlogged_slab", 
+    "description": "A waterlogged slab above potent sulfur counts as a water source and makes it wet, while a dry slab above leaves it dry.", 
+    "tags": ["world", "potent-sulfur", "block-state", "waterlogged", "slab"], 
+    "minecraftIds": ["minecraft:potent_sulfur", "minecraft:stone_slab", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [2, 4, 0] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [2, 1, 0] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 2, 0], "block": {"id": "minecraft:potent_sulfur"} }, 
+                { "pos": [2, 2, 0], "block": {"id": "minecraft:potent_sulfur"} }  
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "place", 
+            "pos": [0, 3, 0], 
+            "block": {"id": "minecraft:stone_slab", "type": "bottom", "waterlogged": true}
+        }, 
+        {
+            "at": 2, 
+            "do": "place", 
+            "pos": [2, 3, 0], 
+            "block": {"id": "minecraft:stone_slab", "type": "bottom", "waterlogged": false}
+        }, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:potent_sulfur", "potent_sulfur_state": "wet"} }, 
+                { "pos": [2, 2, 0], "is": {"id": "minecraft:potent_sulfur", "potent_sulfur_state": "dry"} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

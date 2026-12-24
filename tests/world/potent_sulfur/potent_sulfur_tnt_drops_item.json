@@ -1,0 +1,49 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "potent_sulfur_tnt_drops_item", 
+    "description": "A TNT explosion next to potent sulfur on an obsidian floor destroys it and its loot table drops one potent sulfur item.", 
+    "tags": ["world", "potent-sulfur", "explosion", "drops", "tnt"], 
+    "minecraftIds": ["minecraft:potent_sulfur", "minecraft:tnt", "minecraft:obsidian", "minecraft:item"], 
+    "dependencies": [], 
+    "setup": {
+        "isolate": true, 
+        "cleanup": {
+            "region": [ [0, 0, 0], [4, 2, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [4, 0, 2] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        { "at": 0, "do": "place", "pos": [1, 1, 1], "block": {"id": "minecraft:potent_sulfur"} }, 
+        {
+            "at": 1, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 1], "is": {"id": "minecraft:potent_sulfur", "potent_sulfur_state": "dry"} }
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "summon", 
+            "entity_alias": "tnt", 
+            "entity_type": "minecraft:tnt", 
+            "pos": [2.5, 1, 1.5], 
+            "nbt": {"fuse": "1s"}
+        }, 
+        {
+            "at": 40, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 1], "is": {"id": "minecraft:air"} }                                       , 
+                {"is": "minecraft:item", "exists": true, "count": 1, "Item.id": "minecraft:potent_sulfur"}  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
