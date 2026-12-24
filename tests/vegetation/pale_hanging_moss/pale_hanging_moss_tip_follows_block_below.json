@@ -1,0 +1,74 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "pale_hanging_moss_tip_follows_block_below", 
+    "description": "A moss block is a tip unless the block below it is pale hanging moss: a stone block below leaves the tip, moss below clears it, and removing that moss restores it.", 
+    "tags": ["vegetation", "pale-hanging-moss", "tip", "neighbor-update"], 
+    "minecraftIds": ["minecraft:pale_hanging_moss", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [5, 5, 3] ]
+        }, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 0
+            }
+        }, 
+        "player": {"game_mode": "Survival"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [5, 5, 3] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 4, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [0, 2, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        { "at": 4, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:pale_hanging_moss", "tip": true} }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:pale_hanging_moss", "tip": true} }
+            ]
+        }, 
+        { "at": 5, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 7, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:pale_hanging_moss", "tip": true} }, 
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:stone"                         } }  
+            ]
+        }, 
+        { "at": 7, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:pale_hanging_moss", "tip": true} }, 
+        {
+            "at": 9, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:pale_hanging_moss", "tip": false} }, 
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:pale_hanging_moss", "tip": true } }  
+            ]
+        }, 
+        { "at": 9, "do": "remove", "pos": [0, 1, 0] }, 
+        {
+            "at": 11, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:pale_hanging_moss", "tip": true} }, 
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:air"                           } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
