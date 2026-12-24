@@ -1,0 +1,63 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "pointed_dripstone_stalactite_turns_mud_into_clay", 
+    "description": "A stalactite hanging from a block with mud above it turns the mud into clay (random ticks).", 
+    "tags": ["pointed_dripstone", "random-tick", "fluid-transfer"], 
+    "minecraftIds": [
+        "minecraft:pointed_dripstone", "minecraft:stone"            , "minecraft:cauldron"         , 
+        "minecraft:mud"              , "minecraft:clay"             
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [14, 8, 4] ]
+        }, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 1000
+            }
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [10, 0, 1], [12, 5, 3] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [11, 2, 2], [11, 4, 2] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 0, 
+            "do": "place", 
+            "pos": [11, 4, 2], 
+            "block": {"id": "minecraft:pointed_dripstone", "vertical_direction": "down", "thickness": "tip"}
+        }, 
+        { "at": 0, "do": "place", "pos": [11, 6, 2], "block": {"id": "minecraft:mud"} }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [11, 6, 2], "is": {"id": "minecraft:mud"} }
+            ]
+        }, 
+        {
+            "at": 200, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [11, 6, 2], "is": {"id": "minecraft:clay"                                           } }, 
+                { "pos": [11, 4, 2], "is": {"id": "minecraft:pointed_dripstone", "vertical_direction": "down"} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

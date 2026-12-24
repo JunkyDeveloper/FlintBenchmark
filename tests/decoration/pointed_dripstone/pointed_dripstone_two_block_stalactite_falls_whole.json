@@ -1,0 +1,71 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "pointed_dripstone_two_block_stalactite_falls_whole", 
+    "description": "A two-block stalactite loses its ceiling: both blocks fall, neither can land as a block on the obsidian floor, and the column ends up as air with pointed dripstone items dropped.", 
+    "tags": ["pointed_dripstone", "support", "falling", "drops"], 
+    "minecraftIds": ["minecraft:pointed_dripstone", "minecraft:stone", "minecraft:obsidian"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [14, 8, 2] ]
+        }, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs"     : false, 
+                "minecraft:advance_time"   : false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:entity_drops"   : true   
+            }
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "tp", "entity_alias": "player", "pos": [30.5, 1, 30.5] }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [10, 0, 0], [12, 0, 2] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        { "at": 0, "do": "place", "pos": [11, 6, 1], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 1, 
+            "do": "place", 
+            "pos": [11, 5, 1], 
+            "block": {"id": "minecraft:pointed_dripstone", "vertical_direction": "down", "thickness": "tip"}
+        }, 
+        {
+            "at": 2, 
+            "do": "place", 
+            "pos": [11, 4, 1], 
+            "block": {"id": "minecraft:pointed_dripstone", "vertical_direction": "down", "thickness": "tip"}
+        }, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [11, 5, 1], 
+                    "is": {"id": "minecraft:pointed_dripstone", "vertical_direction": "down", "thickness": "frustum"}
+                }, 
+                {
+                    "pos": [11, 4, 1], 
+                    "is": {"id": "minecraft:pointed_dripstone", "vertical_direction": "down", "thickness": "tip"}
+                }
+            ]
+        }, 
+        { "at": 5, "do": "remove", "pos": [11, 6, 1] }, 
+        {
+            "at": 70, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [11, 5, 1], "is": {"id": "minecraft:air"} }                              , 
+                { "pos": [11, 4, 1], "is": {"id": "minecraft:air"} }                              , 
+                { "pos": [11, 1, 1], "is": {"id": "minecraft:air"} }                              , 
+                {"is": "minecraft:item", "exists": true, "Item.id": "minecraft:pointed_dripstone"}  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

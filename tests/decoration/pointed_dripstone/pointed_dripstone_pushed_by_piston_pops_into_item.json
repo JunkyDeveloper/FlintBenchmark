@@ -1,0 +1,67 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "pointed_dripstone_pushed_by_piston_pops_into_item", 
+    "description": "A piston extending into pointed dripstone does not push it: the block is destroyed (push reaction popped) and drops its item while the piston head takes its place.", 
+    "tags": ["pointed_dripstone", "piston", "push-reaction", "drops"], 
+    "minecraftIds": [
+        "minecraft:pointed_dripstone", "minecraft:stone"            , "minecraft:obsidian"         , 
+        "minecraft:piston"           , "minecraft:redstone_block"   
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [14, 8, 2] ]
+        }, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs"     : false, 
+                "minecraft:advance_time"   : false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:entity_drops"   : true   
+            }
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "tp", "entity_alias": "player", "pos": [30.5, 1, 30.5] }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [10, 0, 0], [13, 0, 2] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        {
+            "at": 0, 
+            "do": "place", 
+            "pos": [10, 1, 1], 
+            "block": {"id": "minecraft:piston", "facing": "east", "extended": false}
+        }, 
+        {
+            "at": 0, 
+            "do": "place", 
+            "pos": [11, 1, 1], 
+            "block": {"id": "minecraft:pointed_dripstone", "vertical_direction": "up", "thickness": "tip"}
+        }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [10, 1, 1], "is": {"id": "minecraft:piston"           , "extended": false} }, 
+                { "pos": [11, 1, 1], "is": {"id": "minecraft:pointed_dripstone"                   } }  
+            ]
+        }, 
+        { "at": 3, "do": "place", "pos": [10, 2, 1], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 15, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [10, 1, 1], "is": {"id": "minecraft:piston", "extended": true} }                     , 
+                { "pos": [11, 1, 1], "is": {"id": "minecraft:piston_head", "facing": "east"} }                , 
+                { "pos": [12, 1, 1], "is": {"id": "minecraft:air"} }                                          , 
+                {"is": "minecraft:item", "exists": true, "count": 1, "Item.id": "minecraft:pointed_dripstone"}  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
