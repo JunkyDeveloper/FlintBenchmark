@@ -1,0 +1,63 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "pitcher_plant_placement_rejected_on_invalid_support", 
+    "description": "Pitcher plant items used on stone, sand and netherrack place nothing and the items are kept, because those blocks are not in the supports_vegetation tag.", 
+    "tags": ["vegetation", "pitcher_plant", "placement", "supports-vegetation", "double-plant", "player"], 
+    "minecraftIds": ["minecraft:pitcher_plant", "minecraft:stone", "minecraft:sand", "minecraft:netherrack"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [4, 4, 1] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:pitcher_plant", "count": 3} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [4, 4, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 4, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [4, 3, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 4, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [2, 0, 0], "block": {"id": "minecraft:sand"      } }, 
+                { "pos": [4, 0, 0], "block": {"id": "minecraft:netherrack"} }  
+            ]
+        }, 
+        { "at": 5, "do": "tp", "entity_alias": "player", "pos": [0.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 5, "do": "interact"}, 
+        { "at": 6, "do": "tp", "entity_alias": "player", "pos": [2.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 6, "do": "interact"}, 
+        { "at": 7, "do": "tp", "entity_alias": "player", "pos": [4.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 7, "do": "interact"}, 
+        { "at": 8, "do": "tp", "entity_alias": "player", "pos": [2.5, 6, 0.5] }, 
+        {
+            "at": 9, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:air"                      }                    }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:air"                      }                    }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:air"                      }                    }, 
+                { "pos": [2, 2, 0], "is": {"id": "minecraft:air"                      }                    }, 
+                { "pos": [4, 1, 0], "is": {"id": "minecraft:air"                      }                    }, 
+                { "pos": [4, 2, 0], "is": {"id": "minecraft:air"                      }                    }, 
+                {                   "is": {"id": "minecraft:pitcher_plant", "count": 3}, "slot": "hotbar1" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
