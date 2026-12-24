@@ -1,0 +1,47 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "ochre_froglight_explosion_drops_self", 
+    "description": "An ochre froglight destroyed by an explosion drops exactly one ochre froglight item (dropSelf loot table). The summoned TNT is only the trigger for the drop, it is not what is tested. Representative of ochre, verdant and pearlescent froglight.", 
+    "tags": ["decoration", "froglight", "drops", "explosion"], 
+    "minecraftIds": ["minecraft:ochre_froglight", "minecraft:obsidian", "minecraft:tnt"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [8, 3, 4] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [8, 0, 4] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        { "at": 0, "do": "place", "pos": [6, 1, 2], "block": {"id": "minecraft:ochre_froglight", "axis": "y"} }, 
+        {
+            "at": 1, 
+            "do": "summon", 
+            "entity_alias": "trigger_tnt", 
+            "entity_type": "minecraft:tnt", 
+            "pos": [7.5, 1, 2.5], 
+            "nbt": {"fuse": "1s"}
+        }, 
+        {
+            "at": 40, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [6, 1, 2], "is": {"id": "minecraft:air"} }, 
+                {
+                    "is": "minecraft:item", 
+                    "exists": true, 
+                    "count": 1, 
+                    "Item.id": "minecraft:ochre_froglight", 
+                    "Item.count": 1
+                }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
