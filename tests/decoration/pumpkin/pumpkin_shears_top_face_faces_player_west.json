@@ -1,0 +1,41 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "pumpkin_shears_top_face_faces_player_west", 
+    "description": "Shears used on the top face of a pumpkin while the player faces east (yaw 270) carve it into a carved pumpkin facing west, so the facing follows the player direction when the top is clicked.", 
+    "tags": ["decoration", "pumpkin", "shears", "interaction"], 
+    "minecraftIds": [
+        "minecraft:pumpkin"       , "minecraft:carved_pumpkin", "minecraft:shears"        , "minecraft:pumpkin_seeds" , 
+        "minecraft:stone"         
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [1, 3, 1] ]
+        }, 
+        "player": {"game_mode": "Survival"}
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:pumpkin"} }, 
+        {"at": 1, "do": "set_slot", "slot": "hotbar1", "item": "minecraft:shears", "count": 1}, 
+        { "at": 2, "do": "tp", "entity_alias": "player", "pos": [0.5, 3, 0.5], "rot": [270, 90] }, 
+        {"at": 3, "do": "interact"}, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:carved_pumpkin", "facing": "west"} }, 
+                { "slot": "hotbar1", "is": {"id": "minecraft:shears"} }, 
+                {
+                    "is": "minecraft:item", 
+                    "exists": true, 
+                    "count": 1, 
+                    "Item.id": "minecraft:pumpkin_seeds", 
+                    "Item.count": 4
+                }
+            ]
+        }
+    ]
+}
+
