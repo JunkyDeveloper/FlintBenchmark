@@ -1,0 +1,63 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "player_head_explosion_drops_item", 
+    "description": "Player heads blown up by a TNT explosion always drop themselves: the player head loot table is in the explosion-resistant list and applies no explosion decay, so all four heads around the TNT are destroyed and drop player_head items.", 
+    "tags": ["decoration", "player-head", "explosion", "drops", "tnt"], 
+    "minecraftIds": ["minecraft:player_head", "minecraft:obsidian", "minecraft:tnt"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [4, 2, 2] ]
+        }, 
+        "isolate": true
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [4, 0, 2] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [1, 1, 1], "block": {"id": "minecraft:player_head", "rotation": 0, "powered": false} }, 
+                { "pos": [3, 1, 1], "block": {"id": "minecraft:player_head", "rotation": 0, "powered": false} }, 
+                { "pos": [2, 1, 0], "block": {"id": "minecraft:player_head", "rotation": 0, "powered": false} }, 
+                { "pos": [2, 1, 2], "block": {"id": "minecraft:player_head", "rotation": 0, "powered": false} }  
+            ]
+        }, 
+        {
+            "at": 1, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 1], "is": {"id": "minecraft:player_head"}                  }, 
+                { "pos": [3, 1, 1], "is": {"id": "minecraft:player_head"}                  }, 
+                {                   "is": "minecraft:item"               , "exists": false }  
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "summon", 
+            "entity_alias": "tnt", 
+            "entity_type": "minecraft:tnt", 
+            "pos": [2.5, 1, 1.5], 
+            "nbt": {"fuse": "1s"}
+        }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 1], "is": {"id": "minecraft:air"} }                         , 
+                { "pos": [3, 1, 1], "is": {"id": "minecraft:air"} }                         , 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:air"} }                         , 
+                { "pos": [2, 1, 2], "is": {"id": "minecraft:air"} }                         , 
+                {"is": "minecraft:item", "exists": true, "Item.id": "minecraft:player_head"}  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

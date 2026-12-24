@@ -1,0 +1,41 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "player_head_washed_away_by_water", 
+    "description": "Water flowing into the space of a player head replaces it and drops the head as an item, because skulls are in the washed_away_by_fluids tag and WaterFluid.beforeDestroyingBlock drops the block's resources.", 
+    "tags": ["decoration", "player-head", "fluid", "water", "drops"], 
+    "minecraftIds": ["minecraft:player_head", "minecraft:water", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [10, 3, 2] ]
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [8, 0, 0], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 0, 
+            "do": "place", 
+            "pos": [8, 1, 0], 
+            "block": {"id": "minecraft:player_head", "rotation": 0, "powered": false}
+        }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [8, 1, 0], "is": {"id": "minecraft:player_head"} }
+            ]
+        }, 
+        { "at": 3, "do": "place", "pos": [8, 2, 0], "block": {"id": "minecraft:water"} }, 
+        {
+            "at": 12, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [8, 1, 0], "is": {"id": "minecraft:water"} }                                   , 
+                {"is": "minecraft:item", "exists": true, "count": 1, "Item.id": "minecraft:player_head"}  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

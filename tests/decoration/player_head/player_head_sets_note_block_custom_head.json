@@ -1,0 +1,46 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "player_head_sets_note_block_custom_head", 
+    "description": "A player head placed above a note block switches the note block's instrument to custom_head (the player head block uses NoteBlockInstrument.CUSTOM_HEAD, which works above a note block), and removing the head again restores the instrument given by the block below.", 
+    "tags": ["decoration", "player-head", "note-block", "instrument"], 
+    "minecraftIds": ["minecraft:player_head", "minecraft:note_block", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [0, 3, 0] ]
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 0, 
+            "do": "place", 
+            "pos": [0, 1, 0], 
+            "block": {"id": "minecraft:note_block", "instrument": "basedrum", "note": 0, "powered": false}
+        }, 
+        {
+            "at": 2, 
+            "do": "place", 
+            "pos": [0, 2, 0], 
+            "block": {"id": "minecraft:player_head", "rotation": 0, "powered": false}
+        }, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:note_block", "instrument": "custom_head", "note": 0} }
+            ]
+        }, 
+        { "at": 5, "do": "remove", "pos": [0, 2, 0] }, 
+        {
+            "at": 7, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:note_block", "instrument": "basedrum", "note": 0} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

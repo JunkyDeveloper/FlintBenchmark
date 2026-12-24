@@ -1,0 +1,48 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "player_head_powered_follows_redstone", 
+    "description": "A placed player head switches to powered=true when a redstone block is put next to it and back to powered=false when the redstone block is removed (AbstractSkullBlock.neighborChanged compares hasNeighborSignal with the POWERED state).", 
+    "tags": ["decoration", "player-head", "redstone", "block-state"], 
+    "minecraftIds": ["minecraft:player_head", "minecraft:stone", "minecraft:redstone_block"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [2, 2, 0] ]
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 0, 
+            "do": "place", 
+            "pos": [0, 1, 0], 
+            "block": {"id": "minecraft:player_head", "rotation": 0, "powered": false}
+        }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:player_head", "powered": false} }
+            ]
+        }, 
+        { "at": 3, "do": "place", "pos": [1, 1, 0], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:player_head", "powered": true} }
+            ]
+        }, 
+        { "at": 6, "do": "remove", "pos": [1, 1, 0] }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:player_head", "powered": false} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

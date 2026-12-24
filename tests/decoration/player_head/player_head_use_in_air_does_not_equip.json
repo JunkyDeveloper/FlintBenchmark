@@ -1,0 +1,33 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "player_head_use_in_air_does_not_equip", 
+    "description": "Using a player head while not pointing at a block does not put it on the player's head: the head's equippable component is not swappable, so Item.use ignores it and the helmet slot stays empty while the head stays in hand.", 
+    "tags": ["decoration", "player-head", "equippable", "player"], 
+    "minecraftIds": ["minecraft:player_head"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [1, 1, 1] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:player_head", "count": 1} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [0.5, 1, 0.5], "rot": [0, -90] }, 
+        {"at": 2, "do": "interact"}, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "slot": "helmet" , "is": "empty"                                     }, 
+                { "slot": "hotbar1", "is": {"id": "minecraft:player_head", "count": 1} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

@@ -1,0 +1,51 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "player_head_drop_keeps_block_entity_data", 
+    "description": "A player head with a custom_name and note_block_sound in its block entity drops an item that keeps both as components when a piston destroys it (the loot table copies PROFILE, NOTE_BLOCK_SOUND and CUSTOM_NAME from the block entity).", 
+    "tags": ["decoration", "player-head", "piston", "drops", "components", "block-entity"], 
+    "minecraftIds": ["minecraft:player_head", "minecraft:piston", "minecraft:redstone_block", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, -2], [10, 3, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [8, 0, 0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [8, 1, 0], "block": {"id": "minecraft:piston", "facing": "east", "extended": false} }, 
+                {
+                    "pos": [9, 1, 0], 
+                    "block": {
+                        "id": "minecraft:player_head", 
+                        "rotation": 0, 
+                        "powered": false, 
+                        "nbt": {"custom_name": "Test Head", "note_block_sound": "minecraft:entity.pig.ambient"}
+                    }
+                }
+            ]
+        }, 
+        { "at": 3, "do": "place", "pos": [8, 2, 0], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [9, 1, 0], "is": {"id": "minecraft:piston_head", "facing": "east"} }, 
+                {
+                    "is": "minecraft:item", 
+                    "exists": true, 
+                    "count": 1, 
+                    "Item.id": "minecraft:player_head", 
+                    "Item.components.\"minecraft:custom_name\"": "Test Head", 
+                    "Item.components.\"minecraft:note_block_sound\"": "minecraft:entity.pig.ambient"
+                }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
