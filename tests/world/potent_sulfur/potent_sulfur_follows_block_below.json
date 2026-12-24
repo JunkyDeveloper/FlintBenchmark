@@ -1,0 +1,75 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "potent_sulfur_follows_block_below", 
+    "description": "Under water, potent sulfur turns wet when the magma below is replaced by stone, continuous when it is replaced by a lava source, and dormant when lava is replaced by magma.", 
+    "tags": ["world", "potent-sulfur", "block-state", "magma-block", "lava", "geyser"], 
+    "minecraftIds": [
+        "minecraft:potent_sulfur", "minecraft:water"        , "minecraft:magma_block"  , "minecraft:lava"         , 
+        "minecraft:stone"        
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [2, 5, 0] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [2, 1, 0] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:magma_block"            } }, 
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:magma_block"            } }, 
+                { "pos": [2, 1, 0], "block": {"id": "minecraft:lava"       , "level": 0} }  
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "fill", 
+            "region": [ [0, 2, 0], [2, 2, 0] ], 
+            "with": {"id": "minecraft:potent_sulfur"}
+        }, 
+        {
+            "at": 3, 
+            "do": "fill", 
+            "region": [ [0, 3, 0], [2, 3, 0] ], 
+            "with": {"id": "minecraft:water", "level": 0}
+        }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:potent_sulfur", "potent_sulfur_state": "dormant"   } }, 
+                { "pos": [1, 2, 0], "is": {"id": "minecraft:potent_sulfur", "potent_sulfur_state": "dormant"   } }, 
+                { "pos": [2, 2, 0], "is": {"id": "minecraft:potent_sulfur", "potent_sulfur_state": "continuous"} }  
+            ]
+        }, 
+        {
+            "at": 6, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:stone"                  } }, 
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:lava"       , "level": 0} }, 
+                { "pos": [2, 1, 0], "block": {"id": "minecraft:magma_block"            } }  
+            ]
+        }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:potent_sulfur", "potent_sulfur_state": "wet"       } }, 
+                { "pos": [1, 2, 0], "is": {"id": "minecraft:potent_sulfur", "potent_sulfur_state": "continuous"} }, 
+                { "pos": [2, 2, 0], "is": {"id": "minecraft:potent_sulfur", "potent_sulfur_state": "dormant"   } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

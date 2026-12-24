@@ -1,0 +1,54 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "potent_sulfur_geyser_needs_valid_gas_source", 
+    "description": "A dormant potent sulfur with countdown 1 never erupts when the water column is capped by stone or is five blocks deep, because no noxious gas source is found.", 
+    "tags": ["world", "potent-sulfur", "geyser", "block-entity", "negative", "ticking"], 
+    "minecraftIds": ["minecraft:potent_sulfur", "minecraft:water", "minecraft:magma_block", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [4, 9, 0] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [4, 0, 0] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:magma_block"} }, 
+        { "at": 0, "do": "place", "pos": [4, 1, 0], "block": {"id": "minecraft:magma_block"} }, 
+        { "at": 1, "do": "place", "pos": [0, 4, 0], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 1, 
+            "do": "fill", 
+            "region": [ [4, 3, 0], [4, 7, 0] ], 
+            "with": {"id": "minecraft:water", "level": 0}
+        }, 
+        { "at": 2, "do": "place", "pos": [0, 3, 0], "block": {"id": "minecraft:water", "level": 0} }, 
+        {
+            "at": 3, 
+            "do": "place", 
+            "pos": [0, 2, 0], 
+            "block": { "id": "minecraft:potent_sulfur", "potent_sulfur_state": "dormant", "nbt": {"countdown": 1} }
+        }, 
+        {
+            "at": 3, 
+            "do": "place", 
+            "pos": [4, 2, 0], 
+            "block": { "id": "minecraft:potent_sulfur", "potent_sulfur_state": "dormant", "nbt": {"countdown": 1} }
+        }, 
+        {
+            "at": [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70], 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:potent_sulfur", "potent_sulfur_state": "dormant"} }, 
+                { "pos": [4, 2, 0], "is": {"id": "minecraft:potent_sulfur", "potent_sulfur_state": "dormant"} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

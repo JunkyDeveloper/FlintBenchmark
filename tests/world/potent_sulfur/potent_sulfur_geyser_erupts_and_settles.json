@@ -1,0 +1,41 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "potent_sulfur_geyser_erupts_and_settles", 
+    "description": "A dormant potent sulfur over magma with one water block and open air above, holding a countdown of 1, erupts and later settles back to dormant. Derived from PotentSulfurBlockEntity.SERVER_WAITING_COUNTDOWN_TICKER: it acts only when gameTime % 20 == 0, so the first check T lies in (P, P+20] for placement tick P. At T the countdown 1 drops to 0 and the block becomes erupting. At T+20 the countdown is reset to (waterBlocks-1) + 1..2 = 1..2 (waterBlocks = 1) and decremented, so it is dormant again at T+20 or T+40. Erupting therefore holds for 20 or 40 ticks from T, and tick P+20 is the only tick erupting for every T. From P+40 at the latest (assert from P+61 onward) it is dormant, and stays so for at least 15 further 20-tick checks.", 
+    "tags": ["world", "potent-sulfur", "geyser", "block-entity", "magma-block", "ticking"], 
+    "minecraftIds": ["minecraft:potent_sulfur", "minecraft:water", "minecraft:magma_block", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [0, 6, 0] ]
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 0, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:magma_block"} }, 
+        { "at": 1, "do": "place", "pos": [0, 3, 0], "block": {"id": "minecraft:water", "level": 0} }, 
+        {
+            "at": 2, 
+            "do": "place", 
+            "pos": [0, 2, 0], 
+            "block": { "id": "minecraft:potent_sulfur", "potent_sulfur_state": "dormant", "nbt": {"countdown": 1} }
+        }, 
+        {
+            "at": 22, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:potent_sulfur", "potent_sulfur_state": "erupting"} }
+            ]
+        }, 
+        {
+            "at": [63, 68, 73, 78, 83, 88, 93, 98, 103], 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:potent_sulfur", "potent_sulfur_state": "dormant"} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

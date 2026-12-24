@@ -1,0 +1,41 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "potent_sulfur_flowing_lava_below_stays_wet", 
+    "description": "Potent sulfur under water with flowing (non-source) lava below stays wet instead of becoming continuous.", 
+    "tags": ["world", "potent-sulfur", "block-state", "lava", "negative"], 
+    "minecraftIds": ["minecraft:potent_sulfur", "minecraft:water", "minecraft:lava", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, -1], [2, 4, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, -1], [2, 3, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "fill", 
+            "region": [ [1, 1, 0], [1, 3, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        { "at": 2, "do": "place", "pos": [1, 1, 0], "block": {"id": "minecraft:lava", "level": 1} }, 
+        { "at": 2, "do": "place", "pos": [1, 2, 0], "block": {"id": "minecraft:potent_sulfur"} }, 
+        { "at": 3, "do": "place", "pos": [1, 3, 0], "block": {"id": "minecraft:water", "level": 0} }, 
+        {
+            "at": 6, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:lava", "level": 1}                            }, 
+                { "pos": [1, 2, 0], "is": {"id": "minecraft:potent_sulfur", "potent_sulfur_state": "wet"} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
