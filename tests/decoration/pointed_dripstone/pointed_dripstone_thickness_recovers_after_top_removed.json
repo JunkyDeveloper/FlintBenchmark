@@ -1,0 +1,56 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "pointed_dripstone_thickness_recovers_after_top_removed", 
+    "description": "Removing the tip of a two-block stalagmite turns the remaining frustum block back into a tip.", 
+    "tags": ["pointed_dripstone", "thickness", "neighbor-update"], 
+    "minecraftIds": ["minecraft:pointed_dripstone", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [1, 4, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [1, 0, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place", 
+            "pos": [0, 1, 0], 
+            "block": {"id": "minecraft:pointed_dripstone", "vertical_direction": "up", "thickness": "tip"}
+        }, 
+        {
+            "at": 2, 
+            "do": "place", 
+            "pos": [0, 2, 0], 
+            "block": {"id": "minecraft:pointed_dripstone", "vertical_direction": "up", "thickness": "tip"}
+        }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:pointed_dripstone", "thickness": "frustum"} }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:pointed_dripstone", "thickness": "tip"    } }  
+            ]
+        }, 
+        { "at": 6, "do": "remove", "pos": [0, 2, 0] }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 1, 0], 
+                    "is": {"id": "minecraft:pointed_dripstone", "vertical_direction": "up", "thickness": "tip"}
+                }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:air"} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
