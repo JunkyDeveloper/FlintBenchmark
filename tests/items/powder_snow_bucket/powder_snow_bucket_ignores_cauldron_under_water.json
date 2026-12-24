@@ -1,0 +1,60 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "powder_snow_bucket_ignores_cauldron_under_water", 
+    "description": "A powder snow bucket used on an empty cauldron with a water source directly above it changes nothing: the cauldron stays empty and the bucket stays full.", 
+    "tags": ["item", "powder_snow_bucket", "cauldron", "player", "under_water"], 
+    "minecraftIds": [
+        "minecraft:powder_snow_bucket"  , "minecraft:cauldron"            , "minecraft:water"               , 
+        "minecraft:powder_snow_cauldron"
+    ], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [1, 3, 3] ]
+        }, 
+        "player": {
+            "game_mode": "Survival", 
+            "inventory": { "hotbar1": {"id": "minecraft:powder_snow_bucket", "count": 1} }
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [1, 0, 3] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 1], "block": {"id": "minecraft:cauldron"} }
+            ]
+        }, 
+        { "at": 0, "do": "tp", "entity_alias": "player", "pos": [0.5, 1, 0.5], "rot": [0, 45] }, 
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 2, 1], "block": {"id": "minecraft:water", "level": 0} }
+            ]
+        }, 
+        {
+            "at": 1, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 1], "is": {"id": "minecraft:cauldron"} }
+            ]
+        }, 
+        {"at": 1, "do": "interact", "item": "minecraft:powder_snow_bucket"}, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 1], "is": {"id": "minecraft:cauldron"                      }                    }, 
+                {                   "is": {"id": "minecraft:powder_snow_bucket", "count": 1}, "slot": "hotbar1" }  
+            ]
+        }
+    ]
+}
+

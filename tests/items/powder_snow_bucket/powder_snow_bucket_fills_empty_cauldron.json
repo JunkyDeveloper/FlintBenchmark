@@ -1,0 +1,50 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "powder_snow_bucket_fills_empty_cauldron", 
+    "description": "A survival player using a powder snow bucket on an empty cauldron turns it into a level 3 powder snow cauldron and is left holding an empty bucket.", 
+    "tags": ["item", "powder_snow_bucket", "cauldron", "player", "empty_cauldron"], 
+    "minecraftIds": ["minecraft:powder_snow_bucket", "minecraft:cauldron", "minecraft:powder_snow_cauldron"], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [1, 3, 3] ]
+        }, 
+        "player": {
+            "game_mode": "Survival", 
+            "inventory": { "hotbar1": {"id": "minecraft:powder_snow_bucket", "count": 1} }
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [1, 0, 3] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 1], "block": {"id": "minecraft:cauldron"} }
+            ]
+        }, 
+        { "at": 0, "do": "tp", "entity_alias": "player", "pos": [0.5, 1, 0.5], "rot": [0, 45] }, 
+        {
+            "at": 1, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 1], "is": {"id": "minecraft:cauldron"} }
+            ]
+        }, 
+        {"at": 1, "do": "interact", "item": "minecraft:powder_snow_bucket"}, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 1], "is": {"id": "minecraft:powder_snow_cauldron", "level": 3}                    }, 
+                {                   "is": {"id": "minecraft:bucket", "count": 1}              , "slot": "hotbar1" }  
+            ]
+        }
+    ]
+}
+
