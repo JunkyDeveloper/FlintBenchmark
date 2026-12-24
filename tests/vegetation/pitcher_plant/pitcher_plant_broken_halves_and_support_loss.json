@@ -1,0 +1,90 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "pitcher_plant_broken_halves_and_support_loss", 
+    "description": "Removing the lower half, the upper half, or the dirt beneath a pitcher plant removes the whole two-block plant. The plants broken through the upper half and through the support each drop one pitcher plant item from their lower half, the plant broken through the lower half drops nothing because the upper half has no drop, and an untouched plant stays intact.", 
+    "tags": ["vegetation", "pitcher_plant", "support", "neighbor-update", "double-plant", "drops"], 
+    "minecraftIds": ["minecraft:pitcher_plant", "minecraft:dirt", "minecraft:stone", "minecraft:item"], 
+    "dependencies": [], 
+    "setup": {
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 0
+            }
+        }, 
+        "cleanup": {
+            "region": [ [-1, 0, -1], [7, 3, 1] ]
+        }, 
+        "player": {"game_mode": "Spectator"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [7, 3, 1] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [7, 0, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 0, 0], "block": {"id": "minecraft:dirt"                          } }, 
+                { "pos": [2, 0, 0], "block": {"id": "minecraft:dirt"                          } }, 
+                { "pos": [4, 0, 0], "block": {"id": "minecraft:dirt"                          } }, 
+                { "pos": [6, 0, 0], "block": {"id": "minecraft:dirt"                          } }, 
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:pitcher_plant", "half": "lower"} }, 
+                { "pos": [0, 2, 0], "block": {"id": "minecraft:pitcher_plant", "half": "upper"} }, 
+                { "pos": [2, 1, 0], "block": {"id": "minecraft:pitcher_plant", "half": "lower"} }, 
+                { "pos": [2, 2, 0], "block": {"id": "minecraft:pitcher_plant", "half": "upper"} }, 
+                { "pos": [4, 1, 0], "block": {"id": "minecraft:pitcher_plant", "half": "lower"} }, 
+                { "pos": [4, 2, 0], "block": {"id": "minecraft:pitcher_plant", "half": "upper"} }, 
+                { "pos": [6, 1, 0], "block": {"id": "minecraft:pitcher_plant", "half": "lower"} }, 
+                { "pos": [6, 2, 0], "block": {"id": "minecraft:pitcher_plant", "half": "upper"} }  
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:pitcher_plant", "half": "lower"} }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:pitcher_plant", "half": "upper"} }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:pitcher_plant", "half": "lower"} }, 
+                { "pos": [2, 2, 0], "is": {"id": "minecraft:pitcher_plant", "half": "upper"} }, 
+                { "pos": [4, 1, 0], "is": {"id": "minecraft:pitcher_plant", "half": "lower"} }, 
+                { "pos": [4, 2, 0], "is": {"id": "minecraft:pitcher_plant", "half": "upper"} }, 
+                { "pos": [6, 1, 0], "is": {"id": "minecraft:pitcher_plant", "half": "lower"} }, 
+                { "pos": [6, 2, 0], "is": {"id": "minecraft:pitcher_plant", "half": "upper"} }  
+            ]
+        }, 
+        { "at": 3, "do": "remove", "pos": [2, 1, 0] }, 
+        { "at": 3, "do": "remove", "pos": [4, 2, 0] }, 
+        { "at": 3, "do": "remove", "pos": [6, 0, 0] }, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:pitcher_plant", "half": "lower"} }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:pitcher_plant", "half": "upper"} }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:air"} }                           , 
+                { "pos": [2, 2, 0], "is": {"id": "minecraft:air"} }                           , 
+                { "pos": [4, 1, 0], "is": {"id": "minecraft:air"} }                           , 
+                { "pos": [4, 2, 0], "is": {"id": "minecraft:air"} }                           , 
+                { "pos": [6, 0, 0], "is": {"id": "minecraft:air"} }                           , 
+                { "pos": [6, 1, 0], "is": {"id": "minecraft:air"} }                           , 
+                { "pos": [6, 2, 0], "is": {"id": "minecraft:air"} }                           , 
+                {"is": "minecraft:item", "count": 2, "Item.id": "minecraft:pitcher_plant"}      
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

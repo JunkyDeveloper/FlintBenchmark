@@ -1,0 +1,84 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "pitcher_plant_washed_away_by_water", 
+    "description": "Water flowing along a stone channel into the lower half of a pitcher plant replaces it, the upper half disappears, and the lower half drops one pitcher plant item.", 
+    "tags": ["vegetation", "pitcher_plant", "fluid", "water", "double-plant", "drops"], 
+    "minecraftIds": [
+        "minecraft:pitcher_plant", "minecraft:water"        , "minecraft:dirt"         , "minecraft:stone"        , 
+        "minecraft:item"         
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 0
+            }
+        }, 
+        "cleanup": {
+            "region": [ [-1, 0, -1], [4, 3, 1] ]
+        }, 
+        "player": {"game_mode": "Spectator"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [4, 3, 1] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [4, 0, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 1, -1], [4, 1, -1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 1, 1], [4, 1, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [-1, 1, 0], "block": {"id": "minecraft:stone"                         } }, 
+                { "pos": [ 4, 1, 0], "block": {"id": "minecraft:stone"                         } }, 
+                { "pos": [ 2, 0, 0], "block": {"id": "minecraft:dirt"                          } }, 
+                { "pos": [ 2, 1, 0], "block": {"id": "minecraft:pitcher_plant", "half": "lower"} }, 
+                { "pos": [ 2, 2, 0], "block": {"id": "minecraft:pitcher_plant", "half": "upper"} }  
+            ]
+        }, 
+        {
+            "at": 1, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:pitcher_plant", "half": "lower"}                  }, 
+                { "pos": [2, 2, 0], "is": {"id": "minecraft:pitcher_plant", "half": "upper"}                  }, 
+                {                   "is": "minecraft:item"                                  , "exists": false }  
+            ]
+        }, 
+        { "at": 2, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:water", "level": 0} }, 
+        {
+            "at": 30, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:water"} }                     , 
+                { "pos": [2, 2, 0], "is": {"id": "minecraft:air"} }                       , 
+                {"is": "minecraft:item", "count": 1, "Item.id": "minecraft:pitcher_plant"}  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

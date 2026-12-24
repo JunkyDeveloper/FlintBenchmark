@@ -1,0 +1,49 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "pitcher_plant_placement_rejected_when_above_blocked", 
+    "description": "A pitcher plant item used on dirt whose upper cell holds a stone block places nothing and keeps the item, because the cell above must be replaceable.", 
+    "tags": ["vegetation", "pitcher_plant", "placement", "double-plant", "player"], 
+    "minecraftIds": ["minecraft:pitcher_plant", "minecraft:dirt", "minecraft:stone", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [1, 4, 1] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:pitcher_plant", "count": 1} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [1, 4, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 4, 
+            "do": "fill", 
+            "region": [ [-1, 1, 0], [1, 3, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        { "at": 4, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:dirt"} }, 
+        { "at": 4, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 5, "do": "tp", "entity_alias": "player", "pos": [-0.5, 1, 0.5], "rot": [-90, 58] }, 
+        {"at": 5, "do": "interact"}, 
+        { "at": 6, "do": "tp", "entity_alias": "player", "pos": [-0.5, 5, 0.5] }, 
+        {
+            "at": 7, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:air"                      }                    }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:stone"                    }                    }, 
+                {                   "is": {"id": "minecraft:pitcher_plant", "count": 1}, "slot": "hotbar1" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

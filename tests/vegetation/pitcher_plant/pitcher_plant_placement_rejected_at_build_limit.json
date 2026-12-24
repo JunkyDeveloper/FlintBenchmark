@@ -1,0 +1,54 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "pitcher_plant_placement_rejected_at_build_limit", 
+    "description": "A pitcher plant fits just below the build limit with its upper half in the top layer, but one placed a layer higher is rejected because there is no room for the upper half, and its item is kept.", 
+    "tags": ["vegetation", "pitcher_plant", "placement", "build-limit", "double-plant", "player"], 
+    "minecraftIds": ["minecraft:pitcher_plant", "minecraft:dirt"], 
+    "dependencies": [], 
+    "setup": {
+        "center": true, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 0
+            }
+        }, 
+        "cleanup": {
+            "region": [ [-1, 0, -1], [1, 319, 1] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:pitcher_plant", "count": 2} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 317, 0], "block": {"id": "minecraft:dirt"} }, 
+                { "pos": [1, 318, 0], "block": {"id": "minecraft:dirt"} }  
+            ]
+        }, 
+        { "at": 5, "do": "tp", "entity_alias": "player", "pos": [0.5, 320, 0.5], "rot": [0, 90] }, 
+        {"at": 5, "do": "interact"}, 
+        { "at": 7, "do": "tp", "entity_alias": "player", "pos": [1.5, 321, 0.5], "rot": [0, 90] }, 
+        {"at": 7, "do": "interact"}, 
+        {
+            "at": 9, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 318, 0], "is": {"id": "minecraft:pitcher_plant", "half": "lower"}                    }, 
+                { "pos": [0, 319, 0], "is": {"id": "minecraft:pitcher_plant", "half": "upper"}                    }, 
+                { "pos": [1, 319, 0], "is": {"id": "minecraft:air"}                                               }, 
+                {                     "is": {"id": "minecraft:pitcher_plant", "count": 1}     , "slot": "hotbar1" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
