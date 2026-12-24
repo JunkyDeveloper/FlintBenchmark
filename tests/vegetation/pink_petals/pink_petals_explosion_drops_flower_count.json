@@ -1,0 +1,46 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "pink_petals_explosion_drops_flower_count", 
+    "description": "A TNT explosion destroys pink petals with four flowers on an obsidian floor and drops four pink petals items, matching the segmented loot table.", 
+    "tags": ["vegetation", "pink_petals", "flower", "drops", "explosion", "loot"], 
+    "minecraftIds": [
+        "minecraft:pink_petals", "minecraft:obsidian"   , "minecraft:grass_block", "minecraft:tnt"        , 
+        "minecraft:item"       
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "isolate": true, 
+        "cleanup": {
+            "region": [ [-3, -1, -3], [3, 4, 3] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-3, -1, -3], [3, -1, 3] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        { "at": 1, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:obsidian"} }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:pink_petals", "flower_amount": "4"} }, 
+        {
+            "at": 2, 
+            "do": "summon", 
+            "entity_alias": "bomb", 
+            "entity_type": "minecraft:tnt", 
+            "pos": [2.5, 0, 0.5], 
+            "nbt": {"fuse": "1s"}
+        }, 
+        {
+            "at": 40, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:air"} }                                                , 
+                {"is": "minecraft:item", "exists": true, "Item.id": "\"minecraft:pink_petals\"", "Item.count": "4"}  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

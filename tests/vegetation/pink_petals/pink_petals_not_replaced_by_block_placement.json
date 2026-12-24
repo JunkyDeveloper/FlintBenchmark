@@ -1,0 +1,48 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "pink_petals_not_replaced_by_block_placement", 
+    "description": "Using a stone block on the top of pink petals does not replace the petals because they are not replaceable; the petals stay unchanged and the stone is placed above them.", 
+    "tags": ["vegetation", "pink_petals", "flower", "placement", "player"], 
+    "minecraftIds": ["minecraft:pink_petals", "minecraft:grass_block", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, -1, -1], [1, 3, 1] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:stone", "count": 1} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, -1, -1], [1, -1, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 1, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:grass_block"} }, 
+        {
+            "at": 1, 
+            "do": "place", 
+            "pos": [0, 1, 0], 
+            "block": {"id": "minecraft:pink_petals", "flower_amount": "1", "facing": "north"}
+        }, 
+        { "at": 2, "do": "tp", "entity_alias": "player", "pos": [0.5, 3, 0.5], "rot": [0, 90] }, 
+        {"at": 2, "do": "interact"}, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:grass_block"} }                                         , 
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:pink_petals", "flower_amount": "1", "facing": "north"} }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:stone"} }                                               , 
+                {"is": "empty", "slot": "hotbar1"}                                                                    
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

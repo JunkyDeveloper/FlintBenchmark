@@ -1,0 +1,54 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "pink_petals_placement_on_supports", 
+    "description": "Using pink petals on the top of grass, dirt and farmland places petals with one flower, facing opposite to the player's look direction, and uses up one item each time.", 
+    "tags": ["vegetation", "pink_petals", "flower", "placement", "player", "support"], 
+    "minecraftIds": ["minecraft:pink_petals", "minecraft:grass_block", "minecraft:dirt", "minecraft:farmland"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, -1, -1], [3, 3, 1] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:pink_petals", "count": 3} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, -1, -1], [3, -1, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 0, 0], "block": {"id": "minecraft:grass_block"} }, 
+                { "pos": [1, 0, 0], "block": {"id": "minecraft:dirt"       } }, 
+                { "pos": [2, 0, 0], "block": {"id": "minecraft:farmland"   } }  
+            ]
+        }, 
+        { "at": 2, "do": "tp", "entity_alias": "player", "pos": [0.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 2, "do": "interact"}, 
+        { "at": 3, "do": "tp", "entity_alias": "player", "pos": [1.5, 2, 0.5], "rot": [90, 90] }, 
+        {"at": 3, "do": "interact"}, 
+        { "at": 4, "do": "tp", "entity_alias": "player", "pos": [2.5, 2, 0.5], "rot": [180, 90] }, 
+        {"at": 4, "do": "interact"}, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:pink_petals", "flower_amount": "1", "facing": "north"} }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:pink_petals", "flower_amount": "1", "facing": "east"} } , 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:pink_petals", "flower_amount": "1", "facing": "south"} }, 
+                {"is": "empty", "slot": "hotbar1"}                                                                    
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
