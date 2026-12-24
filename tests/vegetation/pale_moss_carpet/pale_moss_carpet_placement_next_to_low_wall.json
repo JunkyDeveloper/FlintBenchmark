@@ -1,0 +1,53 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "pale_moss_carpet_placement_next_to_low_wall", 
+    "description": "A pale moss carpet placed beside a one-block-high stone wall gets a low side facing it, while the side facing a fence stays none, and no top layer appears.", 
+    "tags": ["vegetation", "pale_moss_carpet", "placement", "block-state", "player"], 
+    "minecraftIds": ["minecraft:pale_moss_carpet", "minecraft:stone", "minecraft:oak_fence"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-2, 0, -2], [2, 4, 2] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:pale_moss_carpet", "count": 1} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:stone"    } }, 
+                { "pos": [1, 2, 0], "block": {"id": "minecraft:stone"    } }, 
+                { "pos": [0, 2, 1], "block": {"id": "minecraft:oak_fence"} }  
+            ]
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [0.5, 4, 0.5], "rot": [0, 90] }, 
+        {"at": 1, "do": "interact"}, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 2, 0], 
+                    "is": {
+                        "id"    : "minecraft:pale_moss_carpet", 
+                        "bottom": "true"                      , 
+                        "north" : "none"                      , 
+                        "east"  : "low"                       , 
+                        "south" : "none"                      , 
+                        "west"  : "none"                        
+                    }
+                }, 
+                { "pos": [0, 3, 0], "is": {"id": "minecraft:air"} }, 
+                { "is": {"id": "minecraft:air", "count": 0}, "slot": "hotbar1" }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
