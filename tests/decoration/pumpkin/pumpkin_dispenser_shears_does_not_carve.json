@@ -1,0 +1,54 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "pumpkin_dispenser_shears_does_not_carve", 
+    "description": "A powered dispenser holding shears and facing a pumpkin does not carve it (the shears dispense behavior only handles beehives and entities), so the pumpkin stays, no pumpkin seeds drop and the shears stay in the dispenser.", 
+    "tags": ["decoration", "pumpkin", "shears", "dispenser", "redstone"], 
+    "minecraftIds": [
+        "minecraft:pumpkin"       , "minecraft:dispenser"     , "minecraft:shears"        , "minecraft:redstone_block", 
+        "minecraft:stone"         
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [2, 3, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [1, 0, 0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:pumpkin"} }, 
+                {
+                    "pos": [0, 1, 0], 
+                    "block": {
+                        "id": "minecraft:dispenser", 
+                        "facing": "east", 
+                        "nbt": {"Items": "[{Slot: 0b, count: 1, id: \"minecraft:shears\"}]"}
+                    }
+                }
+            ]
+        }, 
+        { "at": 2, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:pumpkin"} }, 
+                {
+                    "pos": [0, 1, 0], 
+                    "is": {
+                        "id": "minecraft:dispenser", 
+                        "facing": "east", 
+                        "triggered": "true", 
+                        "nbt": {"Items": "[{count: 1, Slot: 0b, id: \"minecraft:shears\"}]"}
+                    }
+                }, 
+                {"is": "minecraft:item", "exists": false}
+            ]
+        }
+    ]
+}
+
