@@ -1,0 +1,65 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "open_eyeblossom_washed_away_by_water", 
+    "description": "Water flowing sideways along a stone channel into the space of an open eyeblossom replaces it with water, since the open eyeblossom has no collision and cannot block fluid.", 
+    "tags": ["vegetation", "open_eyeblossom", "flower", "fluid", "water", "neighbor-update"], 
+    "minecraftIds": ["minecraft:open_eyeblossom", "minecraft:water", "minecraft:dirt", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "world": {
+            "time": "minecraft:midnight", 
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 0
+            }
+        }, 
+        "cleanup": {
+            "region": [ [-1, 0, -1], [9, 3, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [4, 0, -1], [9, 0, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [4, 1, -1], [9, 1, -1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [4, 1, 1], [9, 1, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "place", "pos": [4, 1, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 0, "do": "place", "pos": [7, 0, 0], "block": {"id": "minecraft:dirt"} }, 
+        { "at": 0, "do": "place", "pos": [7, 1, 0], "block": {"id": "minecraft:open_eyeblossom"} }, 
+        {
+            "at": 1, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [7, 1, 0], "is": {"id": "minecraft:open_eyeblossom"} }
+            ]
+        }, 
+        { "at": 2, "do": "place", "pos": [5, 1, 0], "block": {"id": "minecraft:water", "level": 0} }, 
+        {
+            "at": 30, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [5, 1, 0], "is": {"id": "minecraft:water"} }, 
+                { "pos": [6, 1, 0], "is": {"id": "minecraft:water"} }, 
+                { "pos": [7, 1, 0], "is": {"id": "minecraft:water"} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
