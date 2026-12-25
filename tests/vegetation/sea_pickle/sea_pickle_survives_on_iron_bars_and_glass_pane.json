@@ -1,0 +1,48 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "sea_pickle_survives_on_iron_bars_and_glass_pane", 
+    "description": "Sea pickles on iron bars and on a glass pane survive a neighbor update, because those posts have a non-empty collision top face.", 
+    "tags": ["vegetation", "sea-pickle", "support", "neighbor-update"], 
+    "minecraftIds": ["minecraft:sea_pickle", "minecraft:iron_bars", "minecraft:glass_pane", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-2, 0, -4], [2, 4, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-2, 0, -4], [2, 0, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:iron_bars"} }, 
+        { "at": 0, "do": "place", "pos": [-1, 0, 0], "block": {"id": "minecraft:glass_pane"} }, 
+        {
+            "at": 1, 
+            "do": "place", 
+            "pos": [0, 1, 0], 
+            "block": {"id": "minecraft:sea_pickle", "pickles": 1, "waterlogged": false}
+        }, 
+        {
+            "at": 1, 
+            "do": "place", 
+            "pos": [-1, 1, 0], 
+            "block": {"id": "minecraft:sea_pickle", "pickles": 1, "waterlogged": false}
+        }, 
+        { "at": 2, "do": "place", "pos": [1, 1, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 2, "do": "place", "pos": [-2, 1, 0], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 3, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [ 0, 1, 0], "is": {"id": "minecraft:sea_pickle", "pickles": 1, "waterlogged": false} }, 
+                { "pos": [-1, 1, 0], "is": {"id": "minecraft:sea_pickle", "pickles": 1, "waterlogged": false} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
