@@ -1,0 +1,44 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "redstone_lamp_piston_pushed_into_power", 
+    "description": "A piston pushes an unlit lamp next to a redstone block, and the lamp lights once it has moved.", 
+    "tags": ["redstone", "redstone-lamp", "piston", "push-reaction", "lit"], 
+    "minecraftIds": ["minecraft:redstone_lamp", "minecraft:piston", "minecraft:redstone_block"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [3, 2, 0] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:piston"        , "facing": "east", "extended": false} }, 
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:redstone_lamp"                                      } }, 
+                { "pos": [2, 2, 0], "block": {"id": "minecraft:redstone_block"                                     } }  
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:redstone_lamp", "lit": false} }
+            ]
+        }, 
+        { "at": 3, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 12, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:piston", "facing": "east", "extended": true} }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:piston_head", "facing": "east"}              }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:redstone_lamp", "lit": true}                 }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

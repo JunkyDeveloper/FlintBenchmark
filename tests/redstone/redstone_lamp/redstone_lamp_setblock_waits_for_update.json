@@ -1,0 +1,35 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "redstone_lamp_setblock_waits_for_update", 
+    "description": "A lamp placed by command next to an existing redstone block stays unlit, and lights only once a neighbouring block changes.", 
+    "tags": ["redstone", "redstone-lamp", "placement", "lit", "neighbor-update"], 
+    "minecraftIds": ["minecraft:redstone_lamp", "minecraft:redstone_block", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [1, 1, 0] ]
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [1, 0, 0], "block": {"id": "minecraft:redstone_block"} }, 
+        { "at": 1, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:redstone_lamp"} }, 
+        {
+            "at": 3, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:redstone_lamp", "lit": false} }
+            ]
+        }, 
+        { "at": 4, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 6, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:redstone_lamp", "lit": true} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
