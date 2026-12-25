@@ -1,0 +1,70 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "redstone_wall_torch_burnout", 
+    "description": "A redstone wall torch that powers its own support through the block above it and dust toggles repeatedly, burns out after 8 quick toggles and then stays unlit.", 
+    "tags": ["redstone", "redstone-torch", "wall-torch", "burnout", "clock", "scheduled-tick"], 
+    "minecraftIds": ["minecraft:redstone_wall_torch", "minecraft:stone", "minecraft:redstone_wire"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [3, 3, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [3, 3, 1] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:stone"                                             } }, 
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:redstone_wall_torch", "facing": "east", "lit": true} }, 
+                { "pos": [1, 2, 0], "block": {"id": "minecraft:stone"                                             } }, 
+                { "pos": [0, 2, 0], "block": {"id": "minecraft:redstone_wire"                                     } }  
+            ]
+        }, 
+        {
+            "at": 50, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:redstone_wall_torch", "lit": false            } }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:redstone_wire"      ,               "power": 0} }  
+            ]
+        }, 
+        {
+            "at": 51, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:redstone_wall_torch", "lit": false} }
+            ]
+        }, 
+        {
+            "at": 52, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:redstone_wall_torch", "lit": false} }
+            ]
+        }, 
+        {
+            "at": 53, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:redstone_wall_torch", "lit": false} }
+            ]
+        }, 
+        {
+            "at": 54, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:redstone_wall_torch", "lit": false} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

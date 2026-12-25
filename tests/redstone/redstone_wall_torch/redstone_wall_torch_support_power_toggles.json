@@ -1,0 +1,82 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "redstone_wall_torch_support_power_toggles", 
+    "description": "Powering the block a redstone wall torch is attached to (dust on top of it) turns the torch off after its 2-tick delay and cuts its dust output; unpowering the support relights it. Powering a different neighbor block has no effect.", 
+    "tags": ["redstone", "redstone-torch", "wall-torch", "power", "scheduled-tick", "lit"], 
+    "minecraftIds": [
+        "minecraft:redstone_wall_torch", "minecraft:stone"              , "minecraft:redstone_block"     , 
+        "minecraft:redstone_wire"      
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [3, 3, 6] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [3, 3, 6] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:stone"                                             } }, 
+                { "pos": [2, 0, 0], "block": {"id": "minecraft:stone"                                             } }, 
+                { "pos": [0, 1, 4], "block": {"id": "minecraft:stone"                                             } }, 
+                { "pos": [2, 0, 4], "block": {"id": "minecraft:stone"                                             } }, 
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:redstone_wall_torch", "facing": "east", "lit": true} }, 
+                { "pos": [1, 1, 4], "block": {"id": "minecraft:redstone_wall_torch", "facing": "east", "lit": true} }, 
+                { "pos": [2, 1, 0], "block": {"id": "minecraft:redstone_wire"                                     } }, 
+                { "pos": [2, 1, 4], "block": {"id": "minecraft:redstone_wire"                                     } }, 
+                { "pos": [0, 2, 0], "block": {"id": "minecraft:redstone_wire"                                     } }, 
+                { "pos": [1, 1, 3], "block": {"id": "minecraft:stone"                                             } }, 
+                { "pos": [1, 2, 3], "block": {"id": "minecraft:redstone_wire"                                     } }  
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:redstone_wall_torch", "facing": "east", "lit": true} }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:redstone_wire", "power": 15}                         }, 
+                { "pos": [1, 1, 4], "is": {"id": "minecraft:redstone_wall_torch", "facing": "east", "lit": true} }, 
+                { "pos": [2, 1, 4], "is": {"id": "minecraft:redstone_wire", "power": 15}                         }  
+            ]
+        }, 
+        { "at": 3, "do": "place", "pos": [0, 2, -1], "block": {"id": "minecraft:redstone_block"} }, 
+        { "at": 3, "do": "place", "pos": [1, 2, 2], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:redstone_wall_torch", "lit": true} }
+            ]
+        }, 
+        {
+            "at": 7, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:redstone_wall_torch", "facing": "east", "lit": false} }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:redstone_wire", "power": 0}                           }, 
+                { "pos": [1, 1, 4], "is": {"id": "minecraft:redstone_wall_torch", "facing": "east", "lit": true}  }, 
+                { "pos": [2, 1, 4], "is": {"id": "minecraft:redstone_wire", "power": 15}                          }  
+            ]
+        }, 
+        { "at": 8, "do": "remove", "pos": [0, 2, -1] }, 
+        {
+            "at": 12, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:redstone_wall_torch", "facing": "east", "lit": true} }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:redstone_wire", "power": 15}                         }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
