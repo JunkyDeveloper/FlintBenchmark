@@ -1,0 +1,72 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "red_mushroom_bone_meal_grows_huge_mushroom", 
+    "description": "Fifteen bone meals on a red mushroom on mycelium with a clear column replace it with a huge red mushroom whose mushroom stem column is at least four blocks tall, leaving the mycelium in place; growth is a 40 percent chance per use.", 
+    "tags": ["vegetation", "red_mushroom", "bone-meal", "growth", "player"], 
+    "minecraftIds": ["minecraft:red_mushroom", "minecraft:mycelium", "minecraft:mushroom_stem", "minecraft:bone_meal"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-5, 0, -4], [4, 31, 4] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:bone_meal", "count": 15} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 0
+            }
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-5, 0, -4], [4, 0, 4] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 4, 
+            "do": "fill", 
+            "region": [ [-5, 1, -4], [4, 31, 4] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        { "at": 4, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:mycelium"} }, 
+        { "at": 4, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:red_mushroom"} }, 
+        { "at": 5, "do": "tp", "entity_alias": "player", "pos": [-3.5, 1, 0.5], "rot": [-90, 19] }, 
+        {"at": 6, "do": "interact"}, 
+        {"at": 7, "do": "interact"}, 
+        {"at": 8, "do": "interact"}, 
+        {"at": 9, "do": "interact"}, 
+        {"at": 10, "do": "interact"}, 
+        {"at": 11, "do": "interact"}, 
+        {"at": 12, "do": "interact"}, 
+        {"at": 13, "do": "interact"}, 
+        {"at": 14, "do": "interact"}, 
+        {"at": 15, "do": "interact"}, 
+        {"at": 16, "do": "interact"}, 
+        {"at": 17, "do": "interact"}, 
+        {"at": 18, "do": "interact"}, 
+        {"at": 19, "do": "interact"}, 
+        {"at": 20, "do": "interact"}, 
+        {
+            "at": 22, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:mycelium"     } }, 
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:mushroom_stem"} }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:mushroom_stem"} }, 
+                { "pos": [0, 3, 0], "is": {"id": "minecraft:mushroom_stem"} }, 
+                { "pos": [0, 4, 0], "is": {"id": "minecraft:mushroom_stem"} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
