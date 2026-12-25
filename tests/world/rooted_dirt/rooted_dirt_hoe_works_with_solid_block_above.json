@@ -1,0 +1,46 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "rooted_dirt_hoe_works_with_solid_block_above", 
+    "description": "A hoe used on the side face of rooted dirt that has stone on top still turns it into dirt and drops hanging roots, because the rooted dirt rule has no air-above condition (unlike dirt, which would become farmland only with air above).", 
+    "tags": ["block", "rooted-dirt", "hoe", "till", "edge-case", "player"], 
+    "minecraftIds": [
+        "minecraft:rooted_dirt"  , "minecraft:dirt"         , "minecraft:stone"        , "minecraft:hanging_roots", 
+        "minecraft:golden_hoe"   
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, 0], [0, 4, 0] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:golden_hoe", "count": 1} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [-1, 0, 0], "block": {"id": "minecraft:stone"      } }, 
+                { "pos": [ 0, 2, 0], "block": {"id": "minecraft:rooted_dirt"} }, 
+                { "pos": [ 0, 3, 0], "block": {"id": "minecraft:stone"      } }  
+            ]
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [-0.5, 1, 0.5], "rot": [-90, 0] }, 
+        {"at": 2, "do": "interact"}, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:dirt"} }                                      , 
+                { "pos": [0, 3, 0], "is": {"id": "minecraft:stone"} }                                     , 
+                {"is": "minecraft:item", "exists": true, "count": 1, "Item.id": "minecraft:hanging_roots"}  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

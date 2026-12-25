@@ -1,0 +1,48 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "rooted_dirt_dispenser_bonemeal_grows_hanging_roots", 
+    "description": "A powered dispenser facing rooted dirt with air below fires one bone meal from its stack of 3 at it, which places hanging roots under the rooted dirt.", 
+    "tags": ["block", "rooted-dirt", "bone-meal", "hanging-roots", "dispenser", "redstone"], 
+    "minecraftIds": [
+        "minecraft:rooted_dirt"   , "minecraft:hanging_roots" , "minecraft:dispenser"     , "minecraft:redstone_block", 
+        "minecraft:bone_meal"     
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [1, 4, 0] ]
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [1, 2, 0], "block": {"id": "minecraft:rooted_dirt"} }, 
+        {
+            "at": 1, 
+            "do": "place", 
+            "pos": [0, 2, 0], 
+            "block": {
+                "id": "minecraft:dispenser", 
+                "facing": "east", 
+                "nbt": {"Items": "[{Slot: 0b, count: 3, id: \"minecraft:bone_meal\"}]"}
+            }
+        }, 
+        { "at": 2, "do": "place", "pos": [0, 3, 0], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 2, 0], "is": {"id": "minecraft:rooted_dirt"} }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:hanging_roots"} }, 
+                {
+                    "pos": [0, 2, 0], 
+                    "is": {
+                        "id": "minecraft:dispenser", 
+                        "nbt": {"Items[0].id": "minecraft:bone_meal", "Items[0].count": 2}
+                    }
+                }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
