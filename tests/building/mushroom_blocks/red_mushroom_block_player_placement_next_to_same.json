@@ -1,0 +1,81 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "red_mushroom_block_player_placement_next_to_same", 
+    "description": "A red mushroom block placed by a player between two red mushroom blocks has west and east false and every other face true, and the neighbors' faces toward it turn false.", 
+    "tags": ["building", "mushroom", "red-mushroom-block", "block-state", "placement", "neighbor-update", "player"], 
+    "minecraftIds": ["minecraft:red_mushroom_block"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [4, 3, 2] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:red_mushroom_block", "count": 4} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Creative"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [4, 0, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:red_mushroom_block"} }, 
+                { "pos": [3, 1, 0], "block": {"id": "minecraft:red_mushroom_block"} }  
+            ]
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [2.5, 3, 0.5], "rot": [0, 90] }, 
+        {"at": 1, "do": "interact"}, 
+        {
+            "at": 3, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [2, 1, 0], 
+                    "is": {
+                        "id"   : "minecraft:red_mushroom_block", 
+                        "up"   : "true"                        , 
+                        "down" : "true"                        , 
+                        "north": "true"                        , 
+                        "east" : "false"                       , 
+                        "south": "true"                        , 
+                        "west" : "false"                         
+                    }
+                }, 
+                {
+                    "pos": [1, 1, 0], 
+                    "is": {
+                        "id"   : "minecraft:red_mushroom_block", 
+                        "east" : "false"                       , 
+                        "west" : "true"                        , 
+                        "up"   : "true"                        , 
+                        "down" : "true"                        , 
+                        "north": "true"                        , 
+                        "south": "true"                          
+                    }
+                }, 
+                {
+                    "pos": [3, 1, 0], 
+                    "is": {
+                        "id"   : "minecraft:red_mushroom_block", 
+                        "west" : "false"                       , 
+                        "east" : "true"                        , 
+                        "up"   : "true"                        , 
+                        "down" : "true"                        , 
+                        "north": "true"                        , 
+                        "south": "true"                          
+                    }
+                }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

@@ -1,0 +1,42 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "red_mushroom_block_note_block_instrument_bass", 
+    "description": "A note block placed on top of a red mushroom block takes the bass instrument from the mushroom block's note block instrument.", 
+    "tags": ["building", "mushroom", "red-mushroom-block", "note-block", "instrument"], 
+    "minecraftIds": ["minecraft:red_mushroom_block", "minecraft:note_block", "minecraft:dirt"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [3, 2, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [1, 0, 0], "block": {"id": "minecraft:red_mushroom_block"} }, 
+                { "pos": [3, 0, 0], "block": {"id": "minecraft:dirt"              } }  
+            ]
+        }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:note_block"} }, 
+                { "pos": [3, 1, 0], "block": {"id": "minecraft:note_block"} }  
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:note_block", "instrument": "bass"} }, 
+                { "pos": [3, 1, 0], "is": {"id": "minecraft:note_block", "instrument": "harp"} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

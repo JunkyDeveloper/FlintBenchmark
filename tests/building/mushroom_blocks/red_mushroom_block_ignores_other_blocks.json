@@ -1,0 +1,49 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "red_mushroom_block_ignores_other_blocks", 
+    "description": "Brown mushroom blocks, mushroom stems and stone placed around a red mushroom block do not change any of its faces.", 
+    "tags": ["building", "mushroom", "red-mushroom-block", "block-state", "neighbor-update"], 
+    "minecraftIds": ["minecraft:red_mushroom_block", "minecraft:brown_mushroom_block", "minecraft:mushroom_stem"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [2, 2, 2] ]
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [1, 1, 1], "block": {"id": "minecraft:red_mushroom_block"} }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 1], "block": {"id": "minecraft:brown_mushroom_block"} }, 
+                { "pos": [2, 1, 1], "block": {"id": "minecraft:mushroom_stem"       } }, 
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:stone"               } }, 
+                { "pos": [1, 1, 2], "block": {"id": "minecraft:brown_mushroom_block"} }, 
+                { "pos": [1, 2, 1], "block": {"id": "minecraft:mushroom_stem"       } }, 
+                { "pos": [1, 0, 1], "block": {"id": "minecraft:stone"               } }  
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [1, 1, 1], 
+                    "is": {
+                        "id"   : "minecraft:red_mushroom_block", 
+                        "up"   : "true"                        , 
+                        "down" : "true"                        , 
+                        "north": "true"                        , 
+                        "east" : "true"                        , 
+                        "south": "true"                        , 
+                        "west" : "true"                          
+                    }
+                }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
