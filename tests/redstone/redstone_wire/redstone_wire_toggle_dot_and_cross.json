@@ -1,0 +1,111 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "redstone_wire_toggle_dot_and_cross", 
+    "description": "Right-clicking a lone powered dot makes it a cross and clicking again makes it a dot, keeping its power, while dust already connected to another dust is left unchanged.", 
+    "tags": ["redstone", "redstone-wire", "player", "toggle", "connection"], 
+    "minecraftIds": ["minecraft:redstone_wire", "minecraft:redstone_block", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [4, 2, 0] ]
+        }, 
+        "player": {"inventory": {}, "selected_hotbar": 1, "game_mode": "Creative"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [4, 0, 0] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:redstone_wire"} }, 
+        { "at": 1, "do": "place", "pos": [3, 1, 0], "block": {"id": "minecraft:redstone_wire"} }, 
+        { "at": 1, "do": "place", "pos": [4, 1, 0], "block": {"id": "minecraft:redstone_wire"} }, 
+        { "at": 2, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 1, 0], 
+                    "is": {
+                        "id": "minecraft:redstone_wire", 
+                        "north": "none", 
+                        "east": "none", 
+                        "south": "none", 
+                        "west": "none", 
+                        "power": 15
+                    }
+                }
+            ]
+        }, 
+        { "at": 5, "do": "tp", "entity_alias": "player", "pos": [0.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 6, "do": "interact"}, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 1, 0], 
+                    "is": {
+                        "id": "minecraft:redstone_wire", 
+                        "north": "side", 
+                        "east": "side", 
+                        "south": "side", 
+                        "west": "side", 
+                        "power": 15
+                    }
+                }
+            ]
+        }, 
+        {"at": 9, "do": "interact"}, 
+        {
+            "at": 11, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 1, 0], 
+                    "is": {
+                        "id": "minecraft:redstone_wire", 
+                        "north": "none", 
+                        "east": "none", 
+                        "south": "none", 
+                        "west": "none", 
+                        "power": 15
+                    }
+                }
+            ]
+        }, 
+        { "at": 12, "do": "tp", "entity_alias": "player", "pos": [3.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 13, "do": "interact"}, 
+        {
+            "at": 15, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [3, 1, 0], 
+                    "is": {
+                        "id"   : "minecraft:redstone_wire", 
+                        "north": "none"                   , 
+                        "east" : "side"                   , 
+                        "south": "none"                   , 
+                        "west" : "side"                     
+                    }
+                }, 
+                {
+                    "pos": [4, 1, 0], 
+                    "is": {
+                        "id"   : "minecraft:redstone_wire", 
+                        "north": "none"                   , 
+                        "east" : "side"                   , 
+                        "south": "none"                   , 
+                        "west" : "side"                     
+                    }
+                }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
