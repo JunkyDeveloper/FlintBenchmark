@@ -1,0 +1,85 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "red_mushroom_light_requirement_and_overrides", 
+    "description": "In a dark room with a glowstone beside each spot (block light 14, not below 13), a red mushroom item is refused on stone but placed on mycelium, podzol, crimson nylium and warped nylium, which override the light requirement; one of the five items is left.", 
+    "tags": ["vegetation", "red_mushroom", "placement", "light", "support", "player"], 
+    "minecraftIds": [
+        "minecraft:red_mushroom"  , "minecraft:stone"         , "minecraft:mycelium"      , "minecraft:podzol"        , 
+        "minecraft:crimson_nylium", "minecraft:warped_nylium" , "minecraft:glowstone"     
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [13, 4, 1] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:red_mushroom", "count": 5} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 0
+            }
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [13, 4, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 4, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [12, 3, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 4, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [ 0, 0, 0], "block": {"id": "minecraft:stone"         } }, 
+                { "pos": [ 3, 0, 0], "block": {"id": "minecraft:mycelium"      } }, 
+                { "pos": [ 6, 0, 0], "block": {"id": "minecraft:podzol"        } }, 
+                { "pos": [ 9, 0, 0], "block": {"id": "minecraft:crimson_nylium"} }, 
+                { "pos": [12, 0, 0], "block": {"id": "minecraft:warped_nylium" } }, 
+                { "pos": [ 0, 1, 1], "block": {"id": "minecraft:glowstone"     } }, 
+                { "pos": [ 3, 1, 1], "block": {"id": "minecraft:glowstone"     } }, 
+                { "pos": [ 6, 1, 1], "block": {"id": "minecraft:glowstone"     } }, 
+                { "pos": [ 9, 1, 1], "block": {"id": "minecraft:glowstone"     } }, 
+                { "pos": [12, 1, 1], "block": {"id": "minecraft:glowstone"     } }  
+            ]
+        }, 
+        { "at": 8, "do": "tp", "entity_alias": "player", "pos": [0.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 8, "do": "interact"}, 
+        { "at": 9, "do": "tp", "entity_alias": "player", "pos": [3.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 9, "do": "interact"}, 
+        { "at": 10, "do": "tp", "entity_alias": "player", "pos": [6.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 10, "do": "interact"}, 
+        { "at": 11, "do": "tp", "entity_alias": "player", "pos": [9.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 11, "do": "interact"}, 
+        { "at": 12, "do": "tp", "entity_alias": "player", "pos": [12.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 12, "do": "interact"}, 
+        { "at": 13, "do": "tp", "entity_alias": "player", "pos": [6.5, 2, 0.5] }, 
+        {
+            "at": 14, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [ 0, 1, 0], "is": {"id": "minecraft:air"                     }                    }, 
+                { "pos": [ 3, 1, 0], "is": {"id": "minecraft:red_mushroom"            }                    }, 
+                { "pos": [ 6, 1, 0], "is": {"id": "minecraft:red_mushroom"            }                    }, 
+                { "pos": [ 9, 1, 0], "is": {"id": "minecraft:red_mushroom"            }                    }, 
+                { "pos": [12, 1, 0], "is": {"id": "minecraft:red_mushroom"            }                    }, 
+                {                    "is": {"id": "minecraft:red_mushroom", "count": 1}, "slot": "hotbar1" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
