@@ -1,0 +1,49 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "redstone_wire_item_placement_cross_state", 
+    "description": "A survival player placing the redstone item on a stone floor gets unpowered dust whose four sides all connect as side, and uses up one item.", 
+    "tags": ["redstone", "redstone-wire", "placement", "player", "connection"], 
+    "minecraftIds": ["minecraft:redstone_wire", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [1, 2, 1] ]
+        }, 
+        "player": {
+            "selected_hotbar": 1, 
+            "game_mode": "Survival", 
+            "inventory": { "hotbar1": {"id": "minecraft:redstone", "count": 2} }
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [1, 0, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [0.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 2, "do": "interact"}, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 1, 0], 
+                    "is": {
+                        "id": "minecraft:redstone_wire", 
+                        "north": "side", 
+                        "east": "side", 
+                        "south": "side", 
+                        "west": "side", 
+                        "power": 0
+                    }
+                }, 
+                { "slot": "hotbar1", "is": {"id": "minecraft:redstone", "count": 1} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

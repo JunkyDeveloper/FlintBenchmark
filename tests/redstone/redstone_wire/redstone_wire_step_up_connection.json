@@ -1,0 +1,53 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "redstone_wire_step_up_connection", 
+    "description": "Dust beside a stone block carrying dust on top connects up to it and passes 1 less power down; a solid block put above the lower dust cuts that connection and the power.", 
+    "tags": ["redstone", "redstone-wire", "connection", "signal", "step-up"], 
+    "minecraftIds": ["minecraft:redstone_wire", "minecraft:redstone_block", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [2, 3, 3] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [2, 0, 3] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:redstone_wire"} }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 3], "block": {"id": "minecraft:redstone_wire"} }, 
+        { "at": 2, "do": "place", "pos": [1, 1, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 2, "do": "place", "pos": [1, 1, 3], "block": {"id": "minecraft:stone"} }, 
+        { "at": 3, "do": "place", "pos": [1, 2, 0], "block": {"id": "minecraft:redstone_wire"} }, 
+        { "at": 3, "do": "place", "pos": [1, 2, 3], "block": {"id": "minecraft:redstone_wire"} }, 
+        { "at": 4, "do": "place", "pos": [2, 2, 0], "block": {"id": "minecraft:redstone_block"} }, 
+        { "at": 4, "do": "place", "pos": [2, 2, 3], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 6, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:redstone_wire", "east": "up", "power": 14} }, 
+                {
+                    "pos": [1, 2, 0], 
+                    "is": {"id": "minecraft:redstone_wire", "west": "side", "east": "side", "power": 15}
+                }, 
+                { "pos": [0, 1, 3], "is": {"id": "minecraft:redstone_wire", "east": "up", "power": 14} }
+            ]
+        }, 
+        { "at": 7, "do": "place", "pos": [0, 2, 3], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 3], "is": {"id": "minecraft:redstone_wire", "east": "side", "power":  0} }, 
+                { "pos": [1, 2, 3], "is": {"id": "minecraft:redstone_wire",                 "power": 15} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

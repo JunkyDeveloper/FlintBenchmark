@@ -1,0 +1,141 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "redstone_wire_connects_to_signal_sources", 
+    "description": "Lone dust connects toward a lever, redstone torch, redstone block, a repeater on its axis and an observer's output side, but not toward a sideways repeater, an observer facing away, or plain stone.", 
+    "tags": ["redstone", "redstone-wire", "connection", "shape-update"], 
+    "minecraftIds": [
+        "minecraft:redstone_wire" , "minecraft:lever"         , "minecraft:redstone_torch", "minecraft:redstone_block", 
+        "minecraft:repeater"      , "minecraft:observer"      , "minecraft:stone"         
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [2, 1, 14] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [2, 0, 14] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [1, 1,  0], "block": {"id": "minecraft:redstone_wire"} }, 
+                { "pos": [1, 1,  2], "block": {"id": "minecraft:redstone_wire"} }, 
+                { "pos": [1, 1,  4], "block": {"id": "minecraft:redstone_wire"} }, 
+                { "pos": [1, 1,  6], "block": {"id": "minecraft:redstone_wire"} }, 
+                { "pos": [1, 1,  8], "block": {"id": "minecraft:redstone_wire"} }, 
+                { "pos": [1, 1, 10], "block": {"id": "minecraft:redstone_wire"} }, 
+                { "pos": [1, 1, 12], "block": {"id": "minecraft:redstone_wire"} }, 
+                { "pos": [1, 1, 14], "block": {"id": "minecraft:redstone_wire"} }  
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1,  0], "block": {"id": "minecraft:lever"         , "face": "floor", "facing": "north"} }, 
+                { "pos": [0, 1,  2], "block": {"id": "minecraft:redstone_torch"                                    } }, 
+                { "pos": [0, 1,  4], "block": {"id": "minecraft:redstone_block"                                    } }, 
+                { "pos": [0, 1,  6], "block": {"id": "minecraft:repeater"      ,                  "facing": "east" } }, 
+                { "pos": [0, 1,  8], "block": {"id": "minecraft:repeater"      ,                  "facing": "north"} }, 
+                { "pos": [0, 1, 10], "block": {"id": "minecraft:observer"      ,                  "facing": "west" } }, 
+                { "pos": [0, 1, 12], "block": {"id": "minecraft:observer"      ,                  "facing": "east" } }, 
+                { "pos": [0, 1, 14], "block": {"id": "minecraft:stone"                                             } }  
+            ]
+        }, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [1, 1, 0], 
+                    "is": {
+                        "id"   : "minecraft:redstone_wire", 
+                        "north": "none"                   , 
+                        "east" : "side"                   , 
+                        "south": "none"                   , 
+                        "west" : "side"                     
+                    }
+                }, 
+                {
+                    "pos": [1, 1, 2], 
+                    "is": {
+                        "id"   : "minecraft:redstone_wire", 
+                        "north": "none"                   , 
+                        "east" : "side"                   , 
+                        "south": "none"                   , 
+                        "west" : "side"                     
+                    }
+                }, 
+                {
+                    "pos": [1, 1, 4], 
+                    "is": {
+                        "id"   : "minecraft:redstone_wire", 
+                        "north": "none"                   , 
+                        "east" : "side"                   , 
+                        "south": "none"                   , 
+                        "west" : "side"                     
+                    }
+                }, 
+                {
+                    "pos": [1, 1, 6], 
+                    "is": {
+                        "id"   : "minecraft:redstone_wire", 
+                        "north": "none"                   , 
+                        "east" : "side"                   , 
+                        "south": "none"                   , 
+                        "west" : "side"                     
+                    }
+                }, 
+                {
+                    "pos": [1, 1, 8], 
+                    "is": {
+                        "id"   : "minecraft:redstone_wire", 
+                        "north": "none"                   , 
+                        "east" : "none"                   , 
+                        "south": "none"                   , 
+                        "west" : "none"                     
+                    }
+                }, 
+                {
+                    "pos": [1, 1, 10], 
+                    "is": {
+                        "id"   : "minecraft:redstone_wire", 
+                        "north": "none"                   , 
+                        "east" : "side"                   , 
+                        "south": "none"                   , 
+                        "west" : "side"                     
+                    }
+                }, 
+                {
+                    "pos": [1, 1, 12], 
+                    "is": {
+                        "id"   : "minecraft:redstone_wire", 
+                        "north": "none"                   , 
+                        "east" : "none"                   , 
+                        "south": "none"                   , 
+                        "west" : "none"                     
+                    }
+                }, 
+                {
+                    "pos": [1, 1, 14], 
+                    "is": {
+                        "id"   : "minecraft:redstone_wire", 
+                        "north": "none"                   , 
+                        "east" : "none"                   , 
+                        "south": "none"                   , 
+                        "west" : "none"                     
+                    }
+                }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
