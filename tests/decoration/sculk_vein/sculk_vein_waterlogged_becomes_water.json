@@ -1,0 +1,35 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "sculk_vein_waterlogged_becomes_water", 
+    "description": "A waterlogged vein that loses its only supporting block becomes a water source, not air: updateShape returns air, and Block.updateOrDestroy calls Level.destroyBlock, which leaves the block's fluid behind. No item drops.", 
+    "tags": ["block", "sculk_vein", "block-state", "update", "waterlogged"], 
+    "minecraftIds": ["minecraft:sculk_vein", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [0, 2, 3] ]
+        }, 
+        "player": {"game_mode": "Survival"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 0, 2], "block": {"id": "minecraft:stone"                                            } }, 
+                { "pos": [0, 1, 2], "block": {"id": "minecraft:sculk_vein", "down": "true", "waterlogged": "true"} }  
+            ]
+        }, 
+        { "at": 1, "do": "remove", "pos": [0, 0, 2] }, 
+        {
+            "at": 3, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 2], "is": {"id": "minecraft:water", "level": "0"}                  }, 
+                {                   "is": "minecraft:item"                       , "exists": false }  
+            ]
+        }
+    ]
+}
+

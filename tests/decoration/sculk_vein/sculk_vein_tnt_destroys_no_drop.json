@@ -1,0 +1,41 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "sculk_vein_tnt_destroys_no_drop", 
+    "description": "A TNT explosion next to a sculk vein destroys it (blast resistance 0.2) and no sculk vein item drops because the loot requires silk touch; the obsidian floor survives.", 
+    "tags": ["block", "sculk_vein", "explosion", "tnt", "drops"], 
+    "minecraftIds": ["minecraft:sculk_vein", "minecraft:tnt", "minecraft:obsidian"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [4, 2, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [4, 0, 2] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        { "at": 0, "do": "place", "pos": [3, 1, 1], "block": {"id": "minecraft:sculk_vein", "down": "true"} }, 
+        {
+            "at": 1, 
+            "do": "summon", 
+            "entity_alias": "tnt", 
+            "entity_type": "minecraft:tnt", 
+            "pos": [2.5, 1, 1.5], 
+            "nbt": {"fuse": "1s"}
+        }, 
+        {
+            "at": 6, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [3, 1, 1], "is": {"id": "minecraft:air"}                       }, 
+                { "pos": [2, 0, 1], "is": {"id": "minecraft:obsidian"}                  }, 
+                {                   "is": "minecraft:item"            , "exists": false }  
+            ]
+        }
+    ]
+}
+

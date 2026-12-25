@@ -1,0 +1,41 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "sculk_vein_rejects_slab_top", 
+    "description": "Using a sculk vein item on the top of a bottom slab places nothing because that face is not full (MultifaceBlock.canAttachTo), and the item is not consumed.", 
+    "tags": ["block", "sculk_vein", "placement", "slab", "player"], 
+    "minecraftIds": ["minecraft:sculk_vein", "minecraft:stone", "minecraft:stone_slab"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [0, 2, 2] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:sculk_vein", "count": 2} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 0, 0], "block": {"id": "minecraft:stone"                       } }, 
+                { "pos": [0, 0, 2], "block": {"id": "minecraft:stone_slab", "type": "bottom"} }  
+            ]
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [0.5, 1, 0.5], "rot": [0, 47] }, 
+        {"at": 2, "do": "interact"}, 
+        {
+            "at": 3, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 2], "is": {"id": "minecraft:air"}                                             }, 
+                { "pos": [0, 0, 2], "is": {"id": "minecraft:stone_slab", "type": "bottom"}                    }, 
+                {                   "is": {"id": "minecraft:sculk_vein", "count": 2}      , "slot": "hotbar1" }  
+            ]
+        }
+    ]
+}
+

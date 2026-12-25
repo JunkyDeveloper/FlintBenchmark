@@ -1,0 +1,43 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "sculk_vein_piston_destroys", 
+    "description": "A piston extending into a sculk vein destroys it (pushReaction POPPED) and the piston head takes its place; no item drops because the loot needs silk touch.", 
+    "tags": ["block", "sculk_vein", "piston", "redstone", "drops"], 
+    "minecraftIds": ["minecraft:sculk_vein", "minecraft:piston", "minecraft:redstone_block", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-2, 0, -1], [2, 3, 2] ]
+        }, 
+        "player": {"game_mode": "Survival"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-2, 0, -1], [2, 0, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0] , "block": {"id": "minecraft:sculk_vein", "down": "true"}                    }, 
+                { "pos": [-1, 1, 0], "block": {"id": "minecraft:piston", "facing": "east", "extended": "false"} }  
+            ]
+        }, 
+        { "at": 0, "do": "tp", "entity_alias": "player", "pos": [0.5, 5, 6.5], "rot": [0, 0] }, 
+        { "at": 2, "do": "place", "pos": [-1, 1, 1], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [-1, 1, 0], "is": {"id": "minecraft:piston", "extended": "true"}                     }, 
+                { "pos": [ 0, 1, 0], "is": {"id": "minecraft:piston_head", "facing": "east"}                  }, 
+                {                    "is": "minecraft:item"                                 , "exists": false }  
+            ]
+        }
+    ]
+}
+
