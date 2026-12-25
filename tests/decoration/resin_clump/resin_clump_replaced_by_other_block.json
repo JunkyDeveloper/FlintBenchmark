@@ -1,0 +1,42 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "resin_clump_replaced_by_other_block", 
+    "description": "A resin clump is replaceable: placing stone against it overwrites the clump without dropping an item, and the stone is consumed.", 
+    "tags": ["decoration", "resin-clump", "placement", "replaceable", "player"], 
+    "minecraftIds": ["minecraft:resin_clump", "minecraft:stone", "minecraft:item"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [1, 4, 1] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:stone", "count": 2} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:stone"                    } }, 
+                { "pos": [0, 2, 0], "block": {"id": "minecraft:resin_clump", "down": true} }  
+            ]
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [0.5, 4, 0.5], "rot": [0, 90] }, 
+        {"at": 1, "do": "interact"}, 
+        {
+            "at": 3, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:stone"}                                                 }, 
+                {                   "is": "minecraft:item"                     , "exists": false                    }, 
+                {                   "is": {"id": "minecraft:stone", "count": 1},                  "slot": "hotbar1" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

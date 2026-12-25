@@ -1,0 +1,60 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "resin_clump_adds_second_face", 
+    "description": "Using a resin clump on an existing clump whose clicked face is already taken adds another face toward a nearby wall to the same block and consumes one item.", 
+    "tags": ["decoration", "resin-clump", "placement", "block-state", "multiface", "player"], 
+    "minecraftIds": ["minecraft:resin_clump", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-2, 0, -1], [2, 4, 1] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:resin_clump", "count": 2} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:stone"                    } }, 
+                { "pos": [1, 2, 0], "block": {"id": "minecraft:stone"                    } }, 
+                { "pos": [0, 2, 0], "block": {"id": "minecraft:resin_clump", "down": true} }  
+            ]
+        }, 
+        {
+            "at": 1, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:resin_clump", "down": true, "east": false} }
+            ]
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [-0.98, 3, 0.5], "rot": [-90, 60] }, 
+        {"at": 1, "do": "interact"}, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 2, 0], 
+                    "is": {
+                        "id": "minecraft:resin_clump", 
+                        "down": true, 
+                        "east": true, 
+                        "up": false, 
+                        "north": false, 
+                        "south": false, 
+                        "west": false
+                    }
+                }, 
+                { "is": {"id": "minecraft:resin_clump", "count": 1}, "slot": "hotbar1" }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
