@@ -1,0 +1,43 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "redstone_block_tnt_drops_self", 
+    "description": "A redstone block destroyed by a TNT explosion drops exactly one redstone block item (loot table drops itself without a tool).", 
+    "tags": ["redstone", "redstone-block", "explosion", "drops"], 
+    "minecraftIds": ["minecraft:redstone_block", "minecraft:tnt", "minecraft:obsidian"], 
+    "dependencies": [], 
+    "setup": {
+        "isolate": true, 
+        "cleanup": {
+            "region": [ [0, 0, 0], [4, 3, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [4, 0, 2] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        { "at": 0, "do": "place", "pos": [3, 1, 1], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 1, 
+            "do": "summon", 
+            "entity_alias": "tnt", 
+            "entity_type": "minecraft:tnt", 
+            "pos": [1.5, 1, 1.5], 
+            "nbt": {"fuse": "1s"}
+        }, 
+        {
+            "at": 40, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [3, 1, 1], "is": {"id": "minecraft:air"} }                        , 
+                {"is": "minecraft:item", "count": 1, "Item.id": "minecraft:redstone_block"}, 
+                {"is": "minecraft:item", "count": 1, "Item.count": 1}                        
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
