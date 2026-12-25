@@ -1,0 +1,51 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "redstone_torch_on_wall_and_fence_posts", 
+    "description": "A redstone torch can stand on a cobblestone wall and an oak fence, and a torch on a straight wall segment forces the wall to show its post, while a wall without a torch keeps no post.", 
+    "tags": ["redstone", "redstone_torch", "support", "wall", "fence", "block-state"], 
+    "minecraftIds": ["minecraft:redstone_torch", "minecraft:cobblestone_wall", "minecraft:oak_fence"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [8, 3, 4] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 1], "block": {"id": "minecraft:cobblestone_wall"} }, 
+                { "pos": [1, 1, 1], "block": {"id": "minecraft:cobblestone_wall"} }, 
+                { "pos": [2, 1, 1], "block": {"id": "minecraft:cobblestone_wall"} }, 
+                { "pos": [0, 1, 3], "block": {"id": "minecraft:cobblestone_wall"} }, 
+                { "pos": [1, 1, 3], "block": {"id": "minecraft:cobblestone_wall"} }, 
+                { "pos": [2, 1, 3], "block": {"id": "minecraft:cobblestone_wall"} }, 
+                { "pos": [6, 1, 1], "block": {"id": "minecraft:oak_fence"       } }  
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 1], "is": {"id": "minecraft:cobblestone_wall", "up": false} }, 
+                { "pos": [1, 1, 3], "is": {"id": "minecraft:cobblestone_wall", "up": false} }  
+            ]
+        }, 
+        { "at": 3, "do": "place", "pos": [1, 2, 1], "block": {"id": "minecraft:redstone_torch"} }, 
+        { "at": 3, "do": "place", "pos": [6, 2, 1], "block": {"id": "minecraft:redstone_torch"} }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 2, 1], "is": {"id": "minecraft:redstone_torch"               } }, 
+                { "pos": [6, 2, 1], "is": {"id": "minecraft:redstone_torch"               } }, 
+                { "pos": [1, 1, 1], "is": {"id": "minecraft:cobblestone_wall", "up": true } }, 
+                { "pos": [1, 1, 3], "is": {"id": "minecraft:cobblestone_wall", "up": false} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

@@ -1,0 +1,61 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "redstone_torch_burnout_after_eight_toggles", 
+    "description": "A redstone torch whose input is switched on eight times within 60 ticks burns out and stays unlit even with no input, while a torch toggled only seven times lights again.", 
+    "tags": ["redstone", "redstone_torch", "burnout", "toggle-limit"], 
+    "minecraftIds": ["minecraft:redstone_torch", "minecraft:redstone_block", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [5, 2, 2] ]
+        }, 
+        "player": {"game_mode": "Creative"}
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [1, 0, 1], "block": {"id": "minecraft:stone"} }, 
+        { "at": 0, "do": "place", "pos": [4, 0, 1], "block": {"id": "minecraft:stone"} }, 
+        { "at": 1, "do": "place", "pos": [1, 1, 1], "block": {"id": "minecraft:redstone_torch"} }, 
+        { "at": 1, "do": "place", "pos": [4, 1, 1], "block": {"id": "minecraft:redstone_torch"} }, 
+        { "at": 3, "do": "place", "pos": [1, 0, 1], "block": {"id": "minecraft:redstone_block"} }, 
+        { "at": 3, "do": "place", "pos": [4, 0, 1], "block": {"id": "minecraft:redstone_block"} }, 
+        { "at": 6, "do": "place", "pos": [1, 0, 1], "block": {"id": "minecraft:stone"} }, 
+        { "at": 6, "do": "place", "pos": [4, 0, 1], "block": {"id": "minecraft:stone"} }, 
+        { "at": 9, "do": "place", "pos": [1, 0, 1], "block": {"id": "minecraft:redstone_block"} }, 
+        { "at": 9, "do": "place", "pos": [4, 0, 1], "block": {"id": "minecraft:redstone_block"} }, 
+        { "at": 12, "do": "place", "pos": [1, 0, 1], "block": {"id": "minecraft:stone"} }, 
+        { "at": 12, "do": "place", "pos": [4, 0, 1], "block": {"id": "minecraft:stone"} }, 
+        { "at": 15, "do": "place", "pos": [1, 0, 1], "block": {"id": "minecraft:redstone_block"} }, 
+        { "at": 15, "do": "place", "pos": [4, 0, 1], "block": {"id": "minecraft:redstone_block"} }, 
+        { "at": 18, "do": "place", "pos": [1, 0, 1], "block": {"id": "minecraft:stone"} }, 
+        { "at": 18, "do": "place", "pos": [4, 0, 1], "block": {"id": "minecraft:stone"} }, 
+        { "at": 21, "do": "place", "pos": [1, 0, 1], "block": {"id": "minecraft:redstone_block"} }, 
+        { "at": 21, "do": "place", "pos": [4, 0, 1], "block": {"id": "minecraft:redstone_block"} }, 
+        { "at": 24, "do": "place", "pos": [1, 0, 1], "block": {"id": "minecraft:stone"} }, 
+        { "at": 24, "do": "place", "pos": [4, 0, 1], "block": {"id": "minecraft:stone"} }, 
+        { "at": 27, "do": "place", "pos": [1, 0, 1], "block": {"id": "minecraft:redstone_block"} }, 
+        { "at": 27, "do": "place", "pos": [4, 0, 1], "block": {"id": "minecraft:redstone_block"} }, 
+        { "at": 30, "do": "place", "pos": [1, 0, 1], "block": {"id": "minecraft:stone"} }, 
+        { "at": 30, "do": "place", "pos": [4, 0, 1], "block": {"id": "minecraft:stone"} }, 
+        { "at": 33, "do": "place", "pos": [1, 0, 1], "block": {"id": "minecraft:redstone_block"} }, 
+        { "at": 33, "do": "place", "pos": [4, 0, 1], "block": {"id": "minecraft:redstone_block"} }, 
+        { "at": 36, "do": "place", "pos": [1, 0, 1], "block": {"id": "minecraft:stone"} }, 
+        { "at": 36, "do": "place", "pos": [4, 0, 1], "block": {"id": "minecraft:stone"} }, 
+        { "at": 39, "do": "place", "pos": [1, 0, 1], "block": {"id": "minecraft:redstone_block"} }, 
+        { "at": 39, "do": "place", "pos": [4, 0, 1], "block": {"id": "minecraft:redstone_block"} }, 
+        { "at": 42, "do": "place", "pos": [1, 0, 1], "block": {"id": "minecraft:stone"} }, 
+        { "at": 42, "do": "place", "pos": [4, 0, 1], "block": {"id": "minecraft:stone"} }, 
+        { "at": 45, "do": "place", "pos": [1, 0, 1], "block": {"id": "minecraft:redstone_block"} }, 
+        { "at": 48, "do": "place", "pos": [1, 0, 1], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 60, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 1], "is": {"id": "minecraft:redstone_torch", "lit": false} }, 
+                { "pos": [4, 1, 1], "is": {"id": "minecraft:redstone_torch", "lit": true } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
