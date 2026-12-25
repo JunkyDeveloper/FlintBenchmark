@@ -1,0 +1,34 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "rooted_dirt_hoe_turns_into_dirt_and_drops_roots", 
+    "description": "A survival hoe used on the top face of rooted dirt turns it into plain dirt (not farmland) and pops one hanging roots item from the till/rooted_dirt loot table.", 
+    "tags": ["block", "rooted-dirt", "hoe", "till", "drops", "player"], 
+    "minecraftIds": ["minecraft:rooted_dirt", "minecraft:dirt", "minecraft:hanging_roots", "minecraft:golden_hoe"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [0, 4, 0] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:golden_hoe", "count": 1} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:rooted_dirt"} }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [0.5, 3, 0.5], "rot": [0, 90] }, 
+        {"at": 2, "do": "interact"}, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:dirt"} }                                      , 
+                {"is": "minecraft:item", "exists": true, "count": 1, "Item.id": "minecraft:hanging_roots"}  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

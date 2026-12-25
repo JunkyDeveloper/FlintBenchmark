@@ -1,0 +1,49 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "rooted_dirt_hoed_keeps_hanging_roots_attached", 
+    "description": "Hanging roots grown below rooted dirt with bone meal stay in place after the rooted dirt is hoed into dirt, because dirt still has a sturdy bottom face (HangingRootsBlock.canSurvive).", 
+    "tags": ["block", "rooted-dirt", "hoe", "bone-meal", "hanging-roots", "player"], 
+    "minecraftIds": [
+        "minecraft:rooted_dirt"  , "minecraft:dirt"         , "minecraft:hanging_roots", "minecraft:bone_meal"    , 
+        "minecraft:golden_hoe"   
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [0, 4, 0] ]
+        }, 
+        "player": {
+            "inventory": {
+                "hotbar1": {"id": "minecraft:bone_meal" , "count": 1}, 
+                "hotbar2": {"id": "minecraft:golden_hoe", "count": 1}  
+            }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:rooted_dirt"} }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [0.5, 3, 0.5], "rot": [0, 90] }, 
+        {"at": 2, "do": "interact"}, 
+        {
+            "at": 3, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:hanging_roots"} }
+            ]
+        }, 
+        {"at": 4, "do": "select_hotbar", "slot": 2}, 
+        {"at": 5, "do": "interact"}, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:dirt"         } }, 
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:hanging_roots"} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
