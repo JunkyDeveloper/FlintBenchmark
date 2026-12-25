@@ -1,0 +1,52 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "sea_pickle_piston_pops_and_drops_pickles", 
+    "description": "A piston extending into a sea pickle with three pickles destroys it and drops exactly one item stack of three sea pickles.", 
+    "tags": ["vegetation", "sea-pickle", "piston", "push-reaction", "drops"], 
+    "minecraftIds": ["minecraft:sea_pickle", "minecraft:piston", "minecraft:redstone_block", "minecraft:item"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-2, 0, -4], [2, 4, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-2, 0, -4], [2, 0, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "place", 
+            "pos": [2, 1, 0], 
+            "block": {"id": "minecraft:sea_pickle", "pickles": 3, "waterlogged": false}
+        }, 
+        {
+            "at": 0, 
+            "do": "place", 
+            "pos": [2, 1, -1], 
+            "block": {"id": "minecraft:piston", "facing": "south", "extended": false}
+        }, 
+        {
+            "at": 1, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:sea_pickle", "pickles": 3, "waterlogged": false} }
+            ]
+        }, 
+        { "at": 2, "do": "place", "pos": [1, 1, -1], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 7, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:piston_head", "facing": "south"} }, 
+                {"is": "minecraft:item", "exists": true, "count": 1, "Item.id": "minecraft:sea_pickle", "Item.count": 3}
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

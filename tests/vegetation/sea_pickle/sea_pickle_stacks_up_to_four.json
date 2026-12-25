@@ -1,0 +1,63 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "sea_pickle_stacks_up_to_four", 
+    "description": "Using sea pickle items on an existing pickle raises the count by one each time up to four and uses one item each.", 
+    "tags": ["vegetation", "sea-pickle", "placement", "player", "stacking"], 
+    "minecraftIds": ["minecraft:sea_pickle", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-2, 0, -4], [2, 4, 2] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:sea_pickle", "count": 4} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-2, 0, -4], [2, 0, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "place", 
+            "pos": [0, 1, 0], 
+            "block": {"id": "minecraft:sea_pickle", "pickles": 1, "waterlogged": false}
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [0.5, 1, -2.5], "rot": [0, 22] }, 
+        {"at": 2, "do": "interact"}, 
+        {
+            "at": 3, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:sea_pickle", "pickles": 2, "waterlogged": false} }, 
+                { "slot": "hotbar1", "is": {"id": "minecraft:sea_pickle", "count": 3} }                         
+            ]
+        }, 
+        {"at": 4, "do": "interact"}, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:sea_pickle", "pickles": 3, "waterlogged": false} }, 
+                { "slot": "hotbar1", "is": {"id": "minecraft:sea_pickle", "count": 2} }                         
+            ]
+        }, 
+        {"at": 6, "do": "interact"}, 
+        {
+            "at": 7, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:sea_pickle", "pickles": 4, "waterlogged": false} }, 
+                { "slot": "hotbar1", "is": {"id": "minecraft:sea_pickle", "count": 1} }                         
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

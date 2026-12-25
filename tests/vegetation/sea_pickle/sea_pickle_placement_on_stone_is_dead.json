@@ -1,0 +1,39 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "sea_pickle_placement_on_stone_is_dead", 
+    "description": "A player placing a sea pickle on stone in open air gets one pickle that is not waterlogged, and one item is used.", 
+    "tags": ["vegetation", "sea-pickle", "placement", "player"], 
+    "minecraftIds": ["minecraft:sea_pickle", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-2, 0, -4], [2, 4, 2] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:sea_pickle", "count": 2} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-2, 0, -4], [2, 0, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [0.5, 1, -2.5], "rot": [0, 28] }, 
+        {"at": 2, "do": "interact"}, 
+        {
+            "at": 3, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:sea_pickle", "pickles": 1, "waterlogged": false} }, 
+                { "slot": "hotbar1", "is": {"id": "minecraft:sea_pickle", "count": 1} }                         
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
