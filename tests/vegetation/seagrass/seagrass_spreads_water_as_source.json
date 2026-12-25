@@ -1,0 +1,49 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "seagrass_spreads_water_as_source", 
+    "description": "Seagrass counts as a water source: after a neighbor update it spreads water into an adjacent empty enclosed position.", 
+    "tags": ["vegetation", "seagrass", "water", "fluid", "neighbor-update"], 
+    "minecraftIds": ["minecraft:seagrass", "minecraft:stone", "minecraft:water"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-2, 0, -2], [2, 4, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-2, 0, -2], [2, 4, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [1, 1, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        { "at": 0, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:air"} }, 
+        { "at": 0, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:seagrass"} }, 
+        {
+            "at": 1, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:seagrass"} }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:air"     } }  
+            ]
+        }, 
+        { "at": 2, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 12, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:seagrass"} }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:water"   } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

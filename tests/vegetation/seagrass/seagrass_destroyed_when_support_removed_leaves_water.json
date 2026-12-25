@@ -1,0 +1,56 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "seagrass_destroyed_when_support_removed_leaves_water", 
+    "description": "Seagrass is destroyed when the stone beneath it is removed and leaves a water source in its place rather than air, while seagrass whose stone stays is unaffected.", 
+    "tags": ["vegetation", "seagrass", "water", "support", "neighbor-update"], 
+    "minecraftIds": ["minecraft:seagrass", "minecraft:stone", "minecraft:water"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-2, 0, -2], [2, 4, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-2, 0, -2], [2, 4, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [0, 3, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [2, 1, 0], [2, 2, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        { "at": 0, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:seagrass"} }, 
+        { "at": 0, "do": "place", "pos": [2, 1, 0], "block": {"id": "minecraft:seagrass"} }, 
+        {
+            "at": 1, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:seagrass"} }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:seagrass"} }  
+            ]
+        }, 
+        { "at": 2, "do": "remove", "pos": [0, 0, 0] }, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:air"     } }, 
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:water"   } }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:seagrass"} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
