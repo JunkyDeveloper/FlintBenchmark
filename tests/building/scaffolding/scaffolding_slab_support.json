@@ -1,0 +1,41 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "scaffolding_slab_support", 
+    "description": "A top slab has a sturdy top face so scaffolding on it is stable (distance 0), while scaffolding on a bottom slab has no sturdy support and falls apart into an item.", 
+    "tags": ["scaffolding", "stability", "slab", "drops"], 
+    "minecraftIds": ["minecraft:scaffolding", "minecraft:stone", "minecraft:stone_slab", "minecraft:item"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [4, 4, 0] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [4, 0, 0] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:stone_slab", "type": "top"} }, 
+        { "at": 0, "do": "place", "pos": [4, 1, 0], "block": {"id": "minecraft:stone_slab", "type": "bottom"} }, 
+        { "at": 1, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:scaffolding"} }, 
+        { "at": 1, "do": "place", "pos": [4, 2, 0], "block": {"id": "minecraft:scaffolding"} }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [ {"is": "minecraft:item", "exists": true, "count": 1} ]
+        }, 
+        {
+            "at": 50, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:scaffolding", "distance": "0", "bottom": "false"} }, 
+                { "pos": [4, 2, 0], "is": {"id": "minecraft:air"                                            } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

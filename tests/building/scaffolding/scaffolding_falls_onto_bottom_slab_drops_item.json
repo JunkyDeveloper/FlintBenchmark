@@ -1,0 +1,35 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "scaffolding_falls_onto_bottom_slab_drops_item", 
+    "description": "Falling scaffolding cannot replace a bottom slab and has no sturdy support on it, so it breaks into a scaffolding item.", 
+    "tags": ["scaffolding", "falling", "drops", "slab"], 
+    "minecraftIds": ["minecraft:scaffolding", "minecraft:stone", "minecraft:stone_slab", "minecraft:item"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [0, 6, 0] ]
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 0, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:stone_slab", "type": "bottom"} }, 
+        { "at": 1, "do": "place", "pos": [0, 5, 0], "block": {"id": "minecraft:scaffolding"} }, 
+        {
+            "at": 18, 
+            "do": "assert", 
+            "checks": [ {"is": "minecraft:item", "exists": true, "count": 1} ]
+        }, 
+        {
+            "at": 50, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 5, 0], "is": {"id": "minecraft:air"                         } }, 
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:stone_slab", "type": "bottom"} }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:air"                         } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

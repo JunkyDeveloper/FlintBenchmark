@@ -1,0 +1,41 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "scaffolding_flowing_water_does_not_waterlog", 
+    "description": "In an enclosed corridor, flowing water spreading into scaffolding does not waterlog it, because only source water can be placed into a waterloggable block, so the water stops in front of the scaffolding.", 
+    "tags": ["scaffolding", "fluid", "waterlogged", "water-flow"], 
+    "minecraftIds": ["minecraft:scaffolding", "minecraft:stone", "minecraft:water"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [5, 2, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [5, 2, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [4, 1, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        { "at": 2, "do": "place", "pos": [2, 1, 0], "block": {"id": "minecraft:scaffolding"} }, 
+        { "at": 4, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:water", "level": "0"} }, 
+        {
+            "at": 40, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:water"                                               } }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:scaffolding", "waterlogged": "false", "distance": "0"} }, 
+                { "pos": [3, 1, 0], "is": {"id": "minecraft:air"                                                 } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

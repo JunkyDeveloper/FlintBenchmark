@@ -1,0 +1,42 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "scaffolding_arm_distance_increases", 
+    "description": "A sideways row of scaffolding off a supported column gets distance 1, 2, 3 per step and each unsupported piece is a bottom piece.", 
+    "tags": ["scaffolding", "block-state", "stability"], 
+    "minecraftIds": ["minecraft:scaffolding", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [4, 4, 0] ]
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 1, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [0, 2, 0] ], 
+            "with": {"id": "minecraft:scaffolding"}
+        }, 
+        {
+            "at": 2, 
+            "do": "fill", 
+            "region": [ [1, 2, 0], [3, 2, 0] ], 
+            "with": {"id": "minecraft:scaffolding"}
+        }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:scaffolding", "distance": "0", "bottom": "false"} }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:scaffolding", "distance": "0", "bottom": "false"} }, 
+                { "pos": [1, 2, 0], "is": {"id": "minecraft:scaffolding", "distance": "1", "bottom": "true" } }, 
+                { "pos": [2, 2, 0], "is": {"id": "minecraft:scaffolding", "distance": "2", "bottom": "true" } }, 
+                { "pos": [3, 2, 0], "is": {"id": "minecraft:scaffolding", "distance": "3", "bottom": "true" } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

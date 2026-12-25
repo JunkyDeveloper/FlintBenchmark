@@ -1,0 +1,36 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "scaffolding_item_rejected_without_support", 
+    "description": "Using the scaffolding item on the side of a block floating in the air is refused because the target position would be at distance 7, so nothing is placed and the stack is unchanged.", 
+    "tags": ["scaffolding", "placement", "player", "stability"], 
+    "minecraftIds": ["minecraft:scaffolding", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [3, 5, 4] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:scaffolding", "count": 2} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 5, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [0.5, 4, 3.5], "rot": [180, 0] }, 
+        {"at": 2, "do": "interact"}, 
+        {
+            "at": 6, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 5, 0], "is": {"id": "minecraft:stone"                  }                    }, 
+                { "pos": [0, 5, 1], "is": {"id": "minecraft:air"                    }                    }, 
+                { "pos": [0, 4, 1], "is": {"id": "minecraft:air"                    }                    }, 
+                {                   "is": {"id": "minecraft:scaffolding", "count": 2}, "slot": "hotbar1" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

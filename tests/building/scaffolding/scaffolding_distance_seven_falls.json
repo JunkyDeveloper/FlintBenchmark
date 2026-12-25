@@ -1,0 +1,54 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "scaffolding_distance_seven_falls", 
+    "description": "In a sideways arm off a supported column, pieces up to distance 6 stay; a piece at distance 7 that was already unstable falls and lands on the stone floor as stable scaffolding.", 
+    "tags": ["scaffolding", "falling", "stability"], 
+    "minecraftIds": ["minecraft:scaffolding", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [7, 4, 0] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [7, 0, 0] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [0, 2, 0] ], 
+            "with": {"id": "minecraft:scaffolding"}
+        }, 
+        {
+            "at": 2, 
+            "do": "fill", 
+            "region": [ [1, 2, 0], [6, 2, 0] ], 
+            "with": {"id": "minecraft:scaffolding"}
+        }, 
+        { "at": 10, "do": "place", "pos": [7, 2, 0], "block": {"id": "minecraft:scaffolding", "distance": "7"} }, 
+        {
+            "at": 12, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 2, 0], "is": {"id": "minecraft:scaffolding", "distance": "1", "bottom": "true"} }, 
+                { "pos": [6, 2, 0], "is": {"id": "minecraft:scaffolding", "distance": "6", "bottom": "true"} }  
+            ]
+        }, 
+        {
+            "at": 50, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [6, 2, 0], "is": {"id": "minecraft:scaffolding", "distance": "6", "bottom": "true" } }, 
+                { "pos": [7, 2, 0], "is": {"id": "minecraft:air"                                            } }, 
+                { "pos": [7, 1, 0], "is": {"id": "minecraft:scaffolding", "distance": "0", "bottom": "false"} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

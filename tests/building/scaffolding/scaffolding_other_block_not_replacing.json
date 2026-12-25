@@ -1,0 +1,42 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "scaffolding_other_block_not_replacing", 
+    "description": "Only the scaffolding item may replace scaffolding: a dirt block used on top of a scaffolding block is placed above it and the scaffolding stays.", 
+    "tags": ["scaffolding", "placement", "player", "replace"], 
+    "minecraftIds": ["minecraft:scaffolding", "minecraft:stone", "minecraft:dirt"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [3, 5, 4] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:dirt", "count": 2} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [0, 2, 0] ], 
+            "with": {"id": "minecraft:scaffolding"}
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [0.5, 5, 0.5], "rot": [0, 90] }, 
+        {"at": 4, "do": "interact"}, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:scaffolding"            }                    }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:scaffolding"            }                    }, 
+                { "pos": [0, 3, 0], "is": {"id": "minecraft:dirt"                   }                    }, 
+                {                   "is": {"id": "minecraft:dirt"       , "count": 1}, "slot": "hotbar1" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
