@@ -1,0 +1,36 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "short_grass_flower_pot_stays_empty", 
+    "description": "Using short grass on an empty flower pot does nothing, unlike fern: there is no potted short grass, so the pot's empty-hand interaction runs and is consumed for an empty pot. The pot stays an empty flower pot, no short grass is placed on top, and the stack is unchanged.", 
+    "tags": ["vegetation", "short-grass", "flower-pot", "interaction", "player"], 
+    "minecraftIds": ["minecraft:short_grass", "minecraft:flower_pot", "minecraft:grass_block"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [1, 3, 1] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:short_grass", "count": 2} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:grass_block"} }, 
+        { "at": 0, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:flower_pot"} }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [0.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 2, "do": "interact"}, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:flower_pot"             }                    }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:air"                    }                    }, 
+                {                   "is": {"id": "minecraft:short_grass", "count": 2}, "slot": "hotbar1" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
