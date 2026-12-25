@@ -1,0 +1,48 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "repeater_support_removal_drop", 
+    "description": "Removing the block under a repeater breaks it and drops exactly one repeater item.", 
+    "tags": ["redstone", "repeater", "support", "drops", "neighbor-update"], 
+    "minecraftIds": ["minecraft:repeater", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [9, 4, 1] ]
+        }, 
+        "player": {"game_mode": "Survival"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [2, 0, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:repeater", "facing": "east", "delay": 1} }
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:repeater"} }
+            ]
+        }, 
+        { "at": 3, "do": "remove", "pos": [0, 0, 0] }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:air"}                                              }, 
+                {                   "is": "minecraft:item"       , "count": 1, "Item.id": "minecraft:repeater" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

@@ -1,0 +1,82 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "repeater_delay_orders_turn_off", 
+    "description": "After the input is removed, a delay 1 repeater turns off after 2 ticks and a delay 4 repeater stays on for 8 ticks.", 
+    "tags": ["redstone", "repeater", "delay", "timing"], 
+    "minecraftIds": ["minecraft:repeater", "minecraft:stone", "minecraft:redstone_block"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [2, 1, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [2, 0, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:repeater", "facing": "west", "delay": 1} }, 
+                { "pos": [1, 1, 2], "block": {"id": "minecraft:repeater", "facing": "west", "delay": 4} }  
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:redstone_block"} }, 
+                { "pos": [0, 1, 2], "block": {"id": "minecraft:redstone_block"} }  
+            ]
+        }, 
+        {
+            "at": 14, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:repeater", "powered": true} }, 
+                { "pos": [1, 1, 2], "is": {"id": "minecraft:repeater", "powered": true} }  
+            ]
+        }, 
+        { "at": 15, "do": "remove", "pos": [0, 1, 0] }, 
+        { "at": 15, "do": "remove", "pos": [0, 1, 2] }, 
+        {
+            "at": 16, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:repeater", "powered": true} }, 
+                { "pos": [1, 1, 2], "is": {"id": "minecraft:repeater", "powered": true} }  
+            ]
+        }, 
+        {
+            "at": 19, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:repeater", "powered": false} }, 
+                { "pos": [1, 1, 2], "is": {"id": "minecraft:repeater", "powered": true } }  
+            ]
+        }, 
+        {
+            "at": 21, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:repeater", "powered": false} }, 
+                { "pos": [1, 1, 2], "is": {"id": "minecraft:repeater", "powered": true } }  
+            ]
+        }, 
+        {
+            "at": 25, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:repeater", "powered": false} }, 
+                { "pos": [1, 1, 2], "is": {"id": "minecraft:repeater", "powered": false} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

@@ -1,0 +1,45 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "repeater_wire_connects_front_and_back_only", 
+    "description": "Redstone wire connects to a repeater at its input and output sides but not to its sides.", 
+    "tags": ["redstone", "repeater", "wire", "connection"], 
+    "minecraftIds": ["minecraft:repeater", "minecraft:stone", "minecraft:redstone_block", "minecraft:redstone_wire"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, -1], [3, 1, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, -1], [3, 0, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1,  0], "block": {"id": "minecraft:redstone_wire"                              } }, 
+                { "pos": [2, 1,  0], "block": {"id": "minecraft:redstone_wire"                              } }, 
+                { "pos": [1, 1, -1], "block": {"id": "minecraft:redstone_wire"                              } }, 
+                { "pos": [1, 1,  1], "block": {"id": "minecraft:redstone_wire"                              } }, 
+                { "pos": [1, 1,  0], "block": {"id": "minecraft:repeater"     , "facing": "west", "delay": 1} }  
+            ]
+        }, 
+        {
+            "at": 3, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0] , "is": {"id": "minecraft:redstone_wire", "east": "side"}  }, 
+                { "pos": [2, 1, 0] , "is": {"id": "minecraft:redstone_wire", "west": "side"}  }, 
+                { "pos": [1, 1, -1], "is": {"id": "minecraft:redstone_wire", "south": "none"} }, 
+                { "pos": [1, 1, 1] , "is": {"id": "minecraft:redstone_wire", "north": "none"} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
