@@ -1,0 +1,44 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "minecraftIds": ["minecraft:respawn_anchor", "minecraft:obsidian", "minecraft:glass", "minecraft:water"], 
+    "name": "respawn_anchor_falling_water_with_water_below_does_not_protect", 
+    "description": "Flowing water next to a charged respawn anchor only protects it if the water below that flowing cell is not water, so a falling water column beside it gives no protection and the glass is destroyed.", 
+    "tags": ["block", "respawn_anchor", "explosion", "interaction", "player"], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [2, 4, 2] ]
+        }, 
+        "player": {"inventory": {}, "selected_hotbar": 1, "game_mode": "Creative"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [2, 0, 2] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 2, 0], "block": {"id": "minecraft:respawn_anchor", "charges": "1"              } }, 
+                { "pos": [0, 2, 1], "block": {"id": "minecraft:glass"                                       } }, 
+                { "pos": [1, 3, 0], "block": {"id": "minecraft:water"                                       } }, 
+                { "pos": [1, 2, 0], "block": {"id": "minecraft:water"         ,                 "level": "8"} }, 
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:water"         ,                 "level": "8"} }  
+            ]
+        }, 
+        { "at": 3, "do": "tp", "entity_alias": "player", "pos": [0.5, 4, 0.5], "rot": [0, 90] }, 
+        {"at": 5, "do": "interact"}, 
+        {
+            "at": 9, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 1], "is": {"id": "minecraft:air"     } }, 
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:obsidian"} }  
+            ]
+        }
+    ]
+}
+

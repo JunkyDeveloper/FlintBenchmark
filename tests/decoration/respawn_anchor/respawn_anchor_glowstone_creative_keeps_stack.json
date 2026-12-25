@@ -1,0 +1,40 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "minecraftIds": ["minecraft:respawn_anchor", "minecraft:glowstone"], 
+    "name": "respawn_anchor_glowstone_creative_keeps_stack", 
+    "description": "A creative player using glowstone on a respawn anchor raises the charge to 1 and keeps the full glowstone stack.", 
+    "tags": ["block", "respawn_anchor", "glowstone", "interaction", "player"], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [0, 3, 0] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:glowstone", "count": 3} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Creative"
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 0, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:respawn_anchor"} }, 
+        {
+            "at": 1, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:respawn_anchor", "charges": "0"} }
+            ]
+        }, 
+        { "at": 2, "do": "tp", "entity_alias": "player", "pos": [0.5, 3, 0.5], "rot": [0, 90] }, 
+        {"at": 3, "do": "interact"}, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:respawn_anchor", "charges": "1"}                    }, 
+                {                   "is": {"id": "minecraft:glowstone", "count": 3}         , "slot": "hotbar1" }  
+            ]
+        }
+    ]
+}
+

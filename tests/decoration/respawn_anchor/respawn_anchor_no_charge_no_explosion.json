@@ -1,0 +1,41 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "minecraftIds": ["minecraft:respawn_anchor", "minecraft:obsidian", "minecraft:glass"], 
+    "name": "respawn_anchor_no_charge_no_explosion", 
+    "description": "Using an empty hand on a respawn anchor with 0 charges does nothing: it stays at 0 charges and the glass next to it survives.", 
+    "tags": ["block", "respawn_anchor", "explosion", "interaction", "player"], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [2, 4, 2] ]
+        }, 
+        "player": {"inventory": {}, "selected_hotbar": 1, "game_mode": "Creative"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [2, 0, 2] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 2, 0], "block": {"id": "minecraft:respawn_anchor", "charges": "0"} }, 
+                { "pos": [0, 2, 1], "block": {"id": "minecraft:glass"                         } }  
+            ]
+        }, 
+        { "at": 3, "do": "tp", "entity_alias": "player", "pos": [0.5, 4, 0.5], "rot": [0, 90] }, 
+        {"at": 5, "do": "interact"}, 
+        {
+            "at": 9, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:respawn_anchor", "charges": "0"} }, 
+                { "pos": [0, 2, 1], "is": {"id": "minecraft:glass"                         } }  
+            ]
+        }
+    ]
+}
+

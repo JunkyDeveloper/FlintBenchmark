@@ -1,0 +1,40 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "minecraftIds": ["minecraft:respawn_anchor", "minecraft:piston", "minecraft:redstone_block"], 
+    "name": "respawn_anchor_piston_cannot_push", 
+    "description": "A powered piston cannot push a respawn anchor because it is immovable: the piston stays retracted and the anchor keeps its position and charge.", 
+    "tags": ["block", "respawn_anchor", "piston", "redstone"], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [2, 2, 0] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [2, 0, 0] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:piston", "facing": "east", "extended": "false"} }, 
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:respawn_anchor", "charges": "2"}                }  
+            ]
+        }, 
+        { "at": 2, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 12, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:piston"        , "extended": "false"                } }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:respawn_anchor",                      "charges": "2"} }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:air"                                                } }  
+            ]
+        }
+    ]
+}
+
