@@ -1,0 +1,57 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "redstone_torch_two_tick_toggle_delay", 
+    "description": "A redstone torch reacts to its support block becoming powered or unpowered only after a 2 tick delay, turning unlit when a redstone block replaces the support and lit again when stone replaces it.", 
+    "tags": ["redstone", "redstone_torch", "delay", "scheduled-tick", "redstone_block"], 
+    "minecraftIds": ["minecraft:redstone_torch", "minecraft:redstone_block", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [4, 2, 2] ]
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [1, 0, 1], "block": {"id": "minecraft:stone"} }, 
+        { "at": 1, "do": "place", "pos": [1, 1, 1], "block": {"id": "minecraft:redstone_torch"} }, 
+        {
+            "at": 6, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 1], "is": {"id": "minecraft:redstone_torch", "lit": true} }
+            ]
+        }, 
+        { "at": 7, "do": "place", "pos": [1, 0, 1], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 1], "is": {"id": "minecraft:redstone_torch", "lit": true} }
+            ]
+        }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 1], "is": {"id": "minecraft:redstone_torch", "lit": false} }
+            ]
+        }, 
+        { "at": 14, "do": "place", "pos": [1, 0, 1], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 15, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 1], "is": {"id": "minecraft:redstone_torch", "lit": false} }
+            ]
+        }, 
+        {
+            "at": 17, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 1], "is": {"id": "minecraft:redstone_torch", "lit": true} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
