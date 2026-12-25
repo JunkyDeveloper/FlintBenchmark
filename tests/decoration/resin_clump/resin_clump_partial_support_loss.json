@@ -1,0 +1,64 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "resin_clump_partial_support_loss", 
+    "description": "When one of the two supports of a resin clump is removed only that face is cleared and the clump stays with its other face and drops nothing; removing an unrelated neighbour changes nothing.", 
+    "tags": ["decoration", "resin-clump", "support", "neighbor-update", "multiface"], 
+    "minecraftIds": ["minecraft:resin_clump", "minecraft:stone", "minecraft:item"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [1, 2, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [ 0, 0, 0], "block": {"id": "minecraft:stone"                                  } }, 
+                { "pos": [-1, 1, 0], "block": {"id": "minecraft:stone"                                  } }, 
+                { "pos": [ 0, 1, 1], "block": {"id": "minecraft:stone"                                  } }, 
+                { "pos": [ 0, 1, 0], "block": {"id": "minecraft:resin_clump", "down": true, "west": true} }  
+            ]
+        }, 
+        {
+            "at": 1, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:resin_clump", "down": true, "west": true} }
+            ]
+        }, 
+        { "at": 1, "do": "remove", "pos": [0, 1, 1] }, 
+        {
+            "at": 3, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:resin_clump", "down": true, "west": true} }, 
+                {"is": "minecraft:item", "exists": false}                                                
+            ]
+        }, 
+        { "at": 3, "do": "remove", "pos": [-1, 1, 0] }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 1, 0], 
+                    "is": {
+                        "id": "minecraft:resin_clump", 
+                        "down": true, 
+                        "west": false, 
+                        "up": false, 
+                        "north": false, 
+                        "south": false, 
+                        "east": false
+                    }
+                }, 
+                {"is": "minecraft:item", "exists": false}
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

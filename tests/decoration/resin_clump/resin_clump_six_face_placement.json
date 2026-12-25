@@ -1,0 +1,132 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "resin_clump_six_face_placement", 
+    "description": "Survival placement against each of the six faces of a stone block gives the resin clump only the face property that points at the block it attached to, and consumes one item per placement.", 
+    "tags": ["decoration", "resin-clump", "placement", "block-state", "multiface", "player"], 
+    "minecraftIds": ["minecraft:resin_clump", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [9, 2, 9] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:resin_clump", "count": 6} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [4, 1, 0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [8, 1, 0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [0, 1, 8], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [0, 1, 4], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [8, 1, 4], "block": {"id": "minecraft:stone"} }  
+            ]
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [0.5, 4, 0.5], "rot": [0, 90] }, 
+        {"at": 1, "do": "interact"}, 
+        { "at": 2, "do": "tp", "entity_alias": "player", "pos": [4.5, -2, 0.5], "rot": [0, -90] }, 
+        {"at": 2, "do": "interact"}, 
+        { "at": 3, "do": "tp", "entity_alias": "player", "pos": [8.5, 0, -3.5], "rot": [0, 0] }, 
+        {"at": 3, "do": "interact"}, 
+        { "at": 4, "do": "tp", "entity_alias": "player", "pos": [0.5, 0, 11.5], "rot": [180, 0] }, 
+        {"at": 4, "do": "interact"}, 
+        { "at": 5, "do": "tp", "entity_alias": "player", "pos": [3.5, 0, 4.5], "rot": [90, 0] }, 
+        {"at": 5, "do": "interact"}, 
+        { "at": 6, "do": "tp", "entity_alias": "player", "pos": [4.5, 0, 4.5], "rot": [-90, 0] }, 
+        {"at": 6, "do": "interact"}, 
+        {
+            "at": 7, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 2, 0], 
+                    "is": {
+                        "id": "minecraft:resin_clump", 
+                        "down": true, 
+                        "up": false, 
+                        "north": false, 
+                        "south": false, 
+                        "east": false, 
+                        "west": false, 
+                        "waterlogged": false
+                    }
+                }, 
+                {
+                    "pos": [4, 0, 0], 
+                    "is": {
+                        "id": "minecraft:resin_clump", 
+                        "up": true, 
+                        "down": false, 
+                        "north": false, 
+                        "south": false, 
+                        "east": false, 
+                        "west": false, 
+                        "waterlogged": false
+                    }
+                }, 
+                {
+                    "pos": [8, 1, -1], 
+                    "is": {
+                        "id": "minecraft:resin_clump", 
+                        "south": true, 
+                        "down": false, 
+                        "up": false, 
+                        "north": false, 
+                        "east": false, 
+                        "west": false, 
+                        "waterlogged": false
+                    }
+                }, 
+                {
+                    "pos": [0, 1, 9], 
+                    "is": {
+                        "id": "minecraft:resin_clump", 
+                        "north": true, 
+                        "down": false, 
+                        "up": false, 
+                        "south": false, 
+                        "east": false, 
+                        "west": false, 
+                        "waterlogged": false
+                    }
+                }, 
+                {
+                    "pos": [1, 1, 4], 
+                    "is": {
+                        "id": "minecraft:resin_clump", 
+                        "west": true, 
+                        "down": false, 
+                        "up": false, 
+                        "north": false, 
+                        "south": false, 
+                        "east": false, 
+                        "waterlogged": false
+                    }
+                }, 
+                {
+                    "pos": [7, 1, 4], 
+                    "is": {
+                        "id": "minecraft:resin_clump", 
+                        "east": true, 
+                        "down": false, 
+                        "up": false, 
+                        "north": false, 
+                        "south": false, 
+                        "west": false, 
+                        "waterlogged": false
+                    }
+                }, 
+                { "is": {"id": "minecraft:air", "count": 0}, "slot": "hotbar1" }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
