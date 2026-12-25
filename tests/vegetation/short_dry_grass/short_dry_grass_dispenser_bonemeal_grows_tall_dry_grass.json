@@ -1,0 +1,64 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "short_dry_grass_dispenser_bonemeal_grows_tall_dry_grass", 
+    "description": "A powered dispenser facing a short dry grass uses one bone meal from its stack of 3 and turns the grass into tall dry grass.", 
+    "tags": ["vegetation", "short_dry_grass", "bone-meal", "dispenser", "redstone"], 
+    "minecraftIds": [
+        "minecraft:short_dry_grass", "minecraft:tall_dry_grass" , "minecraft:dispenser"      , 
+        "minecraft:grass_block"    , "minecraft:redstone_block" , "minecraft:bone_meal"      
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-2, 0, -1], [2, 4, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-2, 0, -1], [2, 4, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 4, 
+            "do": "fill", 
+            "region": [ [-1, 1, 0], [1, 3, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 4, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 0, 0], "block": {"id": "minecraft:grass_block"} }, 
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:short_dry_grass"} }, 
+                {
+                    "pos": [-1, 1, 0], 
+                    "block": {
+                        "id": "minecraft:dispenser", 
+                        "facing": "east", 
+                        "nbt": {"Items": "[{Slot: 0b, count: 3, id: \"minecraft:bone_meal\"}]"}
+                    }
+                }
+            ]
+        }, 
+        { "at": 5, "do": "place", "pos": [-1, 2, 0], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 12, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:tall_dry_grass"} }, 
+                {
+                    "pos": [-1, 1, 0], 
+                    "is": {
+                        "id": "minecraft:dispenser", 
+                        "nbt": {"Items[0].id": "minecraft:bone_meal", "Items[0].count": 2}
+                    }
+                }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

@@ -1,0 +1,60 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "short_dry_grass_destroyed_by_explosion_no_drop", 
+    "description": "A TNT explosion two blocks from a short dry grass on terracotta destroys the grass but not the terracotta and drops no short dry grass item, because the loot table only drops with shears or silk touch.", 
+    "tags": ["vegetation", "short_dry_grass", "explosion", "drops", "tnt"], 
+    "minecraftIds": [
+        "minecraft:short_dry_grass", "minecraft:tnt"            , "minecraft:terracotta"     , 
+        "minecraft:obsidian"       , "minecraft:item"           
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "isolate": true, 
+        "cleanup": {
+            "region": [ [-2, 0, -3], [4, 4, 3] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-2, 0, -3], [4, 4, 3] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        {
+            "at": 4, 
+            "do": "fill", 
+            "region": [ [-1, 1, -1], [3, 3, 1] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        { "at": 4, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:terracotta"} }, 
+        { "at": 4, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:short_dry_grass"} }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:short_dry_grass"} }
+            ]
+        }, 
+        {
+            "at": 6, 
+            "do": "summon", 
+            "entity_alias": "tnt", 
+            "entity_type": "minecraft:tnt", 
+            "pos": [2.5, 1, 0.5], 
+            "nbt": {"fuse": 1}
+        }, 
+        {
+            "at": 14, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:terracotta"}                  }, 
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:air"}                         }, 
+                {                   "is": "minecraft:item"              , "exists": false }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

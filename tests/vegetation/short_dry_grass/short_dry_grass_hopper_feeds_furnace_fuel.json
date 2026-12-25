@@ -1,0 +1,51 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "short_dry_grass_hopper_feeds_furnace_fuel", 
+    "description": "A hopper holding a short dry grass and pointing into the side of a furnace moves it into the furnace, because short dry grass is valid furnace fuel.", 
+    "tags": ["vegetation", "short_dry_grass", "fuel", "furnace", "hopper"], 
+    "minecraftIds": ["minecraft:short_dry_grass", "minecraft:furnace", "minecraft:hopper"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [3, 3, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [3, 3, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 4, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [2, 2, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        { "at": 4, "do": "place", "pos": [1, 1, 0], "block": {"id": "minecraft:furnace", "facing": "north"} }, 
+        {
+            "at": 4, 
+            "do": "place", 
+            "pos": [0, 1, 0], 
+            "block": {
+                "id": "minecraft:hopper", 
+                "facing": "east", 
+                "nbt": {"Items": "[{Slot: 0b, count: 1, id: \"minecraft:short_dry_grass\"}]"}
+            }
+        }, 
+        {
+            "at": 18, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [1, 1, 0], 
+                    "is": { "id": "minecraft:furnace", "nbt": {"Items[0].id": "minecraft:short_dry_grass"} }
+                }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
