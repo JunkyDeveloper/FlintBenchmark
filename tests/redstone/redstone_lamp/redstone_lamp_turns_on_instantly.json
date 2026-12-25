@@ -1,0 +1,40 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "redstone_lamp_turns_on_instantly", 
+    "description": "An unlit lamp lights as soon as a redstone block is placed next to it, with no delay.", 
+    "tags": ["redstone", "redstone-lamp", "power", "lit"], 
+    "minecraftIds": ["minecraft:redstone_lamp", "minecraft:redstone_block"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [1, 0, 0] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 0, 0], "block": {"id": "minecraft:redstone_lamp"} }
+            ]
+        }, 
+        {
+            "at": 1, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:redstone_lamp", "lit": false} }
+            ]
+        }, 
+        { "at": 2, "do": "place", "pos": [1, 0, 0], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 3, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:redstone_lamp", "lit": true} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

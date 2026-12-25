@@ -1,0 +1,42 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "redstone_lamp_powered_from_all_sides", 
+    "description": "A redstone block lights a lamp from above, below, or a horizontal side, but not from a diagonal position.", 
+    "tags": ["redstone", "redstone-lamp", "power", "lit", "directions"], 
+    "minecraftIds": ["minecraft:redstone_lamp", "minecraft:redstone_block"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [12, 2, 0] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [ 0, 1, 0], "block": {"id": "minecraft:redstone_lamp" } }, 
+                { "pos": [ 0, 2, 0], "block": {"id": "minecraft:redstone_block"} }, 
+                { "pos": [ 3, 1, 0], "block": {"id": "minecraft:redstone_lamp" } }, 
+                { "pos": [ 3, 0, 0], "block": {"id": "minecraft:redstone_block"} }, 
+                { "pos": [ 6, 1, 0], "block": {"id": "minecraft:redstone_lamp" } }, 
+                { "pos": [ 7, 1, 0], "block": {"id": "minecraft:redstone_block"} }, 
+                { "pos": [ 9, 1, 0], "block": {"id": "minecraft:redstone_lamp" } }, 
+                { "pos": [10, 2, 0], "block": {"id": "minecraft:redstone_block"} }  
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:redstone_lamp", "lit": true } }, 
+                { "pos": [3, 1, 0], "is": {"id": "minecraft:redstone_lamp", "lit": true } }, 
+                { "pos": [6, 1, 0], "is": {"id": "minecraft:redstone_lamp", "lit": true } }, 
+                { "pos": [9, 1, 0], "is": {"id": "minecraft:redstone_lamp", "lit": false} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
