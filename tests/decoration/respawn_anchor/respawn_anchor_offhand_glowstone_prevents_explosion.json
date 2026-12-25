@@ -1,0 +1,46 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "minecraftIds": ["minecraft:respawn_anchor", "minecraft:obsidian", "minecraft:glass", "minecraft:glowstone"], 
+    "name": "respawn_anchor_offhand_glowstone_prevents_explosion", 
+    "description": "With an empty main hand and glowstone in the off hand, the respawn anchor passes the main-hand use instead of exploding, so a charged anchor stays at its charge, the glass next to it survives and the glowstone is kept.", 
+    "tags": ["block", "respawn_anchor", "glowstone", "interaction", "player"], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [2, 4, 2] ]
+        }, 
+        "player": {
+            "inventory": { "off_hand": {"id": "minecraft:glowstone", "count": 2} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [2, 0, 2] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 2, 0], "block": {"id": "minecraft:respawn_anchor", "charges": "1"} }, 
+                { "pos": [0, 2, 1], "block": {"id": "minecraft:glass"                         } }  
+            ]
+        }, 
+        { "at": 3, "do": "tp", "entity_alias": "player", "pos": [0.5, 4, 0.5], "rot": [0, 90] }, 
+        {"at": 5, "do": "interact"}, 
+        {
+            "at": 9, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:respawn_anchor", "charges": "1"}                     }, 
+                { "pos": [0, 2, 1], "is": {"id": "minecraft:glass"}                                              }, 
+                {                   "is": {"id": "minecraft:glowstone", "count": 2}         , "slot": "off_hand" }  
+            ]
+        }
+    ]
+}
+

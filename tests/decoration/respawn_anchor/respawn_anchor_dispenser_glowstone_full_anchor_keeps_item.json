@@ -1,0 +1,54 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "minecraftIds": [
+        "minecraft:respawn_anchor", "minecraft:glowstone"     , "minecraft:dispenser"     , "minecraft:redstone_block"
+    ], 
+    "name": "respawn_anchor_dispenser_glowstone_full_anchor_keeps_item", 
+    "description": "A powered dispenser holding glowstone facing a full respawn anchor cannot charge it, so the anchor stays at 4 charges and the glowstone stays in the dispenser.", 
+    "tags": ["block", "respawn_anchor", "glowstone", "dispenser", "redstone"], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [1, 2, 0] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [1, 0, 0] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                {
+                    "pos": [0, 1, 0], 
+                    "block": {
+                        "id": "minecraft:dispenser", 
+                        "facing": "east", 
+                        "nbt": {"Items": "[{Slot: 0b, count: 1, id: \"minecraft:glowstone\"}]"}
+                    }
+                }, 
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:respawn_anchor", "charges": "4"} }
+            ]
+        }, 
+        { "at": 2, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:respawn_anchor", "charges": "4"} }, 
+                {
+                    "pos": [0, 1, 0], 
+                    "is": {
+                        "id": "minecraft:dispenser", 
+                        "nbt": {"Items": "[{count: 1, Slot: 0b, id: \"minecraft:glowstone\"}]"}
+                    }
+                }
+            ]
+        }
+    ]
+}
+

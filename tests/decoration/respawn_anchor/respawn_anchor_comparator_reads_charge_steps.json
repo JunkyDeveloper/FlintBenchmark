@@ -1,0 +1,82 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "minecraftIds": [
+        "minecraft:respawn_anchor", "minecraft:glowstone"     , "minecraft:comparator"    , "minecraft:redstone_wire" 
+    ], 
+    "name": "respawn_anchor_comparator_reads_charge_steps", 
+    "description": "A comparator reading a respawn anchor outputs 0, 3, 7, 11 and 15 as the anchor is charged from 0 to 4, shown by the power of the redstone wire behind it.", 
+    "tags": ["block", "respawn_anchor", "glowstone", "comparator", "redstone", "player"], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [0, 3, 2] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:glowstone", "count": 4} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Creative"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 0, 0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [0, 0, 1], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [0, 0, 2], "block": {"id": "minecraft:stone"} }, 
+                {
+                    "pos": [0, 1, 1], 
+                    "block": {"id": "minecraft:comparator", "facing": "north", "mode": "compare", "powered": "false"}
+                }, 
+                { "pos": [0, 1, 2], "block": {"id": "minecraft:redstone_wire"} }, 
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:respawn_anchor"} }
+            ]
+        }, 
+        { "at": 2, "do": "tp", "entity_alias": "player", "pos": [0.5, 3, 0.5], "rot": [0, 90] }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 2], "is": {"id": "minecraft:redstone_wire", "power": "0"} }
+            ]
+        }, 
+        {"at": 6, "do": "interact"}, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:respawn_anchor", "charges": "1"              } }, 
+                { "pos": [0, 1, 2], "is": {"id": "minecraft:redstone_wire" ,                 "power": "3"} }  
+            ]
+        }, 
+        {"at": 11, "do": "interact"}, 
+        {
+            "at": 15, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:respawn_anchor", "charges": "2"              } }, 
+                { "pos": [0, 1, 2], "is": {"id": "minecraft:redstone_wire" ,                 "power": "7"} }  
+            ]
+        }, 
+        {"at": 16, "do": "interact"}, 
+        {
+            "at": 20, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:respawn_anchor", "charges": "3"               } }, 
+                { "pos": [0, 1, 2], "is": {"id": "minecraft:redstone_wire" ,                 "power": "11"} }  
+            ]
+        }, 
+        {"at": 21, "do": "interact"}, 
+        {
+            "at": 25, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:respawn_anchor", "charges": "4"               } }, 
+                { "pos": [0, 1, 2], "is": {"id": "minecraft:redstone_wire" ,                 "power": "15"} }  
+            ]
+        }
+    ]
+}
+

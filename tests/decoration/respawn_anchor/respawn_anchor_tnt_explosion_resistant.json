@@ -1,0 +1,47 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "minecraftIds": ["minecraft:respawn_anchor", "minecraft:tnt", "minecraft:glass", "minecraft:obsidian"], 
+    "name": "respawn_anchor_tnt_explosion_resistant", 
+    "description": "A charged respawn anchor (blast resistance 1200) survives a TNT explosion right next to it with its charge unchanged, while glass next to the TNT is destroyed.", 
+    "tags": ["block", "respawn_anchor", "explosion", "tnt"], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [4, 2, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [4, 0, 2] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [1, 1, 1], "block": {"id": "minecraft:respawn_anchor", "charges": "2"} }, 
+                { "pos": [2, 1, 2], "block": {"id": "minecraft:glass"                         } }  
+            ]
+        }, 
+        {
+            "at": 1, 
+            "do": "summon", 
+            "entity_alias": "tnt", 
+            "entity_type": "minecraft:tnt", 
+            "pos": [2.5, 1, 1.5], 
+            "nbt": {"fuse": "1s"}
+        }, 
+        {
+            "at": 6, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 1], "is": {"id": "minecraft:respawn_anchor", "charges": "2"} }, 
+                { "pos": [2, 1, 2], "is": {"id": "minecraft:air"                           } }, 
+                { "pos": [2, 0, 1], "is": {"id": "minecraft:obsidian"                      } }  
+            ]
+        }
+    ]
+}
+

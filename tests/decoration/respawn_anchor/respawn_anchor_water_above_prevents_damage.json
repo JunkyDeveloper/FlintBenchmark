@@ -1,0 +1,45 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "minecraftIds": ["minecraft:respawn_anchor", "minecraft:obsidian", "minecraft:glass", "minecraft:water"], 
+    "name": "respawn_anchor_water_above_prevents_damage", 
+    "description": "A charged respawn anchor with water directly above it explodes and is removed, but the water cancels the blast so the glass next to it survives.", 
+    "tags": ["block", "respawn_anchor", "explosion", "interaction", "player"], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [2, 4, 2] ]
+        }, 
+        "player": {"inventory": {}, "selected_hotbar": 1, "game_mode": "Creative"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [2, 0, 2] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 2, 0], "block": {"id": "minecraft:respawn_anchor", "charges": "1"} }, 
+                { "pos": [0, 2, 1], "block": {"id": "minecraft:glass"                         } }, 
+                { "pos": [0, 3, 0], "block": {"id": "minecraft:water"                         } }  
+            ]
+        }, 
+        { "at": 3, "do": "tp", "entity_alias": "player", "pos": [0.5, 4, 0.5], "rot": [0, 90] }, 
+        {"at": 5, "do": "interact"}, 
+        {
+            "at": 9, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [ 0                      , 2                        , 0 ], 
+                    "is" : [ {"id": "minecraft:air"}, {"id": "minecraft:water"}    ]  
+                }, 
+                { "pos": [0, 2, 1], "is": {"id": "minecraft:glass"} }
+            ]
+        }
+    ]
+}
+
