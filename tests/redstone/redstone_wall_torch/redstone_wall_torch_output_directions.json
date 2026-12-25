@@ -1,0 +1,48 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "redstone_wall_torch_output_directions", 
+    "description": "A lit redstone wall torch powers a lamp beside it and a lamp next to the block above it, but not a lamp used as its own support block.", 
+    "tags": ["redstone", "redstone-torch", "wall-torch", "power", "redstone-lamp", "signal"], 
+    "minecraftIds": ["minecraft:redstone_wall_torch", "minecraft:redstone_lamp", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [3, 3, 6] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [3, 3, 6] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:redstone_lamp"      , "lit": false                  } }, 
+                { "pos": [0, 1, 4], "block": {"id": "minecraft:stone"                                              } }, 
+                { "pos": [1, 2, 5], "block": {"id": "minecraft:redstone_lamp"      , "lit": false                  } }, 
+                { "pos": [1, 1, 5], "block": {"id": "minecraft:redstone_lamp"      , "lit": false                  } }, 
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:redstone_wall_torch", "lit": true , "facing": "east"} }, 
+                { "pos": [1, 1, 4], "block": {"id": "minecraft:redstone_wall_torch", "lit": true , "facing": "east"} }  
+            ]
+        }, 
+        { "at": 1, "do": "place", "pos": [1, 2, 4], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:redstone_lamp"      , "lit": false} }, 
+                { "pos": [1, 1, 5], "is": {"id": "minecraft:redstone_lamp"      , "lit": true } }, 
+                { "pos": [1, 2, 5], "is": {"id": "minecraft:redstone_lamp"      , "lit": true } }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:redstone_wall_torch", "lit": true } }, 
+                { "pos": [1, 1, 4], "is": {"id": "minecraft:redstone_wall_torch", "lit": true } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
