@@ -1,0 +1,54 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "sculk_vein_bone_meal_does_nothing", 
+    "description": "Using bone meal on a sculk vein does nothing: unlike glow lichen, SculkVeinBlock is not bonemealable, so the vein is unchanged and no bone meal is consumed.", 
+    "tags": ["block", "sculk_vein", "bone_meal", "player"], 
+    "minecraftIds": ["minecraft:sculk_vein", "minecraft:bone_meal", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [0, 2, 3] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:bone_meal", "count": 2} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 0, 0], "block": {"id": "minecraft:stone"                     } }, 
+                { "pos": [0, 0, 2], "block": {"id": "minecraft:stone"                     } }, 
+                { "pos": [0, 1, 2], "block": {"id": "minecraft:sculk_vein", "down": "true"} }  
+            ]
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [0.5, 1, 0.5], "rot": [0, 38] }, 
+        {"at": 2, "do": "interact"}, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 1, 2], 
+                    "is": {
+                        "id"   : "minecraft:sculk_vein", 
+                        "down" : "true"                , 
+                        "up"   : "false"               , 
+                        "north": "false"               , 
+                        "south": "false"               , 
+                        "east" : "false"               , 
+                        "west" : "false"                 
+                    }
+                }, 
+                { "pos": [0, 1, 1], "is": {"id": "minecraft:air"} }, 
+                { "pos": [0, 1, 3], "is": {"id": "minecraft:air"} }, 
+                { "slot": "hotbar1", "is": {"id": "minecraft:bone_meal", "count": 2} }
+            ]
+        }
+    ]
+}
+

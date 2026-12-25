@@ -1,0 +1,59 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "sculk_vein_water_does_not_replace", 
+    "description": "Flowing water next to a sculk vein does not waterlog it: the vein counts as solid, and only a water source (Fluids.WATER) can waterlog it via SimpleWaterloggedBlock.placeLiquid. The source sits in a walled channel next to the vein.", 
+    "tags": ["block", "sculk_vein", "fluid", "water"], 
+    "minecraftIds": ["minecraft:sculk_vein", "minecraft:water", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [1, 2, 2] ]
+        }, 
+        "player": {"game_mode": "Survival"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [1, 0, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [-1, 1,  0], "block": {"id": "minecraft:stone"                     } }, 
+                { "pos": [ 1, 1,  0], "block": {"id": "minecraft:stone"                     } }, 
+                { "pos": [ 0, 1, -1], "block": {"id": "minecraft:stone"                     } }, 
+                { "pos": [-1, 1,  1], "block": {"id": "minecraft:stone"                     } }, 
+                { "pos": [ 1, 1,  1], "block": {"id": "minecraft:stone"                     } }, 
+                { "pos": [ 0, 1,  2], "block": {"id": "minecraft:stone"                     } }, 
+                { "pos": [ 0, 1,  1], "block": {"id": "minecraft:sculk_vein", "down": "true"} }  
+            ]
+        }, 
+        { "at": 0, "do": "tp", "entity_alias": "player", "pos": [0.5, 5, 6.5], "rot": [0, 0] }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:water", "level": "0"} }, 
+        {
+            "at": 12, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:water", "level": "0"} }, 
+                {
+                    "pos": [0, 1, 1], 
+                    "is": {
+                        "id"         : "minecraft:sculk_vein", 
+                        "down"       : "true"                , 
+                        "up"         : "false"               , 
+                        "north"      : "false"               , 
+                        "south"      : "false"               , 
+                        "east"       : "false"               , 
+                        "west"       : "false"               , 
+                        "waterlogged": "false"                 
+                    }
+                }
+            ]
+        }
+    ]
+}
+
