@@ -1,0 +1,34 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "rose_bush_upper_half_without_lower_breaks_on_update", 
+    "description": "An upper rose bush half with air below it is removed as soon as a block is placed below it, because the upper half only survives on top of a lower rose bush half.", 
+    "tags": ["vegetation", "rose_bush", "double-plant", "support", "neighbor-update"], 
+    "minecraftIds": ["minecraft:rose_bush", "minecraft:dirt"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [1, 4, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [1, 0, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 1, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:rose_bush", "half": "upper"} }, 
+        { "at": 3, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:dirt"} }, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:dirt"} }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:air" } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

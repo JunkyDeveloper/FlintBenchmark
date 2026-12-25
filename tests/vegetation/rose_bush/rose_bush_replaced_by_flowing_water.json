@@ -1,0 +1,59 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "rose_bush_replaced_by_flowing_water", 
+    "description": "Water flowing sideways into the lower half of a rose bush replaces it with water, and the upper half is removed because it lost its lower half.", 
+    "tags": ["vegetation", "rose_bush", "double-plant", "fluid", "water", "replaced"], 
+    "minecraftIds": ["minecraft:rose_bush", "minecraft:water", "minecraft:grass_block"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [3, 4, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [3, 4, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 4, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [2, 3, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        { "at": 4, "do": "place", "pos": [1, 0, 0], "block": {"id": "minecraft:grass_block"} }, 
+        { "at": 4, "do": "place", "pos": [2, 0, 0], "block": {"id": "minecraft:grass_block"} }, 
+        {
+            "at": 4, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [2, 2, 0], "block": {"id": "minecraft:rose_bush", "half": "upper"} }, 
+                { "pos": [2, 1, 0], "block": {"id": "minecraft:rose_bush", "half": "lower"} }  
+            ]
+        }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:rose_bush", "half": "lower"} }, 
+                { "pos": [2, 2, 0], "is": {"id": "minecraft:rose_bush", "half": "upper"} }  
+            ]
+        }, 
+        { "at": 5, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:water"} }, 
+        {
+            "at": 25, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:water"} }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:water"} }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:water"} }, 
+                { "pos": [2, 2, 0], "is": {"id": "minecraft:air"  } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
