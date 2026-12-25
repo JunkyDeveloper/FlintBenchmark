@@ -1,0 +1,51 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "quartz_pillar_explosion_drops_self", 
+    "description": "A sideways quartz pillar stays intact until a TNT with a 10 tick fuse explodes, then it is destroyed and drops exactly one quartz pillar item even though no pickaxe is involved.", 
+    "tags": ["quartz_pillar", "pillar", "explosion", "tnt", "drops"], 
+    "minecraftIds": ["minecraft:quartz_pillar", "minecraft:tnt", "minecraft:obsidian", "minecraft:item"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-2, 0, -2], [2, 3, 2] ]
+        }, 
+        "isolate": true
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-2, 0, -2], [2, 0, 2] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        { "at": 0, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:quartz_pillar", "axis": "x"} }, 
+        {
+            "at": 1, 
+            "do": "summon", 
+            "entity_alias": "tnt", 
+            "entity_type": "minecraft:tnt", 
+            "pos": [1.5, 1, 0.5], 
+            "nbt": {"fuse": 10}
+        }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:quartz_pillar", "axis": "x"}                  }, 
+                {                   "is": "minecraft:item"                              , "exists": false }  
+            ]
+        }, 
+        {
+            "at": 16, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:air"} }                                        , 
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:obsidian"} }                                   , 
+                {"is": "minecraft:item", "count": 1, "Item.id": "minecraft:quartz_pillar", "Item.count": 1}  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
