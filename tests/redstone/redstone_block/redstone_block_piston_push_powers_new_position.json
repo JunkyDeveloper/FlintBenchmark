@@ -1,0 +1,47 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "redstone_block_piston_push_powers_new_position", 
+    "description": "A piston pushes a redstone block one block forward and the block lights a lamp next to its new position that was off before.", 
+    "tags": ["redstone", "redstone-block", "piston", "push-reaction", "lamp"], 
+    "minecraftIds": ["minecraft:redstone_block", "minecraft:piston", "minecraft:redstone_lamp"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [3, 3, 0] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:piston"        , "facing": "east", "extended": false} }, 
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:redstone_block"                                     } }, 
+                { "pos": [2, 2, 0], "block": {"id": "minecraft:redstone_lamp"                                      } }  
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:piston"        , "extended": false              } }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:redstone_block"                                 } }, 
+                { "pos": [2, 2, 0], "is": {"id": "minecraft:redstone_lamp" ,                    "lit": false} }  
+            ]
+        }, 
+        { "at": 3, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 12, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:piston", "facing": "east", "extended": true}      }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:piston_head", "facing": "east", "type": "normal"} }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:redstone_block"}                                  }, 
+                { "pos": [2, 2, 0], "is": {"id": "minecraft:redstone_lamp", "lit": true}                      }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

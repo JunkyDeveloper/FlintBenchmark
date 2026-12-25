@@ -1,0 +1,45 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "redstone_block_wire_power_falloff", 
+    "description": "Redstone wire on top of and beside a redstone block gets power 15, and wire further along a line loses one power per block.", 
+    "tags": ["redstone", "redstone-block", "redstone-wire", "power"], 
+    "minecraftIds": ["minecraft:redstone_block", "minecraft:redstone_wire", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [4, 3, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [1, 0, 0], [3, 0, 0] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:redstone_block"} }, 
+                { "pos": [0, 2, 0], "block": {"id": "minecraft:redstone_wire" } }, 
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:redstone_wire" } }, 
+                { "pos": [2, 1, 0], "block": {"id": "minecraft:redstone_wire" } }, 
+                { "pos": [3, 1, 0], "block": {"id": "minecraft:redstone_wire" } }  
+            ]
+        }, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:redstone_wire", "power": 15} }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:redstone_wire", "power": 15} }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:redstone_wire", "power": 14} }, 
+                { "pos": [3, 1, 0], "is": {"id": "minecraft:redstone_wire", "power": 13} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
