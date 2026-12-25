@@ -1,0 +1,85 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "mature_stem_grows_pumpkin_on_dirt", 
+    "description": "A mature pumpkin stem on a moist farmland patch with an open side over dirt grows a pumpkin there and becomes an attached stem facing it.", 
+    "tags": ["vegetation", "stem", "attached-stem", "pumpkin", "random-tick", "fruit"], 
+    "minecraftIds": [
+        "minecraft:farmland"             , "minecraft:dirt"                 , "minecraft:water"                , 
+        "minecraft:light"                , "minecraft:pumpkin_stem"         , "minecraft:attached_pumpkin_stem", 
+        "minecraft:pumpkin"              
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-2, 0, -2], [3, 3, 2] ]
+        }, 
+        "world": {
+            "time": "minecraft:day", 
+            "weather": "clear", 
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 4096
+            }
+        }, 
+        "player": {"game_mode": "Creative"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-2, 0, -2], [3, 3, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 4, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [1, 1, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 4, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 0, 0]  , "block": {"id": "minecraft:farmland", "moisture": 7} }, 
+                { "pos": [1, 0, 0]  , "block": {"id": "minecraft:dirt"}                    }, 
+                { "pos": [-2, 0, 0] , "block": {"id": "minecraft:water"}                   }, 
+                { "pos": [-1, 0, -1], "block": {"id": "minecraft:farmland", "moisture": 7} }, 
+                { "pos": [-1, 0, 0] , "block": {"id": "minecraft:farmland", "moisture": 7} }, 
+                { "pos": [-1, 0, 1] , "block": {"id": "minecraft:farmland", "moisture": 7} }, 
+                { "pos": [0, 0, -1] , "block": {"id": "minecraft:farmland", "moisture": 7} }, 
+                { "pos": [0, 0, 1]  , "block": {"id": "minecraft:farmland", "moisture": 7} }, 
+                { "pos": [1, 0, -1] , "block": {"id": "minecraft:farmland", "moisture": 7} }, 
+                { "pos": [1, 0, 1]  , "block": {"id": "minecraft:farmland", "moisture": 7} }, 
+                { "pos": [-1, 1, -1], "block": {"id": "minecraft:light", "level": 15}      }, 
+                { "pos": [-1, 1, 0] , "block": {"id": "minecraft:light", "level": 15}      }, 
+                { "pos": [-1, 1, 1] , "block": {"id": "minecraft:light", "level": 15}      }, 
+                { "pos": [0, 1, -1] , "block": {"id": "minecraft:light", "level": 15}      }, 
+                { "pos": [0, 1, 1]  , "block": {"id": "minecraft:light", "level": 15}      }, 
+                { "pos": [1, 1, -1] , "block": {"id": "minecraft:light", "level": 15}      }, 
+                { "pos": [1, 1, 1]  , "block": {"id": "minecraft:light", "level": 15}      }, 
+                { "pos": [0, 1, 0]  , "block": {"id": "minecraft:pumpkin_stem", "age": 7}  }  
+            ]
+        }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:pumpkin_stem", "age": 7} }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:air"                   } }  
+            ]
+        }, 
+        {
+            "at": 200, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:attached_pumpkin_stem", "facing": "east"} }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:pumpkin"                                } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

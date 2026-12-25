@@ -1,0 +1,133 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "stem_random_tick_grows_when_lit", 
+    "description": "A lit pumpkin stem on moist farmland grows past age zero from random ticks.", 
+    "tags": ["vegetation", "stem", "pumpkin", "random-tick", "growth", "light"], 
+    "minecraftIds": ["minecraft:farmland", "minecraft:water", "minecraft:glowstone", "minecraft:pumpkin_stem"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-2, 0, -2], [2, 3, 2] ]
+        }, 
+        "world": {
+            "time": "minecraft:day", 
+            "weather": "clear", 
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 1000
+            }
+        }, 
+        "player": {"game_mode": "Creative"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-2, 0, -2], [2, 3, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 4, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [0, 1, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 4, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [ 0, 0, 0], "block": {"id": "minecraft:farmland"    , "moisture": 7          } }, 
+                { "pos": [ 1, 0, 0], "block": {"id": "minecraft:water"                                } }, 
+                { "pos": [-1, 1, 0], "block": {"id": "minecraft:glowstone"                            } }, 
+                { "pos": [ 0, 1, 0], "block": {"id": "minecraft:pumpkin_stem",                "age": 0} }  
+            ]
+        }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:pumpkin_stem", "age": 0} }
+            ]
+        }, 
+        {
+            "at": 40, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 1, 0], 
+                    "is": [
+                        {"id": "minecraft:pumpkin_stem", "age": 1}, 
+                        {"id": "minecraft:pumpkin_stem", "age": 2}, 
+                        {"id": "minecraft:pumpkin_stem", "age": 3}, 
+                        {"id": "minecraft:pumpkin_stem", "age": 4}, 
+                        {"id": "minecraft:pumpkin_stem", "age": 5}, 
+                        {"id": "minecraft:pumpkin_stem", "age": 6}, 
+                        {"id": "minecraft:pumpkin_stem", "age": 7}, 
+                        {"id": "minecraft:pumpkin_stem", "age": 0}  
+                    ]
+                }
+            ]
+        }, 
+        {
+            "at": 80, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 1, 0], 
+                    "is": [
+                        {"id": "minecraft:pumpkin_stem", "age": 1}, 
+                        {"id": "minecraft:pumpkin_stem", "age": 2}, 
+                        {"id": "minecraft:pumpkin_stem", "age": 3}, 
+                        {"id": "minecraft:pumpkin_stem", "age": 4}, 
+                        {"id": "minecraft:pumpkin_stem", "age": 5}, 
+                        {"id": "minecraft:pumpkin_stem", "age": 6}, 
+                        {"id": "minecraft:pumpkin_stem", "age": 7}, 
+                        {"id": "minecraft:pumpkin_stem", "age": 0}  
+                    ]
+                }
+            ]
+        }, 
+        {
+            "at": 120, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 1, 0], 
+                    "is": [
+                        {"id": "minecraft:pumpkin_stem", "age": 1}, 
+                        {"id": "minecraft:pumpkin_stem", "age": 2}, 
+                        {"id": "minecraft:pumpkin_stem", "age": 3}, 
+                        {"id": "minecraft:pumpkin_stem", "age": 4}, 
+                        {"id": "minecraft:pumpkin_stem", "age": 5}, 
+                        {"id": "minecraft:pumpkin_stem", "age": 6}, 
+                        {"id": "minecraft:pumpkin_stem", "age": 7}, 
+                        {"id": "minecraft:pumpkin_stem", "age": 0}  
+                    ]
+                }
+            ]
+        }, 
+        {
+            "at": 160, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 1, 0], 
+                    "is": [
+                        {"id": "minecraft:pumpkin_stem", "age": 1}, 
+                        {"id": "minecraft:pumpkin_stem", "age": 2}, 
+                        {"id": "minecraft:pumpkin_stem", "age": 3}, 
+                        {"id": "minecraft:pumpkin_stem", "age": 4}, 
+                        {"id": "minecraft:pumpkin_stem", "age": 5}, 
+                        {"id": "minecraft:pumpkin_stem", "age": 6}, 
+                        {"id": "minecraft:pumpkin_stem", "age": 7}  
+                    ]
+                }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
