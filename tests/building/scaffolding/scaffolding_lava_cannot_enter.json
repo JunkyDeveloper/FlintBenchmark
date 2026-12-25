@@ -1,0 +1,41 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "scaffolding_lava_cannot_enter", 
+    "description": "In an enclosed corridor, spreading lava is not accepted by scaffolding because the block only takes water: the scaffolding stays unwaterlogged and the lava never passes it.", 
+    "tags": ["scaffolding", "fluid", "lava-flow", "waterlogged"], 
+    "minecraftIds": ["minecraft:scaffolding", "minecraft:stone", "minecraft:lava"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [5, 2, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [5, 2, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [4, 1, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        { "at": 3, "do": "place", "pos": [2, 1, 0], "block": {"id": "minecraft:scaffolding"} }, 
+        { "at": 4, "do": "place", "pos": [3, 1, 0], "block": {"id": "minecraft:lava", "level": "0"} }, 
+        {
+            "at": 45, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [4, 1, 0], "is": {"id": "minecraft:lava"                                                } }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:scaffolding", "waterlogged": "false", "distance": "0"} }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:air"                                                 } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

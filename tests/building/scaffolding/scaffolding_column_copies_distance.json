@@ -1,0 +1,34 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "scaffolding_column_copies_distance", 
+    "description": "Scaffolding stacked on a supported scaffolding column copies the distance 0 of the block below, and no piece of the column is a bottom piece.", 
+    "tags": ["scaffolding", "block-state", "stability"], 
+    "minecraftIds": ["minecraft:scaffolding", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [0, 4, 0] ]
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 1, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [0, 3, 0] ], 
+            "with": {"id": "minecraft:scaffolding"}
+        }, 
+        {
+            "at": 6, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:scaffolding", "distance": "0", "bottom": "false"} }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:scaffolding", "distance": "0", "bottom": "false"} }, 
+                { "pos": [0, 3, 0], "is": {"id": "minecraft:scaffolding", "distance": "0", "bottom": "false"} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

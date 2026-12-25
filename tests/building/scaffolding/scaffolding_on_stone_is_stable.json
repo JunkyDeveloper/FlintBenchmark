@@ -1,0 +1,30 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "scaffolding_on_stone_is_stable", 
+    "description": "Scaffolding set on a stone floor sees a sturdy top face below, so its distance settles to 0 and bottom stays false.", 
+    "tags": ["scaffolding", "block-state", "stability"], 
+    "minecraftIds": ["minecraft:scaffolding", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [0, 2, 0] ]
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:scaffolding"} }, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 1, 0], 
+                    "is": {"id": "minecraft:scaffolding", "distance": "0", "bottom": "false", "waterlogged": "false"}
+                }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

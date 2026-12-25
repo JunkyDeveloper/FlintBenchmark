@@ -1,0 +1,64 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "scaffolding_item_place_in_water_waterlogs", 
+    "description": "Using the scaffolding item on a stone floor under a water source places scaffolding in the water, and the new block is waterlogged.", 
+    "tags": ["scaffolding", "placement", "player", "waterlogged"], 
+    "minecraftIds": ["minecraft:scaffolding", "minecraft:stone", "minecraft:water"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [1, 4, 1] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:scaffolding", "count": 2} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [1, 0, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 1, -1], [1, 1, -1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 1, 1], [1, 1, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [-1, 1, 0], "block": {"id": "minecraft:stone"              } }, 
+                { "pos": [ 1, 1, 0], "block": {"id": "minecraft:stone"              } }, 
+                { "pos": [ 0, 1, 0], "block": {"id": "minecraft:water", "level": "0"} }  
+            ]
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [0.5, 3, 0.5], "rot": [0, 90] }, 
+        {"at": 2, "do": "interact"}, 
+        {
+            "at": 6, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 1, 0], 
+                    "is": {"id": "minecraft:scaffolding", "waterlogged": "true", "distance": "0", "bottom": "false"}
+                }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:air"} }, 
+                { "is": {"id": "minecraft:scaffolding", "count": 1}, "slot": "hotbar1" }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

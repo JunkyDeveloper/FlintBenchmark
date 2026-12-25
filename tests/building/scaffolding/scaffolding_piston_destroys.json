@@ -1,0 +1,54 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "scaffolding_piston_destroys", 
+    "description": "A piston pushing into scaffolding pops it into an item rather than moving it, and the piston head extends into the space.", 
+    "tags": ["scaffolding", "piston", "push-reaction", "drops"], 
+    "minecraftIds": [
+        "minecraft:scaffolding"   , "minecraft:stone"         , "minecraft:piston"        , "minecraft:piston_head"   , 
+        "minecraft:redstone_block", "minecraft:item"          
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [3, 3, 0] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [3, 0, 0] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [2, 1, 0], "block": {"id": "minecraft:scaffolding"                                     } }, 
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:piston"     , "facing": "east", "extended": false} }  
+            ]
+        }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:scaffolding", "distance": "0"                   } }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:piston"     ,                  "extended": false} }  
+            ]
+        }, 
+        { "at": 6, "do": "place", "pos": [1, 2, 0], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 14, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:piston", "facing": "east", "extended": true} }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:piston_head", "facing": "east"} }             , 
+                { "pos": [3, 1, 0], "is": {"id": "minecraft:air"} }                                       , 
+                {"is": "minecraft:item", "exists": true, "count": 1}                                        
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

@@ -1,0 +1,28 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "scaffolding_midair_falls", 
+    "description": "Scaffolding set in mid-air with no support at all is at distance 7 and falls, landing on the stone floor as stable scaffolding.", 
+    "tags": ["scaffolding", "falling", "stability"], 
+    "minecraftIds": ["minecraft:scaffolding", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [0, 6, 0] ]
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 1, "do": "place", "pos": [0, 5, 0], "block": {"id": "minecraft:scaffolding"} }, 
+        {
+            "at": 50, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 5, 0], "is": {"id": "minecraft:air"                                            } }, 
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:scaffolding", "distance": "0", "bottom": "false"} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
