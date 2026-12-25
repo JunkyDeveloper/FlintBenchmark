@@ -1,0 +1,61 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "seagrass_bonemeal_flowing_water_above_grows_tall_seagrass", 
+    "description": "Bone meal on seagrass with non-full flowing water above it still grows tall seagrass, because the check only requires the water block and not a full source.", 
+    "tags": ["vegetation", "seagrass", "water", "bone-meal", "tall-seagrass", "player"], 
+    "minecraftIds": ["minecraft:seagrass", "minecraft:tall_seagrass", "minecraft:water", "minecraft:bone_meal"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-2, 0, -2], [2, 4, 2] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:bone_meal", "count": 1} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-2, 0, -2], [2, 4, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [0, 3, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [1, 2, 0], [1, 2, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        { "at": 0, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:seagrass"} }, 
+        { "at": 0, "do": "place", "pos": [1, 2, 0], "block": {"id": "minecraft:water"} }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:water", "level": 1} }
+            ]
+        }, 
+        { "at": 8, "do": "tp", "entity_alias": "player", "pos": [0.5, 3, 0.5], "rot": [0, 90] }, 
+        {"at": 9, "do": "interact"}, 
+        {
+            "at": 11, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:tall_seagrass", "half": "lower"}                    }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:tall_seagrass", "half": "upper"}                    }, 
+                {                   "is": "empty"                                           , "slot": "hotbar1" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
