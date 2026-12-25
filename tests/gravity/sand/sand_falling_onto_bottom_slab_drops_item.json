@@ -1,0 +1,36 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "sand_falling_onto_bottom_slab_drops_item", 
+    "description": "Sand falling onto a bottom slab cannot replace it and does not settle on the half block, so it breaks into a sand item.", 
+    "tags": ["gravity", "sand", "falling", "drops", "slab"], 
+    "minecraftIds": ["minecraft:sand", "minecraft:stone", "minecraft:stone_slab", "minecraft:item"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [2, 6, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [2, 0, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "place", "pos": [1, 1, 1], "block": {"id": "minecraft:stone_slab", "type": "bottom"} }, 
+        { "at": 1, "do": "place", "pos": [1, 5, 1], "block": {"id": "minecraft:sand"} }, 
+        {
+            "at": 40, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 5, 1], "is": {"id": "minecraft:air"} }                         , 
+                { "pos": [1, 1, 1], "is": {"id": "minecraft:stone_slab", "type": "bottom"} }, 
+                { "pos": [1, 2, 1], "is": {"id": "minecraft:air"} }                         , 
+                {"is": "minecraft:item", "exists": true, "count": 1}                          
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

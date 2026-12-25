@@ -1,0 +1,43 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "sand_pushed_by_piston_off_ledge", 
+    "description": "A piston pushes sand sideways off a stone ledge, and the sand then falls onto the lower floor.", 
+    "tags": ["gravity", "sand", "falling", "piston"], 
+    "minecraftIds": ["minecraft:sand", "minecraft:stone", "minecraft:piston", "minecraft:redstone_block"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [3, 6, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 1], [1, 2, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [2, 0, 1], [3, 0, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 1, "do": "place", "pos": [0, 3, 1], "block": {"id": "minecraft:piston", "facing": "east"} }, 
+        { "at": 1, "do": "place", "pos": [1, 3, 1], "block": {"id": "minecraft:sand"} }, 
+        { "at": 3, "do": "place", "pos": [0, 4, 1], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 50, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 3, 1], "is": {"id": "minecraft:piston"     , "extended": true} }, 
+                { "pos": [1, 3, 1], "is": {"id": "minecraft:piston_head"                  } }, 
+                { "pos": [2, 3, 1], "is": {"id": "minecraft:air"                          } }, 
+                { "pos": [2, 1, 1], "is": {"id": "minecraft:sand"                         } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

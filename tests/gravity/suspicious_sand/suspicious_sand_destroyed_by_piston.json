@@ -1,0 +1,44 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "suspicious_sand_destroyed_by_piston", 
+    "description": "A piston extending into suspicious sand that holds an item destroys it without dropping sand or the stored item, and the piston head takes its place.", 
+    "tags": ["suspicious-sand", "piston", "push-reaction", "block-entity"], 
+    "minecraftIds": [
+        "minecraft:suspicious_sand", "minecraft:stone"          , "minecraft:piston"         , 
+        "minecraft:redstone_block" , "minecraft:diamond"        , "minecraft:item"           
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [3, 4, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [3, 0, 0] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place", 
+            "pos": [1, 1, 0], 
+            "block": { "id": "minecraft:suspicious_sand", "nbt": {"item": "{count: 1, id: \"minecraft:diamond\"}"} }
+        }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:piston", "facing": "east"} }, 
+        { "at": 3, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 30, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:piston", "extended": true}                  }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:piston_head"}                               }, 
+                {                   "is": "minecraft:item"                            , "exists": false }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

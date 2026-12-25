@@ -1,0 +1,40 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "suspicious_sand_keeps_stored_item", 
+    "description": "Suspicious sand placed with an item in its block-entity data still holds that item after its scheduled tick.", 
+    "tags": ["suspicious-sand", "block-entity"], 
+    "minecraftIds": ["minecraft:suspicious_sand", "minecraft:stone", "minecraft:diamond"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [2, 6, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [2, 0, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place", 
+            "pos": [1, 1, 1], 
+            "block": { "id": "minecraft:suspicious_sand", "nbt": {"item": "{count: 1, id: \"minecraft:diamond\"}"} }
+        }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [1, 1, 1], 
+                    "is": { "id": "minecraft:suspicious_sand", "nbt": {"item.id": "minecraft:diamond"} }
+                }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
