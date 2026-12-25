@@ -1,0 +1,67 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "repeater_support_requirements", 
+    "description": "A repeater stays on a top slab and on glass, and breaks when its support is replaced by a bottom slab or a fence.", 
+    "tags": ["redstone", "repeater", "support", "neighbor-update"], 
+    "minecraftIds": [
+        "minecraft:repeater"         , "minecraft:stone"            , "minecraft:smooth_stone_slab", 
+        "minecraft:oak_fence"        , "minecraft:glass"            
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [6, 1, 0] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [6, 0, 0] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:repeater", "facing": "east", "delay": 1} }, 
+                { "pos": [2, 1, 0], "block": {"id": "minecraft:repeater", "facing": "east", "delay": 1} }, 
+                { "pos": [4, 1, 0], "block": {"id": "minecraft:repeater", "facing": "east", "delay": 1} }, 
+                { "pos": [6, 1, 0], "block": {"id": "minecraft:repeater", "facing": "east", "delay": 1} }  
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:repeater"} }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:repeater"} }, 
+                { "pos": [4, 1, 0], "is": {"id": "minecraft:repeater"} }, 
+                { "pos": [6, 1, 0], "is": {"id": "minecraft:repeater"} }  
+            ]
+        }, 
+        {
+            "at": 3, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 0, 0], "block": {"id": "minecraft:smooth_stone_slab", "type": "bottom"} }, 
+                { "pos": [2, 0, 0], "block": {"id": "minecraft:smooth_stone_slab", "type": "top"   } }, 
+                { "pos": [4, 0, 0], "block": {"id": "minecraft:oak_fence"                          } }, 
+                { "pos": [6, 0, 0], "block": {"id": "minecraft:glass"                              } }  
+            ]
+        }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:air"     } }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:repeater"} }, 
+                { "pos": [4, 1, 0], "is": {"id": "minecraft:air"     } }, 
+                { "pos": [6, 1, 0], "is": {"id": "minecraft:repeater"} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
