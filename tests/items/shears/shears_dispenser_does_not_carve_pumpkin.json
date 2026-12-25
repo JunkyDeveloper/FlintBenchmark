@@ -1,0 +1,54 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "shears_dispenser_does_not_carve_pumpkin", 
+    "description": "A powered dispenser holding shears facing a pumpkin leaves it uncarved and keeps the shears, because ShearsDispenseItemBehavior only handles beehives and entities.", 
+    "tags": ["item", "shears", "dispenser", "redstone", "pumpkin", "edge-case"], 
+    "minecraftIds": [
+        "minecraft:shears"        , "minecraft:dispenser"     , "minecraft:redstone_block", "minecraft:stone"         , 
+        "minecraft:pumpkin"       , "minecraft:item"          
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [2, 2, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [2, 0, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place", 
+            "pos": [0, 1, 0], 
+            "block": {
+                "id": "minecraft:dispenser", 
+                "facing": "east", 
+                "nbt": {"Items": "[{Slot: 0b, count: 1, id: \"minecraft:shears\"}]"}
+            }
+        }, 
+        { "at": 1, "do": "place", "pos": [1, 1, 0], "block": {"id": "minecraft:pumpkin"} }, 
+        { "at": 2, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:pumpkin"} }, 
+                {
+                    "pos": [0, 1, 0], 
+                    "is": {
+                        "id": "minecraft:dispenser", 
+                        "nbt": {"Items": "[{count: 1, Slot: 0b, id: \"minecraft:shears\"}]"}
+                    }
+                }, 
+                {"is": "minecraft:item", "exists": false}
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
