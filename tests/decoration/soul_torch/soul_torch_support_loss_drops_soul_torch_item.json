@@ -1,0 +1,42 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "soul_torch_support_loss_drops_soul_torch_item", 
+    "description": "Removing the stone under a standing soul torch or behind a soul wall torch breaks the torch and each drops one soul_torch item.", 
+    "tags": ["decoration", "soul-torch", "wall-torch", "support", "drops"], 
+    "minecraftIds": ["minecraft:soul_torch", "minecraft:soul_wall_torch", "minecraft:stone", "minecraft:item"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [14, 4, 1] ]
+        }, 
+        "player": {"game_mode": "Spectator"}
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 0, "do": "place", "pos": [10, 1, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 1, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:soul_torch"} }, 
+        { "at": 1, "do": "place", "pos": [11, 1, 0], "block": {"id": "minecraft:soul_wall_torch", "facing": "east"} }, 
+        {
+            "at": 3, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [ 0, 2, 0], "is": {"id": "minecraft:soul_torch"                       } }, 
+                { "pos": [11, 1, 0], "is": {"id": "minecraft:soul_wall_torch", "facing": "east"} }  
+            ]
+        }, 
+        { "at": 4, "do": "remove", "pos": [0, 1, 0] }, 
+        { "at": 4, "do": "remove", "pos": [10, 1, 0] }, 
+        {
+            "at": 6, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:air"} }                                    , 
+                { "pos": [11, 1, 0], "is": {"id": "minecraft:air"} }                                   , 
+                {"is": "minecraft:item", "exists": true, "count": 2, "Item.id": "minecraft:soul_torch"}  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

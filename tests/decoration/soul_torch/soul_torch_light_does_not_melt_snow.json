@@ -1,0 +1,52 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "soul_torch_light_does_not_melt_snow", 
+    "description": "With a high random tick speed a snow layer next to a soul torch (light 10, so 9 at the snow) survives because snow only melts above block light 11, while a snow layer next to a copper torch (light 14, so 13 at the snow) melts. The copper torch snow is the control that proves random ticks were running. The test format cannot restore gamerules, so random_tick_speed stays at 4096 on the server afterwards; tests that depend on it must pin their own value. Melting is random: failing to tick a block in 60 ticks has a probability of about 1e-26.", 
+    "tags": ["decoration", "soul-torch", "light", "snow", "random-tick", "modifies-gamerule"], 
+    "minecraftIds": ["minecraft:soul_torch", "minecraft:copper_torch", "minecraft:snow", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [12, 2, 1] ]
+        }, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 4096
+            }
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [12, 0, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 1, "do": "place", "pos": [2, 1, 0], "block": {"id": "minecraft:soul_torch"} }, 
+        { "at": 1, "do": "place", "pos": [10, 1, 0], "block": {"id": "minecraft:copper_torch"} }, 
+        { "at": 3, "do": "place", "pos": [3, 1, 0], "block": {"id": "minecraft:snow", "layers": 1} }, 
+        { "at": 3, "do": "place", "pos": [11, 1, 0], "block": {"id": "minecraft:snow", "layers": 1} }, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [3, 1, 0], "is": {"id": "minecraft:snow"} }
+            ]
+        }, 
+        {
+            "at": 64, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [ 2, 1, 0], "is": {"id": "minecraft:soul_torch"             } }, 
+                { "pos": [ 3, 1, 0], "is": {"id": "minecraft:snow"      , "layers": 1} }, 
+                { "pos": [11, 1, 0], "is": {"id": "minecraft:air"                    } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
