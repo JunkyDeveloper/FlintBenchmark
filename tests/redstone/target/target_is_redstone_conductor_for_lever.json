@@ -1,0 +1,46 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "target_is_redstone_conductor_for_lever", 
+    "description": "A target block is a normal solid conductor: a powered lever on its side strongly powers it so a lamp on the opposite side lights, while an unpowered lever leaves the lamp off.", 
+    "tags": ["redstone", "target", "conductor", "strong-power", "lever"], 
+    "minecraftIds": ["minecraft:target", "minecraft:lever", "minecraft:redstone_lamp"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [3, 0, 2] ]
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [1, 0, 0], "block": {"id": "minecraft:target"} }, 
+        { "at": 0, "do": "place", "pos": [2, 0, 0], "block": {"id": "minecraft:redstone_lamp"} }, 
+        { "at": 0, "do": "place", "pos": [1, 0, 2], "block": {"id": "minecraft:target"} }, 
+        { "at": 0, "do": "place", "pos": [2, 0, 2], "block": {"id": "minecraft:redstone_lamp"} }, 
+        {
+            "at": 1, 
+            "do": "place", 
+            "pos": [0, 0, 0], 
+            "block": {"id": "minecraft:lever", "face": "wall", "facing": "west", "powered": true}
+        }, 
+        {
+            "at": 1, 
+            "do": "place", 
+            "pos": [0, 0, 2], 
+            "block": {"id": "minecraft:lever", "face": "wall", "facing": "west", "powered": false}
+        }, 
+        { "at": 2, "do": "place", "pos": [3, 0, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 2, "do": "place", "pos": [3, 0, 2], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 0, 0], "is": {"id": "minecraft:redstone_lamp", "lit": true}  }, 
+                { "pos": [2, 0, 2], "is": {"id": "minecraft:redstone_lamp", "lit": false} }, 
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:lever", "powered": true}      }, 
+                { "pos": [1, 0, 0], "is": {"id": "minecraft:target", "power": 0}          }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

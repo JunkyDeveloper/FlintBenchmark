@@ -1,0 +1,44 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "target_explosion_drops_target_item", 
+    "description": "A target block destroyed by a TNT explosion drops exactly one target item (its loot table drops itself), while the obsidian floor survives.", 
+    "tags": ["redstone", "target", "drops", "explosion"], 
+    "minecraftIds": ["minecraft:target", "minecraft:tnt", "minecraft:obsidian"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [3, 3, 1] ]
+        }, 
+        "isolate": true
+    }, 
+    "timeline": [
+        { "at": 0, "do": "tp", "entity_alias": "player", "pos": [0.5, 1, 12.5] }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [3, 0, 1] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        { "at": 1, "do": "place", "pos": [2, 1, 0], "block": {"id": "minecraft:target"} }, 
+        {
+            "at": 2, 
+            "do": "summon", 
+            "entity_alias": "bomb", 
+            "entity_type": "minecraft:tnt", 
+            "pos": [1.5, 1, 0.5], 
+            "nbt": {"fuse": "1s"}
+        }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:air"} }                                , 
+                { "pos": [1, 0, 0], "is": {"id": "minecraft:obsidian"} }                           , 
+                {"is": "minecraft:item", "exists": true, "count": 1, "Item.id": "minecraft:target"}  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

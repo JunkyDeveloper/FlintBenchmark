@@ -1,0 +1,73 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "target_hit_while_pulse_pending_is_ignored", 
+    "description": "A second snowball hitting the centre while the pulse from an earlier off-centre hit is still pending does not raise the power: the target stays at 8 and resets on the first hit schedule.", 
+    "tags": ["redstone", "target", "projectile", "signal", "scheduled-tick"], 
+    "minecraftIds": ["minecraft:target", "minecraft:snowball"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [1, 5, 1] ]
+        }, 
+        "isolate": true
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:target"} }, 
+        {
+            "at": 2, 
+            "do": "summon", 
+            "entity_alias": "first", 
+            "entity_type": "minecraft:snowball", 
+            "pos": [0.75, 4, 0.5], 
+            "Item": "{count: 1, id: \"minecraft:snowball\"}", 
+            "Motion": "[0.0d, -0.5d, 0.0d]"
+        }, 
+        {
+            "at": 4, 
+            "do": "summon", 
+            "entity_alias": "second", 
+            "entity_type": "minecraft:snowball", 
+            "pos": [0.5, 4, 0.5], 
+            "Item": "{count: 1, id: \"minecraft:snowball\"}", 
+            "Motion": "[0.0d, -0.5d, 0.0d]"
+        }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:target", "power": 0} }
+            ]
+        }, 
+        {
+            "at": 11, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:target", "power": 8} }
+            ]
+        }, 
+        {
+            "at": 13, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:target", "power": 8} }
+            ]
+        }, 
+        {
+            "at": 14, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:target", "power": 8} }
+            ]
+        }, 
+        {
+            "at": 26, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:target", "power": 0} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

@@ -1,0 +1,68 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "target_hit_powers_adjacent_lamp_only_weakly", 
+    "description": "A powered target lights a redstone lamp next to it, but only weakly: a lamp behind a stone block that touches the powered target stays off. The lit lamp turns off after the pulse ends.", 
+    "tags": ["redstone", "target", "signal", "weak-power", "redstone-lamp"], 
+    "minecraftIds": ["minecraft:target", "minecraft:redstone_lamp", "minecraft:stone", "minecraft:snowball"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [7, 5, 1] ]
+        }, 
+        "isolate": true
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:target"} }, 
+        { "at": 0, "do": "place", "pos": [1, 0, 0], "block": {"id": "minecraft:redstone_lamp"} }, 
+        { "at": 0, "do": "place", "pos": [4, 0, 0], "block": {"id": "minecraft:target"} }, 
+        { "at": 0, "do": "place", "pos": [5, 0, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 0, "do": "place", "pos": [6, 0, 0], "block": {"id": "minecraft:redstone_lamp"} }, 
+        {
+            "at": 1, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 0, 0], "is": {"id": "minecraft:redstone_lamp", "lit": false} }, 
+                { "pos": [6, 0, 0], "is": {"id": "minecraft:redstone_lamp", "lit": false} }  
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "summon", 
+            "entity_alias": "a", 
+            "entity_type": "minecraft:snowball", 
+            "pos": [0.5, 4, 0.5], 
+            "Item": "{count: 1, id: \"minecraft:snowball\"}", 
+            "Motion": "[0.0d, -0.5d, 0.0d]"
+        }, 
+        {
+            "at": 2, 
+            "do": "summon", 
+            "entity_alias": "b", 
+            "entity_type": "minecraft:snowball", 
+            "pos": [4.5, 4, 0.5], 
+            "Item": "{count: 1, id: \"minecraft:snowball\"}", 
+            "Motion": "[0.0d, -0.5d, 0.0d]"
+        }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 0, 0], "is": {"id": "minecraft:redstone_lamp", "lit": true              } }, 
+                { "pos": [6, 0, 0], "is": {"id": "minecraft:redstone_lamp", "lit": false             } }, 
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:target"       ,               "power": 15} }, 
+                { "pos": [4, 0, 0], "is": {"id": "minecraft:target"       ,               "power": 15} }  
+            ]
+        }, 
+        {
+            "at": 40, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 0, 0], "is": {"id": "minecraft:redstone_lamp", "lit": false} }, 
+                { "pos": [6, 0, 0], "is": {"id": "minecraft:redstone_lamp", "lit": false} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
