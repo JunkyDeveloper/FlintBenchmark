@@ -1,0 +1,45 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "soul_sand_turns_water_into_upward_bubble_column", 
+    "description": "A water source placed on soul sand schedules a bubble column update 20 ticks later, which turns it into an upward (drag=false) bubble column.", 
+    "tags": ["world", "soul-sand", "water", "bubble-column"], 
+    "minecraftIds": ["minecraft:soul_sand", "minecraft:water", "minecraft:bubble_column", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [1, 2, 1] ]
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:soul_sand"} }, 
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [ 1, 1,  0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [-1, 1,  0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [ 0, 1,  1], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [ 0, 1, -1], "block": {"id": "minecraft:stone"} }  
+            ]
+        }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:water", "level": 0} }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:water"} }
+            ]
+        }, 
+        {
+            "at": 25, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:bubble_column", "drag": false} }, 
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:soul_sand"                   } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

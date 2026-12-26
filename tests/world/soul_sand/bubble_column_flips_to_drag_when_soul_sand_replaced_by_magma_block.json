@@ -1,0 +1,44 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "bubble_column_flips_to_drag_when_soul_sand_replaced_by_magma_block", 
+    "description": "When the soul sand below an upward bubble column is replaced by a magma block, the column becomes a downward (drag=true) bubble column.", 
+    "tags": ["world", "soul-sand", "water", "bubble-column", "neighbour-update"], 
+    "minecraftIds": [
+        "minecraft:soul_sand"    , "minecraft:water"        , "minecraft:bubble_column", "minecraft:stone"        , 
+        "minecraft:magma_block"  
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [1, 2, 1] ]
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:soul_sand"} }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 1, -1], [1, 2, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:water", "level": 0} }, 
+        {
+            "at": 25, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:bubble_column", "drag": false} }
+            ]
+        }, 
+        { "at": 26, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:magma_block"} }, 
+        {
+            "at": 40, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:bubble_column", "drag": true} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

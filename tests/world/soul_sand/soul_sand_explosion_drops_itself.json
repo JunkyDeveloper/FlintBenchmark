@@ -1,0 +1,51 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "soul_sand_explosion_drops_itself", 
+    "description": "Soul sand destroyed by a TNT explosion drops exactly one soul sand item, because its loot table drops itself without any tool requirement.", 
+    "tags": ["world", "soul-sand", "drops", "loot", "explosion"], 
+    "minecraftIds": ["minecraft:soul_sand", "minecraft:tnt", "minecraft:obsidian", "minecraft:item"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-3, 0, -3], [3, 3, 3] ]
+        }, 
+        "isolate": true
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-3, 0, -3], [3, 0, 3] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        { "at": 0, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:soul_sand"} }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [-2.5, 1, 3.5], "rot": [0, 0] }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:soul_sand"} }
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "summon", 
+            "entity_alias": "tnt", 
+            "entity_type": "minecraft:tnt", 
+            "pos": [1.5, 1, 0.5], 
+            "fuse": "1s"
+        }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:air"} }                   , 
+                {"is": "minecraft:item", "count": 1, "Item.id": "minecraft:soul_sand"}, 
+                {"is": "minecraft:item", "Item.count": "1"}                             
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

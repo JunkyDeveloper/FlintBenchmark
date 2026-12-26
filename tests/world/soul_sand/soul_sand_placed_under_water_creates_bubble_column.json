@@ -1,0 +1,48 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "soul_sand_placed_under_water_creates_bubble_column", 
+    "description": "Replacing the stone below an existing water source with soul sand schedules a bubble column update that turns the water into an upward bubble column.", 
+    "tags": ["world", "soul-sand", "water", "bubble-column", "neighbour-update"], 
+    "minecraftIds": ["minecraft:soul_sand", "minecraft:water", "minecraft:bubble_column", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [1, 2, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [1, 2, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:water", "level": 0} }, 
+        {
+            "at": 25, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:water"} }, 
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:stone"} }  
+            ]
+        }, 
+        { "at": 26, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:soul_sand"} }, 
+        {
+            "at": 30, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:water"} }
+            ]
+        }, 
+        {
+            "at": 50, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:bubble_column", "drag": false} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

@@ -1,0 +1,53 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "soul_sand_bubble_column_fills_water_stack_and_stops_at_solid", 
+    "description": "The bubble column started by soul sand climbs through every water source above it and stops at the first block that is not a full water source.", 
+    "tags": ["world", "soul-sand", "water", "bubble-column"], 
+    "minecraftIds": ["minecraft:soul_sand", "minecraft:water", "minecraft:bubble_column", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [1, 4, 1] ]
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:soul_sand"} }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 1, -1], [1, 4, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:water", "level": 0} }, 
+                { "pos": [0, 2, 0], "block": {"id": "minecraft:water", "level": 0} }, 
+                { "pos": [0, 3, 0], "block": {"id": "minecraft:water", "level": 0} }  
+            ]
+        }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:water"} }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:water"} }, 
+                { "pos": [0, 3, 0], "is": {"id": "minecraft:water"} }  
+            ]
+        }, 
+        {
+            "at": 25, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:bubble_column", "drag": false} }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:bubble_column", "drag": false} }, 
+                { "pos": [0, 3, 0], "is": {"id": "minecraft:bubble_column", "drag": false} }, 
+                { "pos": [0, 4, 0], "is": {"id": "minecraft:stone"                       } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

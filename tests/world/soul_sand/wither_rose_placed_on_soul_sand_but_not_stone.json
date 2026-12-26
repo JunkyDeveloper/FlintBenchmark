@@ -1,0 +1,43 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "wither_rose_placed_on_soul_sand_but_not_stone", 
+    "description": "A survival player can plant a wither rose on soul sand, because soul sand is in the wither rose support tag, but the same item cannot be planted on stone.", 
+    "tags": ["world", "soul-sand", "wither-rose", "placement", "support"], 
+    "minecraftIds": ["minecraft:soul_sand", "minecraft:wither_rose", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [3, 1, 0] ]
+        }, 
+        "player": {"game_mode": "Survival"}
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:soul_sand"} }, 
+        { "at": 0, "do": "place", "pos": [3, 0, 0], "block": {"id": "minecraft:stone"} }, 
+        {"at": 1, "do": "set_slot", "slot": "hotbar1", "item": "minecraft:wither_rose", "count": 2}, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [3.5, 3, 0.5], "rot": [0, 90] }, 
+        {"at": 2, "do": "interact"}, 
+        {
+            "at": 3, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [3, 1, 0], "is": {"id": "minecraft:air"                    }                    }, 
+                {                   "is": {"id": "minecraft:wither_rose", "count": 2}, "slot": "hotbar1" }  
+            ]
+        }, 
+        { "at": 4, "do": "tp", "entity_alias": "player", "pos": [0.5, 3, 0.5], "rot": [0, 90] }, 
+        {"at": 5, "do": "interact"}, 
+        {
+            "at": 6, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:wither_rose"            }                    }, 
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:soul_sand"              }                    }, 
+                {                   "is": {"id": "minecraft:wither_rose", "count": 1}, "slot": "hotbar1" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
