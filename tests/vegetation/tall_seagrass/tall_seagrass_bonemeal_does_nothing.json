@@ -1,0 +1,47 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "tall_seagrass_bonemeal_does_nothing", 
+    "description": "Bone meal used on a tall seagrass does nothing and is not consumed: the block is not bonemealable and its non-sturdy shape fails the water-plant growth check.", 
+    "tags": ["vegetation", "seagrass", "tall_seagrass", "bone-meal", "player"], 
+    "minecraftIds": ["minecraft:tall_seagrass", "minecraft:bone_meal", "minecraft:water", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [1, 5, 1] ]
+        }, 
+        "player": {
+            "game_mode": "Survival", 
+            "inventory": { "hotbar1": {"id": "minecraft:bone_meal", "count": 1} }
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [1, 5, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [0, 4, 0] ], 
+            "with": {"id": "minecraft:water"}
+        }, 
+        { "at": 2, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:tall_seagrass", "half": "lower"} }, 
+        { "at": 2, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:tall_seagrass", "half": "upper"} }, 
+        { "at": 3, "do": "tp", "entity_alias": "player", "pos": [0.5, 3, 0.5], "rot": [0, 90] }, 
+        {"at": 4, "do": "interact"}, 
+        {
+            "at": 6, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:tall_seagrass", "half": "lower"}                    }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:tall_seagrass", "half": "upper"}                    }, 
+                {                   "is": {"id": "minecraft:bone_meal", "count": 1}         , "slot": "hotbar1" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

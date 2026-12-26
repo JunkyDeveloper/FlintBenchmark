@@ -1,0 +1,54 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "tall_seagrass_piston_push", 
+    "description": "A piston extending into the lower half of a tall seagrass destroys it (push reaction) instead of pushing it and the piston head takes its place; the orphaned upper half is destroyed and leaves a water source.", 
+    "tags": ["vegetation", "seagrass", "tall_seagrass", "piston", "push-reaction"], 
+    "minecraftIds": [
+        "minecraft:tall_seagrass" , "minecraft:piston"        , "minecraft:piston_head"   , "minecraft:redstone_block", 
+        "minecraft:stone"         
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [3, 4, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [3, 0, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place", 
+            "pos": [-1, 1, 0], 
+            "block": {"id": "minecraft:piston", "facing": "east", "extended": false}
+        }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:tall_seagrass", "half": "lower"} }, 
+        { "at": 1, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:tall_seagrass", "half": "upper"} }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:tall_seagrass", "half": "lower"} }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:tall_seagrass", "half": "upper"} }  
+            ]
+        }, 
+        { "at": 2, "do": "place", "pos": [-1, 2, 0], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [-1, 1, 0], "is": {"id": "minecraft:piston", "facing": "east", "extended": true} }, 
+                { "pos": [0, 1, 0] , "is": {"id": "minecraft:piston_head", "facing": "east"}              }, 
+                { "pos": [0, 2, 0] , "is": {"id": "minecraft:water", "level": 0}                          }, 
+                { "pos": [1, 1, 0] , "is": {"id": "minecraft:air"}                                        }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

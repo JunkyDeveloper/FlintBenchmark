@@ -1,0 +1,50 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "tall_seagrass_sponge_absorbs", 
+    "description": "A sponge placed next to a tall seagrass pair absorbs it: both halves become air (not water) with no item drop, and the sponge turns into a wet sponge.", 
+    "tags": ["vegetation", "seagrass", "tall_seagrass", "sponge", "water"], 
+    "minecraftIds": ["minecraft:tall_seagrass", "minecraft:sponge", "minecraft:wet_sponge", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [2, 4, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [2, 4, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:tall_seagrass", "half": "lower"} }, 
+        { "at": 1, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:tall_seagrass", "half": "upper"} }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:tall_seagrass", "half": "lower"} }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:tall_seagrass", "half": "upper"} }  
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "fill", 
+            "region": [ [1, 1, 0], [1, 1, 0] ], 
+            "with": {"id": "minecraft:sponge"}
+        }, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:air"}                         }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:air"}                         }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:wet_sponge"}                  }, 
+                {                   "is": "minecraft:item"              , "exists": false }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

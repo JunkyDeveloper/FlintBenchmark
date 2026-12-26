@@ -1,0 +1,47 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "tall_seagrass_survives_in_open_air", 
+    "description": "A tall seagrass pair set on stone with only air around it keeps both halves, also after neighbour updates from the side, from below and from above, because its own fluid state is a full water source so canSurvive finds water.", 
+    "tags": ["vegetation", "seagrass", "tall_seagrass", "water", "neighbor-update"], 
+    "minecraftIds": ["minecraft:tall_seagrass", "minecraft:cobblestone", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [1, 4, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [1, 0, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:tall_seagrass", "half": "lower"} }, 
+        { "at": 1, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:tall_seagrass", "half": "upper"} }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [-1, 1, 0], "is": {"id": "minecraft:air"                           } }, 
+                { "pos": [ 0, 1, 0], "is": {"id": "minecraft:tall_seagrass", "half": "lower"} }, 
+                { "pos": [ 0, 2, 0], "is": {"id": "minecraft:tall_seagrass", "half": "upper"} }, 
+                { "pos": [ 0, 3, 0], "is": {"id": "minecraft:air"                           } }  
+            ]
+        }, 
+        { "at": 2, "do": "place", "pos": [1, 1, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 2, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:cobblestone"} }, 
+        { "at": 2, "do": "place", "pos": [0, 3, 0], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:tall_seagrass", "half": "lower"} }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:tall_seagrass", "half": "upper"} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
