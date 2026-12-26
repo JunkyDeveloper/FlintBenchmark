@@ -1,0 +1,46 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "sticky_piston_short_pulse_leaves_block", 
+    "description": "A one-tick redstone pulse makes a sticky piston push a block out and retract without pulling it back, leaving the block one space ahead.", 
+    "tags": ["sticky_piston", "piston", "redstone"], 
+    "minecraftIds": ["minecraft:sticky_piston", "minecraft:redstone_block", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-2, 0, -1], [4, 3, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-2, 0, -1], [4, 0, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                {
+                    "pos": [0, 1, 0], 
+                    "block": {"id": "minecraft:sticky_piston", "facing": "east", "extended": "false"}
+                }, 
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:stone"} }
+            ]
+        }, 
+        { "at": 1, "do": "place", "pos": [-1, 1, 0], "block": {"id": "minecraft:redstone_block"} }, 
+        { "at": 2, "do": "remove", "pos": [-1, 1, 0] }, 
+        {
+            "at": 14, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:sticky_piston", "facing": "east", "extended": "false"} }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:air"                                                 } }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:stone"                                               } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

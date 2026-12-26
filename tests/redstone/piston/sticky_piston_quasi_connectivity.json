@@ -1,0 +1,48 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "sticky_piston_quasi_connectivity", 
+    "description": "A redstone block two blocks above a sticky piston does not extend it until a neighbour update reaches the piston, then it extends.", 
+    "tags": ["sticky_piston", "piston", "redstone"], 
+    "minecraftIds": ["minecraft:sticky_piston", "minecraft:redstone_block", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-2, 0, -1], [4, 3, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-2, 0, -1], [4, 0, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "place", 
+            "pos": [0, 1, 0], 
+            "block": {"id": "minecraft:sticky_piston", "facing": "east", "extended": "false"}
+        }, 
+        { "at": 1, "do": "place", "pos": [0, 3, 0], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 6, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:sticky_piston", "facing": "east", "extended": "false"} }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:air"                                                 } }  
+            ]
+        }, 
+        { "at": 7, "do": "place", "pos": [0, 1, 1], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 14, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:sticky_piston", "facing": "east", "extended": "true"} }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:piston_head", "facing": "east", "type": "sticky"}     }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
