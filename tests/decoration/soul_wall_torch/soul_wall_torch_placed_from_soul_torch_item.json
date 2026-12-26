@@ -1,0 +1,35 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "soul_wall_torch_placed_from_soul_torch_item", 
+    "description": "Using a soul torch item on the east side face of stone places a soul wall torch facing east and consumes the item.", 
+    "tags": ["decoration", "soul-torch", "wall-torch", "placement", "block-state", "player"], 
+    "minecraftIds": ["minecraft:soul_wall_torch", "minecraft:soul_torch", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [4, 2, 1] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:soul_torch", "count": 1} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [3.5, 0, 0.5], "rot": [90, 0] }, 
+        {"at": 1, "do": "interact"}, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:soul_wall_torch", "facing": "east"}                    }, 
+                {                   "is": {"id": "minecraft:air", "count": 0}                  , "slot": "hotbar1" }  
+            ]
+        }, 
+        { "at": 3, "do": "remove", "pos": [1, 1, 0] }
+    ], 
+    "breakpoints": []
+}
+
