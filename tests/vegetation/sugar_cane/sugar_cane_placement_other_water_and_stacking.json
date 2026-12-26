@@ -1,0 +1,60 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "sugar_cane_placement_other_water_and_stacking", 
+    "description": "A sugar cane item can be placed on dirt next to a waterlogged slab or frosted ice, and on top of another sugar cane whose water is gone; the new cane is placed, then the waterless column breaks and drops two canes.", 
+    "tags": ["vegetation", "sugar_cane", "placement", "waterlogged", "frosted_ice", "stacking", "player"], 
+    "minecraftIds": [
+        "minecraft:sugar_cane" , "minecraft:dirt"       , "minecraft:stone_slab" , "minecraft:frosted_ice", 
+        "minecraft:water"      , "minecraft:stone"      
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, -1], [11, 6, 1] ]
+        }, 
+        "player": {"game_mode": "Survival"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, -1], [11, 1, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:dirt"}                                              }, 
+                { "pos": [0, 1, 1], "block": {"id": "minecraft:stone_slab", "type": "bottom", "waterlogged": true} }, 
+                { "pos": [3, 1, 0], "block": {"id": "minecraft:dirt"}                                              }, 
+                { "pos": [3, 1, 1], "block": {"id": "minecraft:frosted_ice", "age": 0}                             }, 
+                { "pos": [6, 1, 0], "block": {"id": "minecraft:dirt"}                                              }, 
+                { "pos": [6, 1, 1], "block": {"id": "minecraft:water"}                                             }  
+            ]
+        }, 
+        { "at": 2, "do": "place", "pos": [6, 2, 0], "block": {"id": "minecraft:sugar_cane"} }, 
+        { "at": 3, "do": "remove", "pos": [6, 1, 1] }, 
+        { "at": 3, "do": "place", "pos": [7, 3, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 4, "do": "tp", "entity_alias": "player", "pos": [0.5, 4, 0.5], "rot": [0, 90] }, 
+        {"at": 4, "do": "interact", "item": "minecraft:sugar_cane"}, 
+        { "at": 5, "do": "tp", "entity_alias": "player", "pos": [3.5, 4, 0.5], "rot": [0, 90] }, 
+        {"at": 5, "do": "interact", "item": "minecraft:sugar_cane"}, 
+        { "at": 6, "do": "tp", "entity_alias": "player", "pos": [4.5, 2, 0.5], "rot": [-90, 10] }, 
+        {"at": 6, "do": "interact", "item": "minecraft:sugar_cane"}, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:sugar_cane"} }                             , 
+                { "pos": [3, 2, 0], "is": {"id": "minecraft:sugar_cane"} }                             , 
+                { "pos": [6, 2, 0], "is": {"id": "minecraft:air"} }                                    , 
+                { "pos": [6, 3, 0], "is": {"id": "minecraft:air"} }                                    , 
+                {"is": "minecraft:item", "exists": true, "count": 2, "Item.id": "minecraft:sugar_cane"}  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

@@ -1,0 +1,64 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "sugar_cane_placement_rejected", 
+    "description": "A sugar cane item cannot be placed on stone or gravel next to water, or on dirt with no water, only diagonal water, or only water below it, and the item is not consumed.", 
+    "tags": ["vegetation", "sugar_cane", "placement", "water", "player"], 
+    "minecraftIds": [
+        "minecraft:sugar_cane", "minecraft:dirt"      , "minecraft:gravel"    , "minecraft:water"     , 
+        "minecraft:stone"     
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, -1], [14, 6, 1] ]
+        }, 
+        "player": {"game_mode": "Survival"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, -1], [14, 1, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [ 0, 1, 1], "block": {"id": "minecraft:water" } }, 
+                { "pos": [ 3, 1, 0], "block": {"id": "minecraft:dirt"  } }, 
+                { "pos": [ 6, 1, 0], "block": {"id": "minecraft:dirt"  } }, 
+                { "pos": [ 7, 1, 1], "block": {"id": "minecraft:water" } }, 
+                { "pos": [ 9, 1, 0], "block": {"id": "minecraft:water" } }, 
+                { "pos": [ 9, 2, 0], "block": {"id": "minecraft:dirt"  } }, 
+                { "pos": [12, 1, 0], "block": {"id": "minecraft:gravel"} }, 
+                { "pos": [12, 1, 1], "block": {"id": "minecraft:water" } }  
+            ]
+        }, 
+        { "at": 2, "do": "tp", "entity_alias": "player", "pos": [0.5, 4, 0.5], "rot": [0, 90] }, 
+        {"at": 2, "do": "interact", "item": "minecraft:sugar_cane"}, 
+        { "at": 3, "do": "tp", "entity_alias": "player", "pos": [3.5, 4, 0.5], "rot": [0, 90] }, 
+        {"at": 3, "do": "interact", "item": "minecraft:sugar_cane"}, 
+        { "at": 4, "do": "tp", "entity_alias": "player", "pos": [6.5, 4, 0.5], "rot": [0, 90] }, 
+        {"at": 4, "do": "interact", "item": "minecraft:sugar_cane"}, 
+        { "at": 5, "do": "tp", "entity_alias": "player", "pos": [9.5, 5, 0.5], "rot": [0, 90] }, 
+        {"at": 5, "do": "interact", "item": "minecraft:sugar_cane"}, 
+        { "at": 6, "do": "tp", "entity_alias": "player", "pos": [12.5, 4, 0.5], "rot": [0, 90] }, 
+        {"at": 6, "do": "interact", "item": "minecraft:sugar_cane"}, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [ 0, 2, 0], "is": {"id": "minecraft:air"       }                    }, 
+                { "pos": [ 3, 2, 0], "is": {"id": "minecraft:air"       }                    }, 
+                { "pos": [ 6, 2, 0], "is": {"id": "minecraft:air"       }                    }, 
+                { "pos": [ 9, 3, 0], "is": {"id": "minecraft:air"       }                    }, 
+                { "pos": [12, 2, 0], "is": {"id": "minecraft:air"       }                    }, 
+                {                    "is": {"id": "minecraft:sugar_cane"}, "slot": "hotbar1" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

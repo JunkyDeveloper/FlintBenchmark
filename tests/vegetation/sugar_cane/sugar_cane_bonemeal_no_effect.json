@@ -1,0 +1,51 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "sugar_cane_bonemeal_no_effect", 
+    "description": "Bone meal used on a sugar cane has no effect: with random ticks off, the cane does not grow taller and the bone meal is not consumed.", 
+    "tags": ["vegetation", "sugar_cane", "bone-meal", "player"], 
+    "minecraftIds": [
+        "minecraft:sugar_cane", "minecraft:dirt"      , "minecraft:water"     , "minecraft:stone"     , 
+        "minecraft:bone_meal" 
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [2, 6, 1] ]
+        }, 
+        "player": {"game_mode": "Survival"}, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 0
+            }
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [2, 1, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:dirt"} }, 
+        { "at": 0, "do": "place", "pos": [0, 1, 1], "block": {"id": "minecraft:water"} }, 
+        { "at": 1, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:sugar_cane", "age": 0} }, 
+        { "at": 2, "do": "tp", "entity_alias": "player", "pos": [0.5, 4, 0.5], "rot": [0, 90] }, 
+        {"at": 2, "do": "interact", "item": "minecraft:bone_meal"}, 
+        {"at": 3, "do": "interact", "item": "minecraft:bone_meal"}, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:sugar_cane"}                    }, 
+                { "pos": [0, 3, 0], "is": {"id": "minecraft:air"       }                    }, 
+                {                   "is": {"id": "minecraft:bone_meal" }, "slot": "hotbar1" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

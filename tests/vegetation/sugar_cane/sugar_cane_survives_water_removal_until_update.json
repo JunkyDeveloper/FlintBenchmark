@@ -1,0 +1,55 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "sugar_cane_survives_water_removal_until_update", 
+    "description": "Removing the water next to the supporting dirt does not break a sugar cane, because the water is not a direct neighbour of the cane, but the next block update beside the cane breaks it and drops one sugar cane.", 
+    "tags": ["vegetation", "sugar_cane", "survival-rules", "water", "neighbor-update", "drops"], 
+    "minecraftIds": ["minecraft:sugar_cane", "minecraft:dirt", "minecraft:water", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [2, 4, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [2, 1, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:dirt"} }, 
+        { "at": 0, "do": "place", "pos": [0, 1, 1], "block": {"id": "minecraft:water"} }, 
+        { "at": 1, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:sugar_cane"} }, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:sugar_cane"} }, 
+                { "pos": [0, 1, 1], "is": {"id": "minecraft:water"     } }  
+            ]
+        }, 
+        { "at": 5, "do": "remove", "pos": [0, 1, 1] }, 
+        {
+            "at": 12, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 1], "is": {"id": "minecraft:air"}                         }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:sugar_cane"}                  }, 
+                {                   "is": "minecraft:item"              , "exists": false }  
+            ]
+        }, 
+        { "at": 13, "do": "place", "pos": [1, 2, 0], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 18, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:air"} }                                    , 
+                { "pos": [1, 2, 0], "is": {"id": "minecraft:stone"} }                                  , 
+                {"is": "minecraft:item", "exists": true, "count": 1, "Item.id": "minecraft:sugar_cane"}  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
