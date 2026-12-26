@@ -1,0 +1,50 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "spore_blossom_support_loss", 
+    "description": "A spore blossom breaks when the block above it is removed and drops exactly one spore blossom item.", 
+    "tags": ["vegetation", "spore-blossom", "support", "neighbor-update", "drops"], 
+    "minecraftIds": ["minecraft:spore_blossom", "minecraft:stone", "minecraft:item"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [1, 4, 1] ]
+        }, 
+        "player": {"game_mode": "Spectator"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [1, 4, 1] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 4, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 3, 0], "block": {"id": "minecraft:stone"        } }, 
+                { "pos": [0, 2, 0], "block": {"id": "minecraft:spore_blossom"} }  
+            ]
+        }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:spore_blossom"}                  }, 
+                {                   "is": "minecraft:item"                 , "exists": false }  
+            ]
+        }, 
+        { "at": 5, "do": "remove", "pos": [0, 3, 0] }, 
+        {
+            "at": 7, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:air"} }                                        , 
+                {"is": "minecraft:item", "count": 1, "Item": "{count: 1, id: \"minecraft:spore_blossom\"}"}  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

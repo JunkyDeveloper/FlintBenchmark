@@ -1,0 +1,62 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "spore_blossom_survives_on_center_supports", 
+    "description": "Spore blossoms stay in place when the stone above them is replaced by a bottom slab, a fence or a glass pane, because each of these gives center support on its bottom face.", 
+    "tags": ["vegetation", "spore-blossom", "support", "neighbor-update"], 
+    "minecraftIds": [
+        "minecraft:spore_blossom", "minecraft:stone"        , "minecraft:stone_slab"   , "minecraft:oak_fence"    , 
+        "minecraft:glass_pane"   
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [5, 4, 1] ]
+        }, 
+        "player": {"game_mode": "Spectator"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [5, 4, 1] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 4, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 3, 0], "block": {"id": "minecraft:stone"        } }, 
+                { "pos": [2, 3, 0], "block": {"id": "minecraft:stone"        } }, 
+                { "pos": [4, 3, 0], "block": {"id": "minecraft:stone"        } }, 
+                { "pos": [0, 2, 0], "block": {"id": "minecraft:spore_blossom"} }, 
+                { "pos": [2, 2, 0], "block": {"id": "minecraft:spore_blossom"} }, 
+                { "pos": [4, 2, 0], "block": {"id": "minecraft:spore_blossom"} }  
+            ]
+        }, 
+        {
+            "at": 5, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 3, 0], "block": {"id": "minecraft:stone_slab", "type": "bottom"} }, 
+                { "pos": [2, 3, 0], "block": {"id": "minecraft:oak_fence"                   } }, 
+                { "pos": [4, 3, 0], "block": {"id": "minecraft:glass_pane"                  } }  
+            ]
+        }, 
+        {
+            "at": 7, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 3, 0], "is": {"id": "minecraft:stone_slab", "type": "bottom"}                  }, 
+                { "pos": [2, 3, 0], "is": {"id": "minecraft:oak_fence"}                                     }, 
+                { "pos": [4, 3, 0], "is": {"id": "minecraft:glass_pane"}                                    }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:spore_blossom"}                                 }, 
+                { "pos": [2, 2, 0], "is": {"id": "minecraft:spore_blossom"}                                 }, 
+                { "pos": [4, 2, 0], "is": {"id": "minecraft:spore_blossom"}                                 }, 
+                {                   "is": "minecraft:item"                                , "exists": false }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
