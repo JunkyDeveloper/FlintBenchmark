@@ -1,0 +1,60 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "tall_dry_grass_tnt_drops_nothing", 
+    "description": "Tall dry grass destroyed by a TNT explosion leaves no item behind, because its loot table only drops with shears or silk touch.", 
+    "tags": ["vegetation", "tall_dry_grass", "drops", "explosion"], 
+    "minecraftIds": [
+        "minecraft:tall_dry_grass" , "minecraft:suspicious_sand", "minecraft:obsidian"       , 
+        "minecraft:tnt"            , "minecraft:item"           
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-3, -1, -3], [3, 3, 3] ]
+        }, 
+        "isolate": true
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-3, -1, -3], [3, 0, 3] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-3, 1, -3], [3, 3, 3] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        { "at": 1, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:suspicious_sand"} }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:tall_dry_grass"} }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:tall_dry_grass"} }
+            ]
+        }, 
+        {
+            "at": 3, 
+            "do": "summon", 
+            "entity_alias": "tnt", 
+            "entity_type": "minecraft:tnt", 
+            "pos": [1.5, 1, 0.5], 
+            "nbt": {"fuse": "1s"}
+        }, 
+        {
+            "at": 30, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:air"}                  }, 
+                {                   "is": "minecraft:item"       , "exists": false }, 
+                {                   "is": "minecraft:tnt"        , "exists": false }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
