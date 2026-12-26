@@ -1,0 +1,77 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "small_dripleaf_bonemeal_on_upper_half", 
+    "description": "Bone meal on the upper half grows the plant from the lower half: with stone two blocks above the base, the plant becomes a big dripleaf stem topped by a big dripleaf leaf with the same facing, and the bone meal is used up.", 
+    "tags": ["vegetation", "small-dripleaf", "bone-meal", "growth", "player"], 
+    "minecraftIds": [
+        "minecraft:small_dripleaf"   , "minecraft:big_dripleaf"     , "minecraft:big_dripleaf_stem", 
+        "minecraft:bone_meal"        , "minecraft:clay"             , "minecraft:stone"            
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, 0], [0, 3, 0] ]
+        }, 
+        "player": {"game_mode": "Survival"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 0, 0], "block": {"id": "minecraft:clay" } }, 
+                { "pos": [0, 3, 0], "block": {"id": "minecraft:stone"} }  
+            ]
+        }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                {
+                    "pos": [0, 2, 0], 
+                    "block": {"id": "minecraft:small_dripleaf", "half": "upper", "facing": "east", "waterlogged": false}
+                }, 
+                {
+                    "pos": [0, 1, 0], 
+                    "block": {"id": "minecraft:small_dripleaf", "half": "lower", "facing": "east", "waterlogged": false}
+                }
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 1, 0], 
+                    "is": {"id": "minecraft:small_dripleaf", "half": "lower", "facing": "east", "waterlogged": false}
+                }, 
+                {
+                    "pos": [0, 2, 0], 
+                    "is": {"id": "minecraft:small_dripleaf", "half": "upper", "facing": "east", "waterlogged": false}
+                }, 
+                { "pos": [0, 3, 0], "is": {"id": "minecraft:stone"} }
+            ]
+        }, 
+        { "at": 2, "do": "tp", "entity_alias": "player", "pos": [-1.5, 1, 0.5], "rot": [-90, 6.3] }, 
+        {"at": 2, "do": "interact", "item": "minecraft:bone_meal"}, 
+        {
+            "at": 3, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 1, 0], 
+                    "is": {"id": "minecraft:big_dripleaf_stem", "facing": "east", "waterlogged": false}
+                }, 
+                {
+                    "pos": [0, 2, 0], 
+                    "is": {"id": "minecraft:big_dripleaf", "facing": "east", "tilt": "none", "waterlogged": false}
+                }, 
+                { "pos": [0, 3, 0], "is": {"id": "minecraft:stone"} }, 
+                {"slot": "hotbar1", "is": "empty"}
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
