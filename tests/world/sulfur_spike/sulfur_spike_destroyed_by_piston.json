@@ -1,0 +1,58 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "sulfur_spike_destroyed_by_piston", 
+    "description": "An extending piston breaks a sulfur spike in front of it instead of pushing it, dropping the spike item and leaving the piston head where the spike stood.", 
+    "tags": ["world", "sulfur_spike", "piston", "push-reaction", "drops", "redstone"], 
+    "minecraftIds": [
+        "minecraft:sulfur_spike"  , "minecraft:piston"        , "minecraft:piston_head"   , "minecraft:redstone_block", 
+        "minecraft:stone"         
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [9, 3, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [7, 0, 0], [9, 0, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "place", 
+            "pos": [7, 1, 0], 
+            "block": {"id": "minecraft:piston", "facing": "east", "extended": false}
+        }, 
+        {
+            "at": 0, 
+            "do": "place", 
+            "pos": [8, 1, 0], 
+            "block": {"id": "minecraft:sulfur_spike", "vertical_direction": "up", "thickness": "tip"}
+        }, 
+        {
+            "at": 1, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [7, 1, 0], "is": {"id": "minecraft:piston"      , "extended": false} }, 
+                { "pos": [8, 1, 0], "is": {"id": "minecraft:sulfur_spike"                   } }  
+            ]
+        }, 
+        { "at": 2, "do": "place", "pos": [7, 1, 1], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 12, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [7, 1, 0], "is": {"id": "minecraft:piston", "extended": true, "facing": "east"} }, 
+                { "pos": [8, 1, 0], "is": {"id": "minecraft:piston_head", "facing": "east"} }             , 
+                { "pos": [9, 1, 0], "is": {"id": "minecraft:air"} }                                       , 
+                {"is": "minecraft:item", "count": 1, "Item.id": "minecraft:sulfur_spike"}                   
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
