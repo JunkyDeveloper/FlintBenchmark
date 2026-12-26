@@ -1,0 +1,52 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "spore_blossom_destroyed_by_lava", 
+    "description": "Lava flowing into a spore blossom replaces it without dropping an item, because lava only plays its fizz effect before destroying a block while water drops its resources.", 
+    "tags": ["vegetation", "spore-blossom", "fluid", "drops"], 
+    "minecraftIds": ["minecraft:spore_blossom", "minecraft:stone", "minecraft:lava", "minecraft:item"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [8, 4, 1] ]
+        }, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 0
+            }
+        }, 
+        "player": {"game_mode": "Spectator"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [8, 4, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 4, "do": "place", "pos": [6, 2, 0], "block": {"id": "minecraft:spore_blossom"} }, 
+        { "at": 4, "do": "remove", "pos": [5, 2, 0] }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [6, 2, 0], "is": {"id": "minecraft:spore_blossom"}                  }, 
+                {                   "is": "minecraft:item"                 , "exists": false }  
+            ]
+        }, 
+        { "at": 6, "do": "place", "pos": [5, 2, 0], "block": {"id": "minecraft:lava"} }, 
+        {
+            "at": 40, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [6, 2, 0], "is": {"id": "minecraft:lava"}                  }, 
+                {                   "is": "minecraft:item"        , "exists": false }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

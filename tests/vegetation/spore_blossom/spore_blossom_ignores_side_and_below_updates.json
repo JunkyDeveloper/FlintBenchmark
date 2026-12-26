@@ -1,0 +1,78 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "spore_blossom_ignores_side_and_below_updates", 
+    "description": "A spore blossom stays in place when the blocks beside and below it are removed and then replaced, because it only rechecks its support for updates from above.", 
+    "tags": ["vegetation", "spore-blossom", "support", "neighbor-update"], 
+    "minecraftIds": ["minecraft:spore_blossom", "minecraft:stone", "minecraft:glass"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [1, 4, 1] ]
+        }, 
+        "player": {"game_mode": "Spectator"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [1, 4, 1] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 4, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [ 0, 3,  0], "block": {"id": "minecraft:stone"        } }, 
+                { "pos": [ 0, 2,  0], "block": {"id": "minecraft:spore_blossom"} }, 
+                { "pos": [ 1, 2,  0], "block": {"id": "minecraft:stone"        } }, 
+                { "pos": [-1, 2,  0], "block": {"id": "minecraft:stone"        } }, 
+                { "pos": [ 0, 2,  1], "block": {"id": "minecraft:stone"        } }, 
+                { "pos": [ 0, 2, -1], "block": {"id": "minecraft:stone"        } }, 
+                { "pos": [ 0, 1,  0], "block": {"id": "minecraft:stone"        } }  
+            ]
+        }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:spore_blossom"} }
+            ]
+        }, 
+        { "at": 5, "do": "remove", "pos": [1, 2, 0] }, 
+        { "at": 5, "do": "remove", "pos": [-1, 2, 0] }, 
+        { "at": 5, "do": "remove", "pos": [0, 2, 1] }, 
+        { "at": 5, "do": "remove", "pos": [0, 2, -1] }, 
+        { "at": 5, "do": "remove", "pos": [0, 1, 0] }, 
+        {
+            "at": 6, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:spore_blossom"} }, 
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:air"          } }  
+            ]
+        }, 
+        {
+            "at": 6, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [ 1, 2,  0], "block": {"id": "minecraft:glass"} }, 
+                { "pos": [-1, 2,  0], "block": {"id": "minecraft:glass"} }, 
+                { "pos": [ 0, 2,  1], "block": {"id": "minecraft:glass"} }, 
+                { "pos": [ 0, 2, -1], "block": {"id": "minecraft:glass"} }, 
+                { "pos": [ 0, 1,  0], "block": {"id": "minecraft:glass"} }  
+            ]
+        }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:spore_blossom"}                  }, 
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:glass"}                          }, 
+                {                   "is": "minecraft:item"                 , "exists": false }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

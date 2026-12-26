@@ -1,0 +1,44 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "spore_blossom_washed_away_by_water", 
+    "description": "Water flowing into a spore blossom replaces it and drops it as an item.", 
+    "tags": ["vegetation", "spore-blossom", "fluid", "drops"], 
+    "minecraftIds": ["minecraft:spore_blossom", "minecraft:stone", "minecraft:water", "minecraft:item"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [8, 4, 1] ]
+        }, 
+        "player": {"game_mode": "Spectator"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [8, 4, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 4, "do": "place", "pos": [6, 2, 0], "block": {"id": "minecraft:spore_blossom"} }, 
+        { "at": 4, "do": "remove", "pos": [5, 2, 0] }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [6, 2, 0], "is": {"id": "minecraft:spore_blossom"}                  }, 
+                {                   "is": "minecraft:item"                 , "exists": false }  
+            ]
+        }, 
+        { "at": 6, "do": "place", "pos": [5, 2, 0], "block": {"id": "minecraft:water"} }, 
+        {
+            "at": 14, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [6, 2, 0], "is": {"id": "minecraft:water", "level": 1} }                          , 
+                {"is": "minecraft:item", "count": 1, "Item": "{count: 1, id: \"minecraft:spore_blossom\"}"}  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
