@@ -1,0 +1,62 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "stripped_birch_log_furnace_fuel", 
+    "description": "A furnace holding raw iron and a stripped birch log as fuel lights up and burns for 300 ticks (wood block fuel time), while a furnace holding only the log stays unlit and keeps it.", 
+    "tags": ["world", "stripped-birch-log", "furnace", "fuel", "block-entity"], 
+    "minecraftIds": ["minecraft:stripped_birch_log", "minecraft:furnace", "minecraft:raw_iron"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [2, 0, 0] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                {
+                    "pos": [0, 0, 0], 
+                    "block": {
+                        "id": "minecraft:furnace", 
+                        "nbt": {
+                            "Items": "[{Slot: 0b, count: 1, id: \"minecraft:raw_iron\"}, {Slot: 1b, count: 1, id: \"minecraft:stripped_birch_log\"}]"
+                        }
+                    }
+                }, 
+                {
+                    "pos": [2, 0, 0], 
+                    "block": {
+                        "id": "minecraft:furnace", 
+                        "nbt": {"Items": "[{Slot: 1b, count: 1, id: \"minecraft:stripped_birch_log\"}]"}
+                    }
+                }
+            ]
+        }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 0, 0], 
+                    "is": { "id": "minecraft:furnace", "lit": true, "nbt": {"lit_total_time": 300} }
+                }, 
+                {
+                    "pos": [2, 0, 0], 
+                    "is": {
+                        "id": "minecraft:furnace", 
+                        "lit": false, 
+                        "nbt": {
+                            "lit_total_time": 0, 
+                            "Items[0].id": "minecraft:stripped_birch_log", 
+                            "Items[0].Slot": "1b"
+                        }
+                    }
+                }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
