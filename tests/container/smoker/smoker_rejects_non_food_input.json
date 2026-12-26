@@ -1,0 +1,60 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "smoker_rejects_non_food_input", 
+    "description": "A smoker accepts raw iron in the input slot and coal in the fuel slot from hoppers, but with no smoking recipe for raw iron it never lights and the coal is not consumed.", 
+    "tags": ["container", "smoker", "block-entity", "hopper", "item-transfer"], 
+    "minecraftIds": ["minecraft:smoker", "minecraft:hopper", "minecraft:raw_iron", "minecraft:coal"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [1, 1, 0] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 0, 0], "block": {"id": "minecraft:smoker"} }, 
+                {
+                    "pos": [0, 1, 0], 
+                    "block": {
+                        "id": "minecraft:hopper", 
+                        "facing": "down", 
+                        "nbt": {"Items": "[{Slot: 0b, count: 1, id: \"minecraft:raw_iron\"}]"}
+                    }
+                }, 
+                {
+                    "pos": [1, 0, 0], 
+                    "block": {
+                        "id": "minecraft:hopper", 
+                        "facing": "west", 
+                        "nbt": {"Items": "[{Slot: 0b, count: 1, id: \"minecraft:coal\"}]"}
+                    }
+                }
+            ]
+        }, 
+        {
+            "at": 40, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 0, 0], 
+                    "is": {
+                        "id": "minecraft:smoker", 
+                        "lit": "false", 
+                        "nbt": {
+                            "Items[0].id"  : "minecraft:raw_iron", 
+                            "Items[0].Slot": "0b"                , 
+                            "Items[1].id"  : "minecraft:coal"    , 
+                            "Items[1].Slot": "1b"                  
+                        }
+                    }
+                }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

@@ -1,0 +1,41 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "smoker_explosion_drops_smoker_item", 
+    "description": "A smoker destroyed by a TNT explosion (no tool involved) drops exactly one smoker item through its own loot table.", 
+    "tags": ["container", "smoker", "drops", "explosion", "tnt"], 
+    "minecraftIds": ["minecraft:smoker", "minecraft:tnt", "minecraft:obsidian"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [4, 3, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [4, 0, 2] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        { "at": 1, "do": "place", "pos": [1, 1, 1], "block": {"id": "minecraft:smoker"} }, 
+        {
+            "at": 2, 
+            "do": "summon", 
+            "entity_alias": "tnt", 
+            "entity_type": "minecraft:tnt", 
+            "pos": [2.5, 1, 1.5], 
+            "nbt": {"fuse": "1s"}
+        }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 1], "is": {"id": "minecraft:air"} }                                , 
+                {"is": "minecraft:item", "exists": true, "count": 1, "Item.id": "minecraft:smoker"}  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

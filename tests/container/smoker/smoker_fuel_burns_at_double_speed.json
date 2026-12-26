@@ -1,0 +1,77 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "smoker_fuel_burns_at_double_speed", 
+    "description": "A smoker halves fuel burn time and doubles cooking speed: bamboo (50 ticks normally) stores lit_total_time 25, coal (1600) stores 800, both with speed_multiplier 2.0 and a recompute of the 200 tick cooking time to 100. The bamboo smoker is out again by tick 40.", 
+    "tags": ["container", "smoker", "block-entity", "fuel"], 
+    "minecraftIds": ["minecraft:smoker", "minecraft:beef", "minecraft:bamboo", "minecraft:coal"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [2, 0, 0] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                {
+                    "pos": [0, 0, 0], 
+                    "block": {
+                        "id": "minecraft:smoker", 
+                        "nbt": {
+                            "cooking_total_time": 200, 
+                            "Items": "[{Slot: 0b, count: 1, id: \"minecraft:beef\"}, {Slot: 1b, count: 1, id: \"minecraft:bamboo\"}]"
+                        }
+                    }
+                }, 
+                {
+                    "pos": [2, 0, 0], 
+                    "block": {
+                        "id": "minecraft:smoker", 
+                        "nbt": {
+                            "cooking_total_time": 200, 
+                            "Items": "[{Slot: 0b, count: 1, id: \"minecraft:beef\"}, {Slot: 1b, count: 1, id: \"minecraft:coal\"}]"
+                        }
+                    }
+                }
+            ]
+        }, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 0, 0], 
+                    "is": {
+                        "id": "minecraft:smoker", 
+                        "lit": "true", 
+                        "nbt": {"lit_total_time": 25, "speed_multiplier": "2.0f", "cooking_total_time": 100}
+                    }
+                }, 
+                {
+                    "pos": [2, 0, 0], 
+                    "is": {
+                        "id": "minecraft:smoker", 
+                        "lit": "true", 
+                        "nbt": {"lit_total_time": 800, "speed_multiplier": "2.0f", "cooking_total_time": 100}
+                    }
+                }
+            ]
+        }, 
+        {
+            "at": 40, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 0, 0], 
+                    "is": { "id": "minecraft:smoker", "lit": "false", "nbt": {"Items[0].id": "minecraft:beef"} }
+                }, 
+                { "pos": [2, 0, 0], "is": {"id": "minecraft:smoker", "lit": "true"} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
