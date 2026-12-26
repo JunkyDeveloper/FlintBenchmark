@@ -1,0 +1,68 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "smoker_cooks_food_in_100_ticks", 
+    "description": "A smoker fed raw beef by a hopper above and coal by a side hopper is still cooking at tick 90 and holds one cooked beef by tick 115, because the smoker cooks twice as fast (200 tick recipe / 2).", 
+    "tags": ["container", "smoker", "block-entity", "smelting", "hopper"], 
+    "minecraftIds": [
+        "minecraft:smoker"     , "minecraft:hopper"     , "minecraft:beef"       , "minecraft:coal"       , 
+        "minecraft:cooked_beef"
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [1, 1, 0] ]
+        }, 
+        "player": {"game_mode": "Creative"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 0, 0], "block": {"id": "minecraft:smoker"} }, 
+                {
+                    "pos": [0, 1, 0], 
+                    "block": {
+                        "id": "minecraft:hopper", 
+                        "facing": "down", 
+                        "nbt": {"Items": "[{Slot: 0b, count: 1, id: \"minecraft:beef\"}]"}
+                    }
+                }, 
+                {
+                    "pos": [1, 0, 0], 
+                    "block": {
+                        "id": "minecraft:hopper", 
+                        "facing": "west", 
+                        "nbt": {"Items": "[{Slot: 0b, count: 1, id: \"minecraft:coal\"}]"}
+                    }
+                }
+            ]
+        }, 
+        {
+            "at": 90, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 0, 0], 
+                    "is": { "id": "minecraft:smoker", "lit": "true", "nbt": {"Items[0].id": "minecraft:beef"} }
+                }
+            ]
+        }, 
+        {
+            "at": 115, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 0, 0], 
+                    "is": {
+                        "id": "minecraft:smoker", 
+                        "nbt": {"Items[0].id": "minecraft:cooked_beef", "Items[0].Slot": "2b", "Items[0].count": 1}
+                    }
+                }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
