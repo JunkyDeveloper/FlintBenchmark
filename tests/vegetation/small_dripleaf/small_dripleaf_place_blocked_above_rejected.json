@@ -1,0 +1,39 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "small_dripleaf_place_blocked_above_rejected", 
+    "description": "A small dripleaf cannot be placed when the block above the target position is not replaceable; nothing is placed and the item is kept.", 
+    "tags": ["vegetation", "small-dripleaf", "placement", "player"], 
+    "minecraftIds": ["minecraft:small_dripleaf", "minecraft:clay", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, 0], [1, 2, 0] ]
+        }, 
+        "player": {"game_mode": "Survival"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 0, 0], "block": {"id": "minecraft:clay" } }, 
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [0, 2, 0], "block": {"id": "minecraft:stone"} }  
+            ]
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [-1.5, 1, 0.5], "rot": [-90, 24] }, 
+        {"at": 1, "do": "interact", "item": "minecraft:small_dripleaf"}, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:air"                       }                    }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:stone"                     }                    }, 
+                {                   "is": {"id": "minecraft:small_dripleaf", "count": 1}, "slot": "hotbar1" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
