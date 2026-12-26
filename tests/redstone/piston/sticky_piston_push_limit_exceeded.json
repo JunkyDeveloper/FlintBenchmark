@@ -1,0 +1,58 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "sticky_piston_push_limit_exceeded", 
+    "description": "A sticky piston facing a row of 13 pushable blocks does not extend because the push limit is 12 blocks.", 
+    "tags": ["sticky_piston", "piston", "redstone"], 
+    "minecraftIds": ["minecraft:sticky_piston", "minecraft:redstone_block", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, -1], [14, 3, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, -1], [14, 0, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                {
+                    "pos": [0, 1, 0], 
+                    "block": {"id": "minecraft:sticky_piston", "facing": "east", "extended": "false"}
+                }, 
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [2, 1, 0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [3, 1, 0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [4, 1, 0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [5, 1, 0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [6, 1, 0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [7, 1, 0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [8, 1, 0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [9, 1, 0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [10, 1, 0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [11, 1, 0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [12, 1, 0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [13, 1, 0], "block": {"id": "minecraft:stone"} }
+            ]
+        }, 
+        { "at": 2, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [ 0, 1, 0], "is": {"id": "minecraft:sticky_piston", "facing": "east", "extended": "false"} }, 
+                { "pos": [ 1, 1, 0], "is": {"id": "minecraft:stone"                                               } }, 
+                { "pos": [13, 1, 0], "is": {"id": "minecraft:stone"                                               } }, 
+                { "pos": [14, 1, 0], "is": {"id": "minecraft:air"                                                 } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
