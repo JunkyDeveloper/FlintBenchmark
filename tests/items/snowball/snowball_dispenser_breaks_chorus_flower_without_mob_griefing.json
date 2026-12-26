@@ -1,0 +1,53 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "snowball_dispenser_breaks_chorus_flower_without_mob_griefing", 
+    "description": "With mob_griefing off, a dispenser-shot snowball still destroys a chorus flower: Projectile.mayInteract (Projectile.java:423-426) returns `owner instanceof Player ? ... : owner == null || MOB_GRIEFING`, so an ownerless projectile passes without reading the gamerule, and mayBreak only needs projectiles_can_break_blocks.", 
+    "tags": ["item", "snowball", "chorus_flower", "dispenser", "projectile", "gamerule"], 
+    "minecraftIds": [
+        "minecraft:snowball"      , "minecraft:dispenser"     , "minecraft:redstone_block", "minecraft:chorus_flower" , 
+        "minecraft:end_stone"     
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [4, 2, 2] ]
+        }, 
+        "world": { "gamerules": {"minecraft:projectiles_can_break_blocks": true, "minecraft:mob_griefing": false} }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [3, 0, 0] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "place", "pos": [2, 0, 0], "block": {"id": "minecraft:end_stone"} }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [3.5, 1, 2.5] }, 
+        { "at": 1, "do": "place", "pos": [2, 1, 0], "block": {"id": "minecraft:chorus_flower", "age": 0} }, 
+        {
+            "at": 1, 
+            "do": "place", 
+            "pos": [0, 1, 0], 
+            "block": {
+                "id": "minecraft:dispenser", 
+                "facing": "east", 
+                "nbt": {"Items": "[{Slot: 0b, count: 1, id: \"minecraft:snowball\"}]"}
+            }
+        }, 
+        { "at": 2, "do": "place", "pos": [0, 1, 1], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 1, 0], 
+                    "is": { "id": "minecraft:dispenser", "nbt": {"Items": []} }
+                }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:air"} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

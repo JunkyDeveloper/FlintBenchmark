@@ -1,0 +1,50 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "snowball_adventure_cannot_break_chorus_flower", 
+    "description": "A snowball thrown by an adventure-mode player cannot break a chorus flower: the projectile has no can_break predicate, so canBreakBlockInAdventureMode makes mayBreak false, yet the snowball is still used up.", 
+    "tags": ["item", "snowball", "chorus_flower", "projectile", "player"], 
+    "minecraftIds": ["minecraft:snowball", "minecraft:chorus_flower", "minecraft:end_stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, -1, -1], [1, 3, 8] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:snowball", "count": 2} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Adventure"
+        }, 
+        "world": { "gamerules": {"minecraft:projectiles_can_break_blocks": true} }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, -1, 0], "block": {"id": "minecraft:stone"                  } }, 
+                { "pos": [0,  0, 6], "block": {"id": "minecraft:end_stone"              } }, 
+                { "pos": [0,  1, 6], "block": {"id": "minecraft:chorus_flower", "age": 0} }  
+            ]
+        }, 
+        { "at": 0, "do": "tp", "entity_alias": "player", "pos": [0.5, 0, 0.5], "rot": [0, 0] }, 
+        {
+            "at": 1, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 6], "is": {"id": "minecraft:chorus_flower"} }
+            ]
+        }, 
+        {"at": 1, "do": "interact"}, 
+        {
+            "at": 9, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 6], "is": {"id": "minecraft:chorus_flower"            }                    }, 
+                {                   "is": {"id": "minecraft:snowball"     , "count": 1}, "slot": "hotbar1" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
