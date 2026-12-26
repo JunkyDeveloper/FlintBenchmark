@@ -1,0 +1,64 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "sunflower_placement_on_supports", 
+    "description": "Sunflower items used on grass block, dirt and farmland with air above create a two-block sunflower on each, lower half at the clicked position and upper half above it, and consume all three items.", 
+    "tags": ["vegetation", "sunflower", "placement", "supports-vegetation", "double-plant", "player"], 
+    "minecraftIds": ["minecraft:sunflower", "minecraft:grass_block", "minecraft:dirt", "minecraft:farmland"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [3, 4, 1] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:sunflower", "count": 3} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [3, 4, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 4, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [2, 3, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 4, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 0, 0], "block": {"id": "minecraft:grass_block"} }, 
+                { "pos": [1, 0, 0], "block": {"id": "minecraft:dirt"       } }, 
+                { "pos": [2, 0, 0], "block": {"id": "minecraft:farmland"   } }  
+            ]
+        }, 
+        { "at": 5, "do": "tp", "entity_alias": "player", "pos": [0.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 5, "do": "interact"}, 
+        { "at": 6, "do": "tp", "entity_alias": "player", "pos": [1.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 6, "do": "interact"}, 
+        { "at": 7, "do": "tp", "entity_alias": "player", "pos": [2.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 7, "do": "interact"}, 
+        { "at": 8, "do": "tp", "entity_alias": "player", "pos": [1.5, 6, 0.5] }, 
+        {
+            "at": 9, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:sunflower", "half": "lower"}                    }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:sunflower", "half": "upper"}                    }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:sunflower", "half": "lower"}                    }, 
+                { "pos": [1, 2, 0], "is": {"id": "minecraft:sunflower", "half": "upper"}                    }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:sunflower", "half": "lower"}                    }, 
+                { "pos": [2, 2, 0], "is": {"id": "minecraft:sunflower", "half": "upper"}                    }, 
+                {                   "is": "empty"                                       , "slot": "hotbar1" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

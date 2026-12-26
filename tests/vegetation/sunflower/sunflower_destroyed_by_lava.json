@@ -1,0 +1,59 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "sunflower_destroyed_by_lava", 
+    "description": "Lava flowing into the lower half of a sunflower replaces it and the upper half is destroyed, and no item drops for either half.", 
+    "tags": ["vegetation", "sunflower", "fluid", "lava", "double-plant", "drops"], 
+    "minecraftIds": ["minecraft:sunflower", "minecraft:dirt", "minecraft:stone", "minecraft:lava", "minecraft:item"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [9, 4, 1] ]
+        }, 
+        "player": {"game_mode": "Spectator"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [9, 4, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 4, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [9, 4, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 4, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [7, 0, 0], "block": {"id": "minecraft:dirt"                      } }, 
+                { "pos": [7, 2, 0], "block": {"id": "minecraft:sunflower", "half": "upper"} }, 
+                { "pos": [7, 1, 0], "block": {"id": "minecraft:sunflower", "half": "lower"} }  
+            ]
+        }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [7, 1, 0], "is": {"id": "minecraft:sunflower", "half": "lower"}                  }, 
+                { "pos": [7, 2, 0], "is": {"id": "minecraft:sunflower", "half": "upper"}                  }, 
+                {                   "is": "minecraft:item"                              , "exists": false }  
+            ]
+        }, 
+        { "at": 6, "do": "place", "pos": [6, 1, 0], "block": {"id": "minecraft:lava"} }, 
+        {
+            "at": 60, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [7, 1, 0], "is": {"id": "minecraft:lava"}                  }, 
+                { "pos": [7, 2, 0], "is": {"id": "minecraft:air"}                   }, 
+                {                   "is": "minecraft:item"        , "exists": false }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
