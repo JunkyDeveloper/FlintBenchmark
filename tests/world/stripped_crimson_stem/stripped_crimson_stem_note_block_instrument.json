@@ -1,0 +1,35 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "stripped_crimson_stem_note_block_instrument", 
+    "description": "A note block above a stripped crimson stem plays bass, and returns to harp when the stem is replaced by dirt.", 
+    "tags": ["stripped_crimson_stem", "note_block", "instrument"], 
+    "minecraftIds": ["minecraft:stripped_crimson_stem", "minecraft:note_block", "minecraft:dirt"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [0, 2, 0] ]
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:stripped_crimson_stem", "axis": "y"} }, 
+        { "at": 1, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:note_block"} }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:note_block", "instrument": "bass"} }
+            ]
+        }, 
+        { "at": 3, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:dirt"} }, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:note_block", "instrument": "harp"} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
