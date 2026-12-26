@@ -1,0 +1,66 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "sunflower_washed_away_by_water", 
+    "description": "Water flowing sideways along a stone channel into the lower half of a sunflower replaces it with water and drops one sunflower item, and the upper half is destroyed without a second drop.", 
+    "tags": ["vegetation", "sunflower", "fluid", "water", "neighbor-update", "double-plant", "drops"], 
+    "minecraftIds": ["minecraft:sunflower", "minecraft:water", "minecraft:dirt", "minecraft:stone", "minecraft:item"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [4, 4, 1] ]
+        }, 
+        "player": {"game_mode": "Spectator"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [4, 4, 1] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [4, 0, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 1, -1], [4, 1, -1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 1, 1], [4, 1, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "place", "pos": [-1, 1, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 0, "do": "place", "pos": [2, 0, 0], "block": {"id": "minecraft:dirt"} }, 
+        { "at": 0, "do": "place", "pos": [2, 2, 0], "block": {"id": "minecraft:sunflower", "half": "upper"} }, 
+        { "at": 0, "do": "place", "pos": [2, 1, 0], "block": {"id": "minecraft:sunflower", "half": "lower"} }, 
+        {
+            "at": 1, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:sunflower", "half": "lower"}                  }, 
+                { "pos": [2, 2, 0], "is": {"id": "minecraft:sunflower", "half": "upper"}                  }, 
+                {                   "is": "minecraft:item"                              , "exists": false }  
+            ]
+        }, 
+        { "at": 2, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:water", "level": 0} }, 
+        {
+            "at": 30, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:water"}                             }, 
+                { "pos": [2, 2, 0], "is": {"id": "minecraft:air"}                               }, 
+                {                   "is": "minecraft:item"         , "exists": true, "count": 1 }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

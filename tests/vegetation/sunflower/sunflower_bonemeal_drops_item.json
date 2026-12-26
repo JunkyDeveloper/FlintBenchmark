@@ -1,0 +1,62 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "sunflower_bonemeal_drops_item", 
+    "description": "Bone meal used on the lower half and then on the upper half of a sunflower each drop one sunflower item and consume one bone meal, while the two-block plant stays unchanged.", 
+    "tags": ["vegetation", "sunflower", "bone-meal", "double-plant", "drops", "player"], 
+    "minecraftIds": ["minecraft:sunflower", "minecraft:grass_block", "minecraft:bone_meal", "minecraft:item"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [4, 4, 1] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:bone_meal", "count": 2} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [4, 4, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 4, 
+            "do": "fill", 
+            "region": [ [0, 1, -1], [4, 4, 1] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        { "at": 4, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:grass_block"} }, 
+        { "at": 4, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:sunflower", "half": "upper"} }, 
+        { "at": 4, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:sunflower", "half": "lower"} }, 
+        { "at": 5, "do": "tp", "entity_alias": "player", "pos": [3.5, 1, 0.5], "rot": [90, 20] }, 
+        {"at": 5, "do": "interact"}, 
+        {
+            "at": 7, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:sunflower", "half": "lower"} }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:sunflower", "half": "upper"} }, 
+                { "is": {"id": "minecraft:bone_meal", "count": 1}, "slot": "hotbar1" }    , 
+                {"is": "minecraft:item", "exists": true, "count": 1}                        
+            ]
+        }, 
+        { "at": 8, "do": "tp", "entity_alias": "player", "pos": [3.5, 1, 0.5], "rot": [90, 0] }, 
+        {"at": 8, "do": "interact"}, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:sunflower", "half": "lower"} }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:sunflower", "half": "upper"} }, 
+                {"is": "empty", "slot": "hotbar1"}                                        , 
+                {"is": "minecraft:item", "exists": true, "count": 2}                        
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

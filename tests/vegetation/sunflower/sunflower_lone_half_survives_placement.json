@@ -1,0 +1,44 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "sunflower_lone_half_survives_placement", 
+    "description": "A lone lower half and a lone upper half placed by command stay in place, because the half-mismatch check only runs on neighbor shape updates and not when the block itself is set.", 
+    "tags": ["vegetation", "sunflower", "double-plant", "neighbor-update"], 
+    "minecraftIds": ["minecraft:sunflower", "minecraft:dirt", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [5, 4, 1] ]
+        }, 
+        "player": {"game_mode": "Spectator"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [5, 4, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 4, 
+            "do": "fill", 
+            "region": [ [0, 1, -1], [5, 4, 1] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        { "at": 4, "do": "place", "pos": [1, 0, 0], "block": {"id": "minecraft:dirt"} }, 
+        { "at": 4, "do": "place", "pos": [1, 1, 0], "block": {"id": "minecraft:sunflower", "half": "lower"} }, 
+        { "at": 4, "do": "place", "pos": [4, 2, 0], "block": {"id": "minecraft:sunflower", "half": "upper"} }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:sunflower", "half": "lower"} }, 
+                { "pos": [1, 2, 0], "is": {"id": "minecraft:air"                       } }, 
+                { "pos": [4, 2, 0], "is": {"id": "minecraft:sunflower", "half": "upper"} }, 
+                { "pos": [4, 1, 0], "is": {"id": "minecraft:air"                       } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
