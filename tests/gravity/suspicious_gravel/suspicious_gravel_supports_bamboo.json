@@ -1,0 +1,49 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "suspicious_gravel_supports_bamboo", 
+    "description": "A survival player placing the bamboo item on suspicious gravel creates a bamboo sapling (suspicious gravel is in the bamboo support tag) and consumes the item. random_tick_speed is pinned to 0 so the sapling cannot randomly grow into bamboo during the test.", 
+    "tags": ["gravity", "suspicious_gravel", "bamboo", "placement", "player"], 
+    "minecraftIds": ["minecraft:suspicious_gravel", "minecraft:bamboo", "minecraft:bamboo_sapling", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [1, 4, 1] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:bamboo", "count": 1} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 0
+            }
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [1, 0, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:suspicious_gravel"} }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [0.5, 3, 0.5], "rot": [0, 90] }, 
+        {"at": 2, "do": "interact"}, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:suspicious_gravel"}                    }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:bamboo_sapling"}                       }, 
+                {                   "is": "empty"                              , "slot": "hotbar1" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
