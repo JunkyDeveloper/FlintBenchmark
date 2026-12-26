@@ -1,0 +1,27 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "minecraftIds": ["minecraft:spyglass"], 
+    "name": "spyglass_repeated_use", 
+    "description": "Using a spyglass five ticks in a row in Survival never uses it up or changes it: the hotbar slot still holds one spyglass.", 
+    "tags": ["item", "spyglass", "interaction", "player"], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [0, 2, 0] ]
+        }, 
+        "player": {"game_mode": "Survival"}
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 0, "do": "tp", "entity_alias": "player", "pos": [0.5, 1, 0.5], "rot": [0, -90] }, 
+        { "at": [1, 2, 3, 4, 5], "do": "interact", "item": "minecraft:spyglass" }, 
+        {
+            "at": 6, 
+            "do": "assert", 
+            "checks": [
+                { "slot": "hotbar1", "is": {"id": "minecraft:spyglass", "count": 1} }
+            ]
+        }
+    ]
+}
+

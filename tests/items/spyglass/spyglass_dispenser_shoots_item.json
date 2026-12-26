@@ -1,0 +1,46 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "spyglass_dispenser_shoots_item", 
+    "description": "A powered dispenser holding a spyglass has no special behaviour for it: it shoots the spyglass out as an item entity and the dispenser ends up empty.", 
+    "tags": ["item", "spyglass", "dispenser", "redstone"], 
+    "minecraftIds": ["minecraft:spyglass", "minecraft:dispenser", "minecraft:redstone_block", "minecraft:item"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [4, 2, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [4, 0, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place", 
+            "pos": [0, 1, 0], 
+            "block": {
+                "id": "minecraft:dispenser", 
+                "facing": "east", 
+                "nbt": {"Items": "[{Slot: 0b, count: 1, id: \"minecraft:spyglass\"}]"}
+            }
+        }, 
+        { "at": 2, "do": "place", "pos": [0, 1, 1], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 7, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 1, 0], 
+                    "is": { "id": "minecraft:dispenser", "nbt": {"Items": "[]"} }
+                }, 
+                {"is": "minecraft:item", "exists": true, "count": 1, "Item.id": "minecraft:spyglass"}
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

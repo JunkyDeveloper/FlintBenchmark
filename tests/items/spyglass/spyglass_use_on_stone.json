@@ -1,0 +1,41 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "minecraftIds": ["minecraft:spyglass"], 
+    "name": "spyglass_use_on_stone", 
+    "description": "Using a spyglass while facing a stone block leaves the stone unchanged, places nothing in front of it and keeps the spyglass: Item.useOn passes and use() only starts the use.", 
+    "tags": ["item", "spyglass", "interaction", "player"], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [0, 2, 3] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:spyglass", "count": 1} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 0, 0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [0, 1, 2], "block": {"id": "minecraft:stone"} }  
+            ]
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [0.5, 1, 0.5], "rot": [0, 0] }, 
+        {"at": 2, "do": "interact"}, 
+        {
+            "at": 3, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 2], "is": {"id": "minecraft:stone"               }                    }, 
+                { "pos": [0, 1, 1], "is": {"id": "minecraft:air"                 }                    }, 
+                { "pos": [0, 2, 2], "is": {"id": "minecraft:air"                 }                    }, 
+                {                   "is": {"id": "minecraft:spyglass", "count": 1}, "slot": "hotbar1" }  
+            ]
+        }
+    ]
+}
+

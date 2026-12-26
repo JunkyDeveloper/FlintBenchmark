@@ -1,0 +1,32 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "minecraftIds": ["minecraft:spyglass"], 
+    "name": "spyglass_use_from_offhand", 
+    "description": "Using a spyglass held in the off-hand with an empty main hand keeps it in the off-hand slot and leaves the hotbar slot empty.", 
+    "tags": ["item", "spyglass", "interaction", "player", "offhand"], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [0, 2, 0] ]
+        }, 
+        "player": {
+            "inventory": { "off_hand": {"id": "minecraft:spyglass", "count": 1} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [0.5, 1, 0.5], "rot": [0, -90] }, 
+        {"at": 2, "do": "interact"}, 
+        {
+            "at": 3, 
+            "do": "assert", 
+            "checks": [
+                { "slot": "off_hand", "is": {"id": "minecraft:spyglass", "count": 1} }, 
+                { "slot": "hotbar1" , "is": "empty"                                  }  
+            ]
+        }
+    ]
+}
+
