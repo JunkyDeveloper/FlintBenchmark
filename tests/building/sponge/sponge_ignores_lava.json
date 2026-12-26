@@ -1,0 +1,38 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "sponge_ignores_lava", 
+    "description": "A sponge does not absorb lava: the lava stays and the sponge stays dry.", 
+    "tags": ["building", "sponge", "water"], 
+    "minecraftIds": ["minecraft:sponge", "minecraft:lava"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [2, 2, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [2, 2, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 1, "do": "place", "pos": [1, 1, 1], "block": {"id": "minecraft:sponge"} }, 
+        {
+            "at": 2, 
+            "do": "fill", 
+            "region": [ [2, 1, 1], [2, 1, 1] ], 
+            "with": {"id": "minecraft:lava", "level": 0}
+        }, 
+        {
+            "at": 6, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 1], "is": {"id": "minecraft:sponge"} }, 
+                { "pos": [2, 1, 1], "is": {"id": "minecraft:lava"  } }  
+            ]
+        }
+    ]
+}
+
