@@ -1,0 +1,45 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "note_block_above_soul_sand_uses_cow_bell", 
+    "description": "A note block whose block below becomes soul sand switches to the cow_bell instrument, while a note block above stone stays on the harp.", 
+    "tags": ["world", "soul-sand", "note-block", "instrument", "neighbour-update"], 
+    "minecraftIds": ["minecraft:soul_sand", "minecraft:note_block", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [2, 1, 0] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [2, 0, 0] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place", 
+            "pos": [0, 1, 0], 
+            "block": {"id": "minecraft:note_block", "instrument": "harp", "note": 0, "powered": false}
+        }, 
+        {
+            "at": 1, 
+            "do": "place", 
+            "pos": [2, 1, 0], 
+            "block": {"id": "minecraft:note_block", "instrument": "harp", "note": 0, "powered": false}
+        }, 
+        { "at": 2, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:soul_sand"} }, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:note_block", "instrument": "cow_bell"} }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:note_block", "instrument": "harp"    } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

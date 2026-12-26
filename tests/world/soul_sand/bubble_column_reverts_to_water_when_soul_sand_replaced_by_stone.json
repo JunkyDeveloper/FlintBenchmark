@@ -1,0 +1,41 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "bubble_column_reverts_to_water_when_soul_sand_replaced_by_stone", 
+    "description": "When the soul sand below an upward bubble column is replaced by stone, the column no longer has a base and turns back into a water source.", 
+    "tags": ["world", "soul-sand", "water", "bubble-column", "neighbour-update"], 
+    "minecraftIds": ["minecraft:soul_sand", "minecraft:water", "minecraft:bubble_column", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [1, 2, 1] ]
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:soul_sand"} }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 1, -1], [1, 2, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:water", "level": 0} }, 
+        {
+            "at": 25, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:bubble_column", "drag": false} }
+            ]
+        }, 
+        { "at": 26, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 40, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:water"} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
