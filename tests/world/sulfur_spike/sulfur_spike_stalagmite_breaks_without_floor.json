@@ -1,0 +1,50 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "sulfur_spike_stalagmite_breaks_without_floor", 
+    "description": "Removing the floor under a two-block sulfur stalagmite makes the lower spike break and drop itself, and the spike resting on it then breaks and drops itself too.", 
+    "tags": ["world", "sulfur_spike", "support", "drops", "neighbor-update"], 
+    "minecraftIds": ["minecraft:sulfur_spike", "minecraft:stone", "minecraft:obsidian"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, -1, -1], [9, 4, 1] ]
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [8, -1, 0], "block": {"id": "minecraft:obsidian"} }, 
+        { "at": 0, "do": "place", "pos": [8, 0, 0], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 0, 
+            "do": "place", 
+            "pos": [8, 1, 0], 
+            "block": {"id": "minecraft:sulfur_spike", "vertical_direction": "up", "thickness": "tip"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place", 
+            "pos": [8, 2, 0], 
+            "block": {"id": "minecraft:sulfur_spike", "vertical_direction": "up", "thickness": "tip"}
+        }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [8, 1, 0], "is": {"id": "minecraft:sulfur_spike", "thickness": "frustum"} }, 
+                { "pos": [8, 2, 0], "is": {"id": "minecraft:sulfur_spike", "thickness": "tip"    } }  
+            ]
+        }, 
+        { "at": 3, "do": "remove", "pos": [8, 0, 0] }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [8, 1, 0], "is": {"id": "minecraft:air"}                                                  }, 
+                { "pos": [8, 2, 0], "is": {"id": "minecraft:air"}                                                  }, 
+                {                   "is": "minecraft:item"       , "count": 2, "Item.id": "minecraft:sulfur_spike" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

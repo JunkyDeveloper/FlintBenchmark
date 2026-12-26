@@ -1,0 +1,107 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "sulfur_spike_grows_only_short_columns_under_sulfur", 
+    "description": "With fast random ticks a two-block sulfur stalactite hanging from sulfur grows one more spike below its tip, while a three-block column (past the growth length limit of 2) and a stalactite hanging from stone do not grow.", 
+    "tags": ["world", "sulfur_spike", "growth", "random-tick"], 
+    "minecraftIds": ["minecraft:sulfur_spike", "minecraft:sulfur", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [9, 8, 1] ]
+        }, 
+        "player": {"game_mode": "Creative"}, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 32767
+            }
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [2, 6, 0], "block": {"id": "minecraft:sulfur"} }, 
+                { "pos": [2, 2, 0], "block": {"id": "minecraft:stone" } }, 
+                { "pos": [5, 6, 0], "block": {"id": "minecraft:sulfur"} }, 
+                { "pos": [5, 1, 0], "block": {"id": "minecraft:stone" } }, 
+                { "pos": [8, 6, 0], "block": {"id": "minecraft:stone" } }, 
+                { "pos": [8, 3, 0], "block": {"id": "minecraft:stone" } }  
+            ]
+        }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                {
+                    "pos": [2, 5, 0], 
+                    "block": {"id": "minecraft:sulfur_spike", "vertical_direction": "down", "thickness": "tip"}
+                }, 
+                {
+                    "pos": [5, 5, 0], 
+                    "block": {"id": "minecraft:sulfur_spike", "vertical_direction": "down", "thickness": "tip"}
+                }, 
+                {
+                    "pos": [8, 5, 0], 
+                    "block": {"id": "minecraft:sulfur_spike", "vertical_direction": "down", "thickness": "tip"}
+                }
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "place_each", 
+            "blocks": [
+                {
+                    "pos": [2, 4, 0], 
+                    "block": {"id": "minecraft:sulfur_spike", "vertical_direction": "down", "thickness": "tip"}
+                }, 
+                {
+                    "pos": [5, 4, 0], 
+                    "block": {"id": "minecraft:sulfur_spike", "vertical_direction": "down", "thickness": "tip"}
+                }
+            ]
+        }, 
+        {
+            "at": 3, 
+            "do": "place", 
+            "pos": [5, 3, 0], 
+            "block": {"id": "minecraft:sulfur_spike", "vertical_direction": "down", "thickness": "tip"}
+        }, 
+        {
+            "at": 25, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 6, 0], "is": {"id": "minecraft:sulfur"} }
+            ]
+        }, 
+        {
+            "at": 50, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 6, 0], "is": {"id": "minecraft:sulfur"} }
+            ]
+        }, 
+        {
+            "at": 75, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 6, 0], "is": {"id": "minecraft:sulfur"} }
+            ]
+        }, 
+        {
+            "at": 100, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 3, 0], "is": {"id": "minecraft:sulfur_spike"} }, 
+                { "pos": [5, 2, 0], "is": {"id": "minecraft:air"         } }, 
+                { "pos": [8, 4, 0], "is": {"id": "minecraft:air"         } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

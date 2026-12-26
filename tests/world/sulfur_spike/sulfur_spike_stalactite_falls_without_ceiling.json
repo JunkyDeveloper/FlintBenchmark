@@ -1,0 +1,64 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "sulfur_spike_stalactite_falls_without_ceiling", 
+    "description": "Removing the ceiling above a two-block sulfur stalactite turns the whole column into falling blocks, which break into two sulfur spike items when they land on an obsidian floor.", 
+    "tags": ["world", "sulfur_spike", "support", "falling", "drops", "neighbor-update"], 
+    "minecraftIds": ["minecraft:sulfur_spike", "minecraft:stone", "minecraft:obsidian"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [9, 5, 1] ]
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [8, 0, 0], "block": {"id": "minecraft:obsidian"} }, 
+        { "at": 0, "do": "place", "pos": [8, 4, 0], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 0, 
+            "do": "place", 
+            "pos": [8, 3, 0], 
+            "block": {"id": "minecraft:sulfur_spike", "vertical_direction": "down", "thickness": "tip"}
+        }, 
+        {
+            "at": 1, 
+            "do": "place", 
+            "pos": [8, 2, 0], 
+            "block": {"id": "minecraft:sulfur_spike", "vertical_direction": "down", "thickness": "tip"}
+        }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [8, 3, 0], 
+                    "is": {"id": "minecraft:sulfur_spike", "vertical_direction": "down", "thickness": "frustum"}
+                }, 
+                {
+                    "pos": [8, 2, 0], 
+                    "is": {"id": "minecraft:sulfur_spike", "vertical_direction": "down", "thickness": "tip"}
+                }
+            ]
+        }, 
+        { "at": 3, "do": "remove", "pos": [8, 4, 0] }, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [8, 3, 0], "is": {"id": "minecraft:sulfur_spike", "vertical_direction": "down"} }
+            ]
+        }, 
+        {
+            "at": 16, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [8, 3, 0], "is": {"id": "minecraft:air"}                                                  }, 
+                { "pos": [8, 2, 0], "is": {"id": "minecraft:air"}                                                  }, 
+                { "pos": [8, 1, 0], "is": {"id": "minecraft:air"}                                                  }, 
+                {                   "is": "minecraft:item"       , "count": 2, "Item.id": "minecraft:sulfur_spike" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
