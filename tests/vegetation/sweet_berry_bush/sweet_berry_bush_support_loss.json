@@ -1,0 +1,72 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "sweet_berry_bush_support_loss", 
+    "description": "A sweet berry bush turns to air when its dirt is removed or replaced by stone, but stays when the dirt is replaced by another supporting block.", 
+    "tags": ["vegetation", "sweet-berry-bush", "support", "update-shape"], 
+    "minecraftIds": ["minecraft:sweet_berry_bush", "minecraft:dirt", "minecraft:stone", "minecraft:grass_block"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [5, 4, 1] ]
+        }, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 0
+            }
+        }, 
+        "player": {"game_mode": "Survival"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [5, 4, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 4, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [4, 3, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 4, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 0, 0], "block": {"id": "minecraft:dirt"                      } }, 
+                { "pos": [2, 0, 0], "block": {"id": "minecraft:dirt"                      } }, 
+                { "pos": [4, 0, 0], "block": {"id": "minecraft:dirt"                      } }, 
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:sweet_berry_bush", "age": 3} }, 
+                { "pos": [2, 1, 0], "block": {"id": "minecraft:sweet_berry_bush", "age": 3} }, 
+                { "pos": [4, 1, 0], "block": {"id": "minecraft:sweet_berry_bush", "age": 3} }  
+            ]
+        }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:sweet_berry_bush", "age": 3} }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:sweet_berry_bush", "age": 3} }, 
+                { "pos": [4, 1, 0], "is": {"id": "minecraft:sweet_berry_bush", "age": 3} }  
+            ]
+        }, 
+        { "at": 6, "do": "remove", "pos": [0, 0, 0] }, 
+        { "at": 6, "do": "place", "pos": [2, 0, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 6, "do": "place", "pos": [4, 0, 0], "block": {"id": "minecraft:grass_block"} }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:air"                       } }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:air"                       } }, 
+                { "pos": [4, 1, 0], "is": {"id": "minecraft:sweet_berry_bush", "age": 3} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

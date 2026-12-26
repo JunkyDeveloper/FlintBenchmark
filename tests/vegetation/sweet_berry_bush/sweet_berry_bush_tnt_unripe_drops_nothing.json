@@ -1,0 +1,70 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "sweet_berry_bush_tnt_unripe_drops_nothing", 
+    "description": "A TNT explosion destroys sweet berry bushes at age zero and one without dropping any items.", 
+    "tags": ["vegetation", "sweet-berry-bush", "explosion", "drops", "unripe"], 
+    "minecraftIds": [
+        "minecraft:sweet_berry_bush", "minecraft:sweet_berries"   , "minecraft:tnt"             , 
+        "minecraft:obsidian"        , "minecraft:dirt"            
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [5, 4, 1] ]
+        }, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 0
+            }
+        }, 
+        "player": {"game_mode": "Creative"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [5, 4, 1] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        {
+            "at": 4, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [4, 3, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 4, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 0, 0], "block": {"id": "minecraft:dirt"                      } }, 
+                { "pos": [1, 0, 0], "block": {"id": "minecraft:dirt"                      } }, 
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:sweet_berry_bush", "age": 0} }, 
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:sweet_berry_bush", "age": 1} }  
+            ]
+        }, 
+        { "at": 4, "do": "tp", "entity_alias": "player", "pos": [2.5, 6, 0.5] }, 
+        {
+            "at": 5, 
+            "do": "summon", 
+            "entity_alias": "tnt", 
+            "entity_type": "minecraft:tnt", 
+            "pos": [3.5, 1, 0.5], 
+            "nbt": {"fuse": "1s"}
+        }, 
+        {
+            "at": 30, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:air"}                  }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:air"}                  }, 
+                {                   "is": "minecraft:item"       , "exists": false }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
