@@ -1,0 +1,58 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "sponge_does_not_reach_through_solid_block", 
+    "description": "Water behind a solid block is not absorbed: the search only continues through water, so the sponge stays dry and the water stays.", 
+    "tags": ["building", "sponge", "water"], 
+    "minecraftIds": ["minecraft:sponge", "minecraft:water", "minecraft:glass"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [6, 2, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [6, 2, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "fill", 
+            "region": [ [2, 1, 1], [2, 1, 1] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 1, 
+            "do": "fill", 
+            "region": [ [4, 1, 1], [5, 1, 1] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        { "at": 2, "do": "place", "pos": [1, 1, 1], "block": {"id": "minecraft:sponge"} }, 
+        {
+            "at": 3, 
+            "do": "fill", 
+            "region": [ [4, 1, 1], [5, 1, 1] ], 
+            "with": {"id": "minecraft:water", "level": 0}
+        }, 
+        {
+            "at": 5, 
+            "do": "fill", 
+            "region": [ [1, 2, 1], [1, 2, 1] ], 
+            "with": {"id": "minecraft:glass"}
+        }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 1], "is": {"id": "minecraft:sponge"} }, 
+                { "pos": [3, 1, 1], "is": {"id": "minecraft:stone" } }, 
+                { "pos": [4, 1, 1], "is": {"id": "minecraft:water" } }, 
+                { "pos": [5, 1, 1], "is": {"id": "minecraft:water" } }  
+            ]
+        }
+    ]
+}
+

@@ -1,0 +1,52 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "sponge_placed_by_player_absorbs_water", 
+    "description": "A survival player placing a sponge next to a water source absorbs the water: the placed block is a wet sponge, the water is gone and one sponge is used up.", 
+    "tags": ["building", "sponge", "water", "player", "placement"], 
+    "minecraftIds": ["minecraft:sponge", "minecraft:wet_sponge", "minecraft:water"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [2, 3, 3] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:sponge", "count": 2} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 0, 0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [0, 1, 2], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [1, 0, 1], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [1, 1, 2], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [2, 1, 1], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [1, 2, 1], "block": {"id": "minecraft:stone"} }  
+            ]
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [0.5, 1, 0.5], "rot": [0, 35] }, 
+        {
+            "at": 2, 
+            "do": "fill", 
+            "region": [ [1, 1, 1], [1, 1, 1] ], 
+            "with": {"id": "minecraft:water", "level": 0}
+        }, 
+        {"at": 3, "do": "interact"}, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 1], "is": {"id": "minecraft:wet_sponge"            }                    }, 
+                { "pos": [1, 1, 1], "is": {"id": "minecraft:air"                   }                    }, 
+                {                   "is": {"id": "minecraft:sponge"    , "count": 1}, "slot": "hotbar1" }  
+            ]
+        }
+    ]
+}
+
