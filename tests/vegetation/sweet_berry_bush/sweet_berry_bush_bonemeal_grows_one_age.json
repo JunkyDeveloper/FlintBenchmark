@@ -1,0 +1,92 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "sweet_berry_bush_bonemeal_grows_one_age", 
+    "description": "Each bone meal on a sweet berry bush below age three raises its age by exactly one and uses up one bone meal.", 
+    "tags": ["vegetation", "sweet-berry-bush", "bone-meal", "growth", "player"], 
+    "minecraftIds": ["minecraft:sweet_berry_bush", "minecraft:bone_meal", "minecraft:dirt"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [5, 4, 1] ]
+        }, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 0
+            }
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:bone_meal", "count": 3} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [5, 4, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 4, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [4, 3, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 4, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 0, 0], "block": {"id": "minecraft:dirt"                      } }, 
+                { "pos": [2, 0, 0], "block": {"id": "minecraft:dirt"                      } }, 
+                { "pos": [4, 0, 0], "block": {"id": "minecraft:dirt"                      } }, 
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:sweet_berry_bush", "age": 0} }, 
+                { "pos": [2, 1, 0], "block": {"id": "minecraft:sweet_berry_bush", "age": 1} }, 
+                { "pos": [4, 1, 0], "block": {"id": "minecraft:sweet_berry_bush", "age": 2} }  
+            ]
+        }, 
+        { "at": 5, "do": "tp", "entity_alias": "player", "pos": [0.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 5, "do": "interact"}, 
+        {
+            "at": 6, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:sweet_berry_bush", "age": 1}                    }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:sweet_berry_bush", "age": 1}                    }, 
+                { "pos": [4, 1, 0], "is": {"id": "minecraft:sweet_berry_bush", "age": 2}                    }, 
+                {                   "is": {"id": "minecraft:bone_meal", "count": 2}     , "slot": "hotbar1" }  
+            ]
+        }, 
+        { "at": 6, "do": "tp", "entity_alias": "player", "pos": [2.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 6, "do": "interact"}, 
+        {
+            "at": 7, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:sweet_berry_bush", "age": 1}                    }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:sweet_berry_bush", "age": 2}                    }, 
+                { "pos": [4, 1, 0], "is": {"id": "minecraft:sweet_berry_bush", "age": 2}                    }, 
+                {                   "is": {"id": "minecraft:bone_meal", "count": 1}     , "slot": "hotbar1" }  
+            ]
+        }, 
+        { "at": 7, "do": "tp", "entity_alias": "player", "pos": [4.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 7, "do": "interact"}, 
+        { "at": 7, "do": "tp", "entity_alias": "player", "pos": [4.5, 6, 0.5] }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:sweet_berry_bush", "age": 1}                    }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:sweet_berry_bush", "age": 2}                    }, 
+                { "pos": [4, 1, 0], "is": {"id": "minecraft:sweet_berry_bush", "age": 3}                    }, 
+                {                   "is": "empty"                                       , "slot": "hotbar1" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
