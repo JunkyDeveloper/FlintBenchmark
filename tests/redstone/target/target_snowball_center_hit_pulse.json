@@ -1,0 +1,71 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "target_snowball_center_hit_pulse", 
+    "description": "A snowball hitting the exact centre of the top face gives power 15; the power resets to 0 after the 8 tick pulse used for non-arrow projectiles.", 
+    "tags": ["redstone", "target", "projectile", "signal"], 
+    "minecraftIds": ["minecraft:target", "minecraft:snowball"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [1, 5, 1] ]
+        }, 
+        "isolate": true
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:target"} }, 
+        {
+            "at": 1, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:target", "power": 0} }
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "summon", 
+            "entity_alias": "shot", 
+            "entity_type": "minecraft:snowball", 
+            "pos": [0.5, 4, 0.5], 
+            "Item": "{count: 1, id: \"minecraft:snowball\"}", 
+            "Motion": "[0.0d, -0.5d, 0.0d]"
+        }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:target", "power": 0} }
+            ]
+        }, 
+        {
+            "at": 9, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:target", "power": 15} }
+            ]
+        }, 
+        {
+            "at": 13, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:target", "power": 15} }
+            ]
+        }, 
+        {
+            "at": 20, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:target", "power": 0} }
+            ]
+        }, 
+        {
+            "at": 30, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:target", "power": 0} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

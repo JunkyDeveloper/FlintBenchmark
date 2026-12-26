@@ -1,0 +1,79 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "target_top_face_hit_distance_sets_power", 
+    "description": "On the top face the power follows the larger offset of the hit from the face centre: 0.1 off gives 12, 0.25 off gives 8, a diagonal hit uses the larger axis offset (8), and a hit at the very edge gives the minimum power 1.", 
+    "tags": ["redstone", "target", "projectile", "signal", "strength"], 
+    "minecraftIds": ["minecraft:target", "minecraft:snowball"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [8, 5, 1] ]
+        }, 
+        "isolate": true
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:target"} }, 
+        { "at": 0, "do": "place", "pos": [2, 0, 0], "block": {"id": "minecraft:target"} }, 
+        { "at": 0, "do": "place", "pos": [4, 0, 0], "block": {"id": "minecraft:target"} }, 
+        { "at": 0, "do": "place", "pos": [6, 0, 0], "block": {"id": "minecraft:target"} }, 
+        {
+            "at": 2, 
+            "do": "summon", 
+            "entity_alias": "shot0", 
+            "entity_type": "minecraft:snowball", 
+            "pos": [0.6, 4, 0.5], 
+            "Item": "{count: 1, id: \"minecraft:snowball\"}", 
+            "Motion": "[0.0d, -0.5d, 0.0d]"
+        }, 
+        {
+            "at": 2, 
+            "do": "summon", 
+            "entity_alias": "shot1", 
+            "entity_type": "minecraft:snowball", 
+            "pos": [2.75, 4, 0.5], 
+            "Item": "{count: 1, id: \"minecraft:snowball\"}", 
+            "Motion": "[0.0d, -0.5d, 0.0d]"
+        }, 
+        {
+            "at": 2, 
+            "do": "summon", 
+            "entity_alias": "shot2", 
+            "entity_type": "minecraft:snowball", 
+            "pos": [4.6, 4, 0.75], 
+            "Item": "{count: 1, id: \"minecraft:snowball\"}", 
+            "Motion": "[0.0d, -0.5d, 0.0d]"
+        }, 
+        {
+            "at": 2, 
+            "do": "summon", 
+            "entity_alias": "shot3", 
+            "entity_type": "minecraft:snowball", 
+            "pos": [6.99, 4, 0.5], 
+            "Item": "{count: 1, id: \"minecraft:snowball\"}", 
+            "Motion": "[0.0d, -0.5d, 0.0d]"
+        }, 
+        {
+            "at": 9, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:target", "power": 12} }, 
+                { "pos": [2, 0, 0], "is": {"id": "minecraft:target", "power":  8} }, 
+                { "pos": [4, 0, 0], "is": {"id": "minecraft:target", "power":  8} }, 
+                { "pos": [6, 0, 0], "is": {"id": "minecraft:target", "power":  1} }  
+            ]
+        }, 
+        {
+            "at": 30, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:target", "power": 0} }, 
+                { "pos": [2, 0, 0], "is": {"id": "minecraft:target", "power": 0} }, 
+                { "pos": [4, 0, 0], "is": {"id": "minecraft:target", "power": 0} }, 
+                { "pos": [6, 0, 0], "is": {"id": "minecraft:target", "power": 0} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

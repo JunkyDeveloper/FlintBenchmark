@@ -1,0 +1,58 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "target_side_face_hit_distance_sets_power", 
+    "description": "A snowball flying along the X axis into the west face uses the vertical and depth offsets for the power: a hit 0.25 above the face centre gives 8, then the power resets to 0.", 
+    "tags": ["redstone", "target", "projectile", "signal", "strength"], 
+    "minecraftIds": ["minecraft:target", "minecraft:snowball"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-5, 0, 0], [1, 1, 1] ]
+        }, 
+        "isolate": true
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [1, 0, 0], "block": {"id": "minecraft:target"} }, 
+        {
+            "at": 2, 
+            "do": "summon", 
+            "entity_alias": "shot", 
+            "entity_type": "minecraft:snowball", 
+            "pos": [-4, 0.75, 0.5], 
+            "Item": "{count: 1, id: \"minecraft:snowball\"}", 
+            "Motion": "[0.5d, 0.0d, 0.0d]", 
+            "NoGravity": "1b"
+        }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 0, 0], "is": {"id": "minecraft:target", "power": 0} }
+            ]
+        }, 
+        {
+            "at": 15, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 0, 0], "is": {"id": "minecraft:target", "power": 8} }
+            ]
+        }, 
+        {
+            "at": 18, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 0, 0], "is": {"id": "minecraft:target", "power": 8} }
+            ]
+        }, 
+        {
+            "at": 28, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 0, 0], "is": {"id": "minecraft:target", "power": 0} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

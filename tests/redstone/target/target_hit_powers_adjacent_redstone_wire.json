@@ -1,0 +1,61 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "target_hit_powers_adjacent_redstone_wire", 
+    "description": "Redstone wire next to a target connects to it and carries its power: wire beside a target hit at the centre reads 15, the next wire reads 14, and both return to 0 after the pulse.", 
+    "tags": ["redstone", "target", "signal", "redstone-wire"], 
+    "minecraftIds": ["minecraft:target", "minecraft:redstone_wire", "minecraft:snowball"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, -1, 0], [3, 5, 1] ]
+        }, 
+        "isolate": true
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [1, -1, 0], [2, -1, 0] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:target"} }, 
+        { "at": 0, "do": "place", "pos": [1, 0, 0], "block": {"id": "minecraft:redstone_wire"} }, 
+        { "at": 0, "do": "place", "pos": [2, 0, 0], "block": {"id": "minecraft:redstone_wire"} }, 
+        {
+            "at": 1, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 0, 0], "is": {"id": "minecraft:redstone_wire", "power": 0} }, 
+                { "pos": [2, 0, 0], "is": {"id": "minecraft:redstone_wire", "power": 0} }  
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "summon", 
+            "entity_alias": "a", 
+            "entity_type": "minecraft:snowball", 
+            "pos": [0.5, 4, 0.5], 
+            "Item": "{count: 1, id: \"minecraft:snowball\"}", 
+            "Motion": "[0.0d, -0.5d, 0.0d]"
+        }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 0, 0], "is": {"id": "minecraft:redstone_wire", "power": 15} }, 
+                { "pos": [2, 0, 0], "is": {"id": "minecraft:redstone_wire", "power": 14} }  
+            ]
+        }, 
+        {
+            "at": 30, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 0, 0], "is": {"id": "minecraft:redstone_wire", "power": 0} }, 
+                { "pos": [2, 0, 0], "is": {"id": "minecraft:redstone_wire", "power": 0} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
