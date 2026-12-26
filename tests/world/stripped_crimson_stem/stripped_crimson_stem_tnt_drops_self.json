@@ -1,0 +1,49 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "stripped_crimson_stem_tnt_drops_self", 
+    "description": "A stripped crimson stem destroyed by a TNT explosion drops exactly one stripped crimson stem item (dropSelf loot table).", 
+    "tags": ["stripped_crimson_stem", "explosion", "drops", "loot"], 
+    "minecraftIds": ["minecraft:stripped_crimson_stem", "minecraft:obsidian", "minecraft:tnt", "minecraft:item"], 
+    "dependencies": [], 
+    "setup": {
+        "isolate": true, 
+        "cleanup": {
+            "region": [ [0, 0, 0], [6, 3, 4] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [6, 0, 4] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        { "at": 0, "do": "place", "pos": [4, 1, 2], "block": {"id": "minecraft:stripped_crimson_stem", "axis": "y"} }, 
+        {
+            "at": 2, 
+            "do": "summon", 
+            "entity_alias": "tnt", 
+            "entity_type": "minecraft:tnt", 
+            "pos": [2.5, 1, 2.5], 
+            "nbt": {"fuse": "1s"}
+        }, 
+        {
+            "at": 1, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [4, 1, 2], "is": {"id": "minecraft:stripped_crimson_stem"} }
+            ]
+        }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [4, 1, 2], "is": {"id": "minecraft:air"} }                                    , 
+                {"is": "minecraft:item", "Item.id": "minecraft:stripped_crimson_stem", "Item.count": 1}  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
