@@ -1,0 +1,50 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "tall_seagrass_placement_pair", 
+    "description": "A tall seagrass pair (lower and upper half) on a stone floor inside a water column keeps both halves after the neighbour updates from placing both halves and from a block placed next to it.", 
+    "tags": ["vegetation", "seagrass", "tall_seagrass", "water", "double-plant"], 
+    "minecraftIds": ["minecraft:tall_seagrass", "minecraft:water", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [1, 4, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [1, 4, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [0, 3, 0] ], 
+            "with": {"id": "minecraft:water"}
+        }, 
+        { "at": 2, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:tall_seagrass", "half": "lower"} }, 
+        { "at": 2, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:tall_seagrass", "half": "upper"} }, 
+        {
+            "at": 3, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:tall_seagrass", "half": "lower"            } }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:tall_seagrass", "half": "upper"            } }, 
+                { "pos": [0, 3, 0], "is": {"id": "minecraft:water"        ,                  "level": 0} }  
+            ]
+        }, 
+        { "at": 3, "do": "place", "pos": [0, 3, 0], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:tall_seagrass", "half": "lower"} }, 
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:tall_seagrass", "half": "upper"} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
