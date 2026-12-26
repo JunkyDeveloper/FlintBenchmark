@@ -1,0 +1,54 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "sugar_cane_popped_by_piston", 
+    "description": "A piston pushing into a sugar cane destroys it instead of moving it, so the cane drops as an item and the piston head takes its place.", 
+    "tags": ["vegetation", "sugar_cane", "piston", "push-reaction", "drops"], 
+    "minecraftIds": [
+        "minecraft:sugar_cane"    , "minecraft:dirt"          , "minecraft:water"         , "minecraft:stone"         , 
+        "minecraft:piston"        , "minecraft:piston_head"   , "minecraft:redstone_block"
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [3, 3, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [3, 0, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "place", "pos": [1, 0, 0], "block": {"id": "minecraft:dirt"} }, 
+        { "at": 0, "do": "place", "pos": [1, 0, 1], "block": {"id": "minecraft:water"} }, 
+        { "at": 1, "do": "place", "pos": [1, 1, 0], "block": {"id": "minecraft:sugar_cane"} }, 
+        {
+            "at": 1, 
+            "do": "place", 
+            "pos": [0, 1, 0], 
+            "block": {"id": "minecraft:piston", "facing": "east", "extended": false}
+        }, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:sugar_cane"}                  }, 
+                {                   "is": "minecraft:item"              , "exists": false }  
+            ]
+        }, 
+        { "at": 5, "do": "place", "pos": [0, 1, -1], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 15, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:piston", "facing": "east", "extended": true} }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:piston_head", "facing": "east"} }             , 
+                {"is": "minecraft:item", "exists": true, "count": 1, "Item.id": "minecraft:sugar_cane"}     
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

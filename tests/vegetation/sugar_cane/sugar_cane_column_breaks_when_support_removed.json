@@ -1,0 +1,50 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "sugar_cane_column_breaks_when_support_removed", 
+    "description": "A three-tall sugar cane column stays up while its supporting dirt has water beside it, and breaks completely, dropping sugar cane, when the dirt is removed.", 
+    "tags": ["vegetation", "sugar_cane", "survival-rules", "drops", "neighbor-update"], 
+    "minecraftIds": ["minecraft:sugar_cane", "minecraft:dirt", "minecraft:water", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [2, 5, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [2, 1, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:dirt"} }, 
+        { "at": 0, "do": "place", "pos": [0, 1, 1], "block": {"id": "minecraft:water"} }, 
+        { "at": 1, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:sugar_cane"} }, 
+        { "at": 1, "do": "place", "pos": [0, 3, 0], "block": {"id": "minecraft:sugar_cane"} }, 
+        { "at": 1, "do": "place", "pos": [0, 4, 0], "block": {"id": "minecraft:sugar_cane"} }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:sugar_cane"}                  }, 
+                { "pos": [0, 3, 0], "is": {"id": "minecraft:sugar_cane"}                  }, 
+                { "pos": [0, 4, 0], "is": {"id": "minecraft:sugar_cane"}                  }, 
+                {                   "is": "minecraft:item"              , "exists": false }  
+            ]
+        }, 
+        { "at": 6, "do": "remove", "pos": [0, 1, 0] }, 
+        {
+            "at": 12, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:air"} }                                    , 
+                { "pos": [0, 3, 0], "is": {"id": "minecraft:air"} }                                    , 
+                { "pos": [0, 4, 0], "is": {"id": "minecraft:air"} }                                    , 
+                {"is": "minecraft:item", "exists": true, "count": 3, "Item.id": "minecraft:sugar_cane"}  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
