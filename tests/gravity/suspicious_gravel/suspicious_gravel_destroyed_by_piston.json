@@ -1,0 +1,53 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "suspicious_gravel_destroyed_by_piston", 
+    "description": "An extending piston destroys suspicious gravel in front of it instead of pushing it (Blocks.java:330 sets PushReaction.POPPED; PistonStructureResolver.resolve line 42 adds a non-pushable POPPED block to toDestroy when extending), and neither the block nor its stored item drops (PistonBaseBlock.moveBlocks line 287 dropResources uses only the empty loot table, VanillaBlockLoot.java:125 noDrop).", 
+    "tags": ["gravity", "suspicious_gravel", "piston", "push-reaction", "drops"], 
+    "minecraftIds": [
+        "minecraft:suspicious_gravel", "minecraft:piston"           , "minecraft:redstone_block"   , 
+        "minecraft:stone"            , "minecraft:item"             
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [3, 3, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [1, 0, 0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:piston", "facing": "east", "extended": false} }, 
+                {
+                    "pos": [1, 1, 0], 
+                    "block": {
+                        "id": "minecraft:suspicious_gravel", 
+                        "nbt": {"item": "{id: \"minecraft:diamond\", count: 1}"}
+                    }
+                }
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:suspicious_gravel"} }
+            ]
+        }, 
+        { "at": 3, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:piston", "extended": true, "facing": "east"} }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:piston_head", "facing": "east"} }             , 
+                {"is": "minecraft:item", "exists": false}                                                   
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

@@ -1,0 +1,55 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "suspicious_gravel_destroyed_by_explosion", 
+    "description": "A primed TNT next to suspicious gravel (strength(0.25F) sets blast resistance 0.25) destroys it, and no suspicious gravel or stored item drops: BlockBehaviour.onExplosionHit (lines 172-184) drops only state.getDrops, which is the noDrop loot table (VanillaBlockLoot.java:125), and BrushableBlock never drops its stored item outside a finished brushing. The obsidian floor survives.", 
+    "tags": ["gravity", "suspicious_gravel", "tnt", "explosion", "drops"], 
+    "minecraftIds": ["minecraft:suspicious_gravel", "minecraft:obsidian", "minecraft:tnt", "minecraft:item"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [4, 4, 4] ]
+        }, 
+        "isolate": true
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [4, 0, 4] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        {
+            "at": 0, 
+            "do": "place", 
+            "pos": [2, 1, 2], 
+            "block": { "id": "minecraft:suspicious_gravel", "nbt": {"item": "{id: \"minecraft:diamond\", count: 1}"} }
+        }, 
+        {
+            "at": 4, 
+            "do": "summon", 
+            "entity_alias": "tnt", 
+            "entity_type": "minecraft:tnt", 
+            "pos": [3.5, 1, 2.5], 
+            "nbt": {"fuse": "1s"}
+        }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 1, 2], "is": {"id": "minecraft:suspicious_gravel"} }
+            ]
+        }, 
+        {
+            "at": 30, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 1, 2], "is": {"id": "minecraft:air"}                       }, 
+                { "pos": [2, 0, 2], "is": {"id": "minecraft:obsidian"}                  }, 
+                {                   "is": "minecraft:item"            , "exists": false }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
