@@ -1,0 +1,60 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "slime_block_bounces_dropped_item", 
+    "description": "An item entity falling onto a slime block bounces back up above the block's top surface, while an identical item falling onto a stone block comes to rest on it without bouncing.", 
+    "tags": ["decoration", "slime-block", "bounce", "item-entity"], 
+    "minecraftIds": ["minecraft:slime_block", "minecraft:stone", "minecraft:obsidian", "minecraft:stick"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [6, 8, 4] ]
+        }, 
+        "isolate": true
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [6, 0, 4] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        { "at": 0, "do": "tp", "entity_alias": "player", "pos": [0.5, 1, 20.5] }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [2, 1, 2], "block": {"id": "minecraft:slime_block"} }, 
+                { "pos": [5, 1, 2], "block": {"id": "minecraft:stone"      } }  
+            ]
+        }, 
+        {
+            "at": 2, 
+            "do": "summon", 
+            "entity_alias": "slime_item", 
+            "entity_type": "minecraft:item", 
+            "pos": [2.5, 5, 2.5], 
+            "Item": "{id: \"minecraft:stick\", count: 1}", 
+            "PickupDelay": "32767s"
+        }, 
+        {
+            "at": 2, 
+            "do": "summon", 
+            "entity_alias": "stone_item", 
+            "entity_type": "minecraft:item", 
+            "pos": [5.5, 5, 2.5], 
+            "Item": "{id: \"minecraft:stick\", count: 1}", 
+            "PickupDelay": "32767s"
+        }, 
+        {
+            "at": 24, 
+            "do": "assert", 
+            "checks": [
+                { "entity_alias": "slime_item", "pos": [2.5, 3.1, 2.5], "position_tolerance": 0.60 }, 
+                { "entity_alias": "stone_item", "pos": [5.5, 2.0, 2.5], "position_tolerance": 0.15 }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

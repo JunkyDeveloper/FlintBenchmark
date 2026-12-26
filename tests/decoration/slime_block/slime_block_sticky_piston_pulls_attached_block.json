@@ -1,0 +1,53 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "slime_block_sticky_piston_pulls_attached_block", 
+    "description": "A sticky piston first pushes a slime block with a stone block on top of it, then retracts and pulls both back, because the stone sticks to the slime block.", 
+    "tags": ["decoration", "slime-block", "piston", "sticky", "push-reaction"], 
+    "minecraftIds": [
+        "minecraft:slime_block"   , "minecraft:stone"         , "minecraft:sticky_piston" , "minecraft:redstone_block"
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [3, 1, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 0, 0], "block": {"id": "minecraft:sticky_piston", "facing": "east"} }, 
+                { "pos": [1, 0, 0], "block": {"id": "minecraft:slime_block"                    } }, 
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:stone"                          } }  
+            ]
+        }, 
+        { "at": 1, "do": "place", "pos": [0, 0, 1], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:sticky_piston", "extended": true                  } }, 
+                { "pos": [1, 0, 0], "is": {"id": "minecraft:piston_head"  ,                   "type": "sticky"} }, 
+                { "pos": [2, 0, 0], "is": {"id": "minecraft:slime_block"                                      } }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:stone"                                            } }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:air"                                              } }  
+            ]
+        }, 
+        { "at": 9, "do": "remove", "pos": [0, 0, 1] }, 
+        {
+            "at": 18, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:sticky_piston", "extended": false} }, 
+                { "pos": [1, 0, 0], "is": {"id": "minecraft:slime_block"                     } }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:stone"                           } }, 
+                { "pos": [2, 0, 0], "is": {"id": "minecraft:air"                             } }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:air"                             } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

@@ -1,0 +1,74 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "slime_block_push_limit_twelve_blocks", 
+    "description": "A piston pushes a column of 12 slime blocks (the push limit) but cannot extend when the column has 13 slime blocks, which would exceed the 12-block limit.", 
+    "tags": ["decoration", "slime-block", "piston", "sticky", "push-reaction"], 
+    "minecraftIds": ["minecraft:slime_block", "minecraft:piston", "minecraft:redstone_block"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, 0], [3, 12, 3] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0,  0, 0], "block": {"id": "minecraft:piston"     , "facing": "east"} }, 
+                { "pos": [0,  0, 3], "block": {"id": "minecraft:piston"     , "facing": "east"} }, 
+                { "pos": [1,  0, 0], "block": {"id": "minecraft:slime_block"                  } }, 
+                { "pos": [1,  1, 0], "block": {"id": "minecraft:slime_block"                  } }, 
+                { "pos": [1,  2, 0], "block": {"id": "minecraft:slime_block"                  } }, 
+                { "pos": [1,  3, 0], "block": {"id": "minecraft:slime_block"                  } }, 
+                { "pos": [1,  4, 0], "block": {"id": "minecraft:slime_block"                  } }, 
+                { "pos": [1,  5, 0], "block": {"id": "minecraft:slime_block"                  } }, 
+                { "pos": [1,  6, 0], "block": {"id": "minecraft:slime_block"                  } }, 
+                { "pos": [1,  7, 0], "block": {"id": "minecraft:slime_block"                  } }, 
+                { "pos": [1,  8, 0], "block": {"id": "minecraft:slime_block"                  } }, 
+                { "pos": [1,  9, 0], "block": {"id": "minecraft:slime_block"                  } }, 
+                { "pos": [1, 10, 0], "block": {"id": "minecraft:slime_block"                  } }, 
+                { "pos": [1, 11, 0], "block": {"id": "minecraft:slime_block"                  } }, 
+                { "pos": [1, 12, 0], "block": {"id": "minecraft:slime_block"                  } }, 
+                { "pos": [1,  0, 3], "block": {"id": "minecraft:slime_block"                  } }, 
+                { "pos": [1,  1, 3], "block": {"id": "minecraft:slime_block"                  } }, 
+                { "pos": [1,  2, 3], "block": {"id": "minecraft:slime_block"                  } }, 
+                { "pos": [1,  3, 3], "block": {"id": "minecraft:slime_block"                  } }, 
+                { "pos": [1,  4, 3], "block": {"id": "minecraft:slime_block"                  } }, 
+                { "pos": [1,  5, 3], "block": {"id": "minecraft:slime_block"                  } }, 
+                { "pos": [1,  6, 3], "block": {"id": "minecraft:slime_block"                  } }, 
+                { "pos": [1,  7, 3], "block": {"id": "minecraft:slime_block"                  } }, 
+                { "pos": [1,  8, 3], "block": {"id": "minecraft:slime_block"                  } }, 
+                { "pos": [1,  9, 3], "block": {"id": "minecraft:slime_block"                  } }, 
+                { "pos": [1, 10, 3], "block": {"id": "minecraft:slime_block"                  } }, 
+                { "pos": [1, 11, 3], "block": {"id": "minecraft:slime_block"                  } }  
+            ]
+        }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [-1, 0, 0], "block": {"id": "minecraft:redstone_block"} }, 
+                { "pos": [-1, 0, 3], "block": {"id": "minecraft:redstone_block"} }  
+            ]
+        }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0,  0, 0], "is": {"id": "minecraft:piston"     , "extended": false} }, 
+                { "pos": [1,  0, 0], "is": {"id": "minecraft:slime_block"                   } }, 
+                { "pos": [1, 12, 0], "is": {"id": "minecraft:slime_block"                   } }, 
+                { "pos": [2,  0, 0], "is": {"id": "minecraft:air"                           } }, 
+                { "pos": [0,  0, 3], "is": {"id": "minecraft:piston"     , "extended": true } }, 
+                { "pos": [1,  0, 3], "is": {"id": "minecraft:piston_head"                   } }, 
+                { "pos": [2,  0, 3], "is": {"id": "minecraft:slime_block"                   } }, 
+                { "pos": [2, 11, 3], "is": {"id": "minecraft:slime_block"                   } }, 
+                { "pos": [1, 11, 3], "is": {"id": "minecraft:air"                           } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

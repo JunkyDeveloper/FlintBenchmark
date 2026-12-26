@@ -1,0 +1,41 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "slime_block_chain_drags_blocks_behind_second_slime", 
+    "description": "A piston pushing a slime block moves a second slime block beside it and a stone block that is only attached to the second slime block.", 
+    "tags": ["decoration", "slime-block", "piston", "sticky", "push-reaction"], 
+    "minecraftIds": ["minecraft:slime_block", "minecraft:stone", "minecraft:piston", "minecraft:redstone_block"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [3, 1, 2] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 0, 0], "block": {"id": "minecraft:piston"     , "facing": "east"} }, 
+                { "pos": [1, 0, 0], "block": {"id": "minecraft:slime_block"                  } }, 
+                { "pos": [1, 0, 1], "block": {"id": "minecraft:slime_block"                  } }, 
+                { "pos": [1, 0, 2], "block": {"id": "minecraft:stone"                        } }  
+            ]
+        }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 0, 0], "is": {"id": "minecraft:piston_head"} }, 
+                { "pos": [2, 0, 0], "is": {"id": "minecraft:slime_block"} }, 
+                { "pos": [2, 0, 1], "is": {"id": "minecraft:slime_block"} }, 
+                { "pos": [2, 0, 2], "is": {"id": "minecraft:stone"      } }, 
+                { "pos": [1, 0, 1], "is": {"id": "minecraft:air"        } }, 
+                { "pos": [1, 0, 2], "is": {"id": "minecraft:air"        } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
