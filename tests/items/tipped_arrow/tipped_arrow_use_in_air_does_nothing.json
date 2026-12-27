@@ -1,0 +1,40 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "tipped_arrow_use_in_air_does_nothing", 
+    "description": "A survival player using a poison tipped arrow while looking at the sky does nothing: TippedArrowItem and ArrowItem have no use behaviour, so no arrow is spawned and the stack is kept.", 
+    "tags": ["item", "tipped_arrow", "player", "survival"], 
+    "minecraftIds": ["minecraft:tipped_arrow", "minecraft:arrow"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [2, 10, 2] ]
+        }, 
+        "player": {
+            "inventory": {
+                "hotbar1": {
+                    "id": "minecraft:tipped_arrow", 
+                    "count": 2, 
+                    "potion_contents": "{potion: \"minecraft:poison\"}"
+                }
+            }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [0.5, 1, 0.5], "rot": [0, -90] }, 
+        {"at": 2, "do": "interact"}, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "slot": "hotbar1", "is": {"id": "minecraft:tipped_arrow", "count": 2}                  }, 
+                {                    "is": "minecraft:arrow"                           , "exists": false }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
