@@ -1,0 +1,60 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "tipped_arrow_dispenser_stack_loses_one", 
+    "description": "A powered upward-facing dispenser holding a stack of 3 poison tipped arrows shoots one (ProjectileDispenseBehavior shrinks the stack by 1) and keeps 2 with their poison contents, while one arrow entity spawns.", 
+    "tags": ["item", "tipped_arrow", "dispenser", "projectile", "redstone"], 
+    "minecraftIds": ["minecraft:tipped_arrow", "minecraft:dispenser", "minecraft:redstone_block", "minecraft:arrow"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [3, 40, 0] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [3, 0, 0] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [3.5, 1, 0.5] }, 
+        {
+            "at": 1, 
+            "do": "place", 
+            "pos": [0, 1, 0], 
+            "block": {
+                "id": "minecraft:dispenser", 
+                "facing": "up", 
+                "nbt": {
+                    "Items": "[{Slot: 0b, count: 3, id: \"minecraft:tipped_arrow\", components: {\"minecraft:potion_contents\": {potion: \"minecraft:poison\"}}}]"
+                }
+            }
+        }, 
+        { "at": 2, "do": "place", "pos": [1, 1, 0], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 6, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 1, 0], 
+                    "is": {
+                        "id": "minecraft:dispenser", 
+                        "nbt": {
+                            "Items": "[{components: {\"minecraft:potion_contents\": {potion: \"minecraft:poison\"}}, count: 2, Slot: 0b, id: \"minecraft:tipped_arrow\"}]"
+                        }
+                    }
+                }, 
+                {
+                    "is": "minecraft:arrow", 
+                    "exists": true, 
+                    "count": 1, 
+                    "pickup": "1b", 
+                    "item": "{components: {\"minecraft:potion_contents\": {potion: \"minecraft:poison\"}}, count: 1, id: \"minecraft:tipped_arrow\"}"
+                }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
