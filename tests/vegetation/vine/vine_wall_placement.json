@@ -1,0 +1,55 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "vine_wall_placement", 
+    "description": "A vine item clicked onto the side of a stone wall places a vine with only the face toward that wall set, and one item is used.", 
+    "tags": ["vegetation", "vine", "placement", "player"], 
+    "minecraftIds": ["minecraft:vine", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [3, 4, 1] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:vine", "count": 2} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [3, 4, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 4, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [1, 3, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        { "at": 5, "do": "tp", "entity_alias": "player", "pos": [0.5, 1, 0.5], "rot": [-90, 0] }, 
+        {"at": 5, "do": "interact"}, 
+        {
+            "at": 6, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [1, 2, 0], 
+                    "is": {
+                        "id": "minecraft:vine", 
+                        "east": true, 
+                        "north": false, 
+                        "south": false, 
+                        "west": false, 
+                        "up": false
+                    }
+                }, 
+                { "slot": "hotbar1", "is": {"id": "minecraft:vine", "count": 1} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
