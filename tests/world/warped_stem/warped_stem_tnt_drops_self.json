@@ -1,0 +1,49 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "warped_stem_tnt_drops_self", 
+    "description": "A warped stem destroyed by a TNT explosion drops exactly one warped stem item (loot table dropSelf); the obsidian floor survives and the player stands on a distant stone platform.", 
+    "tags": ["warped_stem", "pillar", "drops", "tnt", "loot"], 
+    "minecraftIds": ["minecraft:warped_stem", "minecraft:tnt", "minecraft:obsidian", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "isolate": true, 
+        "cleanup": {
+            "region": [ [0, 0, 0], [2, 2, 12] ]
+        }, 
+        "player": {"game_mode": "Creative"}, 
+        "world": { "gamerules": {"minecraft:tnt_explodes": true} }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 0,  0], "block": {"id": "minecraft:obsidian"                } }, 
+                { "pos": [1, 0,  0], "block": {"id": "minecraft:obsidian"                } }, 
+                { "pos": [0, 1,  0], "block": {"id": "minecraft:warped_stem", "axis": "y"} }, 
+                { "pos": [0, 0, 12], "block": {"id": "minecraft:stone"                   } }  
+            ]
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [0.5, 1, 12.5], "rot": [0, 90] }, 
+        {
+            "at": 2, 
+            "do": "summon", 
+            "entity_alias": "tnt", 
+            "entity_type": "minecraft:tnt", 
+            "pos": [1.5, 1, 0.5], 
+            "nbt": {"fuse": "1s"}
+        }, 
+        {
+            "at": 30, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:air"} }                     , 
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:obsidian"} }                , 
+                {"is": "minecraft:item", "count": 1, "Item.id": "minecraft:warped_stem"}  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
