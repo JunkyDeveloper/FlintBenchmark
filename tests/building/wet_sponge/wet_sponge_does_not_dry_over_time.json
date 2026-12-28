@@ -1,0 +1,42 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "wet_sponge_does_not_dry_over_time", 
+    "description": "A wet sponge in the Overworld is still a wet sponge 60 ticks after placement: WetSpongeBlock has no tick or random tick behaviour that dries it.", 
+    "tags": ["block", "wet_sponge", "ticking"], 
+    "minecraftIds": ["minecraft:wet_sponge", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [2, 1, 0] ]
+        }, 
+        "player": {"game_mode": "Creative"}
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [1, 0, 0], [2, 0, 0] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "tp", "entity_alias": "player", "pos": [2.5, 1, 0.5], "rot": [0, 0] }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:wet_sponge"} }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:wet_sponge"} }
+            ]
+        }, 
+        {
+            "at": 60, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:wet_sponge"} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
