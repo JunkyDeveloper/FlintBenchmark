@@ -1,0 +1,39 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "tripwire_needs_no_support", 
+    "description": "A tripwire has no survival check: placed over air it stays, and it also stays when the block it was resting on is removed.", 
+    "tags": ["redstone", "tripwire", "support"], 
+    "minecraftIds": ["minecraft:tripwire", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [3, 2, 0] ]
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:tripwire"} }, 
+        { "at": 0, "do": "place", "pos": [2, 0, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 1, "do": "place", "pos": [2, 1, 0], "block": {"id": "minecraft:tripwire"} }, 
+        {
+            "at": 3, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:tripwire"} }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:tripwire"} }  
+            ]
+        }, 
+        { "at": 4, "do": "remove", "pos": [2, 0, 0] }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:tripwire"} }, 
+                { "pos": [2, 0, 0], "is": {"id": "minecraft:air"     } }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:tripwire"} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

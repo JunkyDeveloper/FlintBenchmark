@@ -1,0 +1,52 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "tripwire_explosion_drops_string", 
+    "description": "A tripwire destroyed by a nearby TNT explosion is removed and, through its loot table (survives_explosion), drops exactly one string.", 
+    "tags": ["redstone", "tripwire", "explosion", "drops", "loot-table"], 
+    "minecraftIds": ["minecraft:tripwire", "minecraft:tnt", "minecraft:obsidian", "minecraft:string"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [4, 3, 1] ]
+        }, 
+        "player": {"game_mode": "Creative"}, 
+        "isolate": true
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [4, 0, 1] ], 
+            "with": {"id": "minecraft:obsidian"}
+        }, 
+        { "at": 0, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:tripwire"} }, 
+        { "at": 0, "do": "tp", "entity_alias": "player", "pos": [12.5, 5, 12.5], "rot": [0, 0] }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:tripwire"} }
+            ]
+        }, 
+        {
+            "at": 3, 
+            "do": "summon", 
+            "entity_alias": "bomb", 
+            "entity_type": "minecraft:tnt", 
+            "pos": [2.5, 1, 0.5], 
+            "fuse": "1s"
+        }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:air"}                                                 }, 
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:obsidian"}                                            }, 
+                {                   "is": "minecraft:item"            , "count": 1, "Item.id": "minecraft:string" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

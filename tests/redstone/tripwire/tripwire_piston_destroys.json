@@ -1,0 +1,50 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "tripwire_piston_destroys", 
+    "description": "An extending piston destroys a tripwire in front of it instead of pushing it, and the wire drops one string.", 
+    "tags": ["redstone", "tripwire", "piston", "push-reaction", "drops"], 
+    "minecraftIds": ["minecraft:tripwire", "minecraft:piston", "minecraft:redstone_block", "minecraft:string"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-2, 0, -1], [9, 4, 2] ]
+        }, 
+        "player": {"game_mode": "Survival"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-2, 0, -1], [2, 0, 2] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "place", 
+            "pos": [-1, 1, 0], 
+            "block": {"id": "minecraft:piston", "facing": "east", "extended": false}
+        }, 
+        { "at": 0, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:tripwire"} }, 
+        { "at": 0, "do": "tp", "entity_alias": "player", "pos": [8.5, 5, 8.5], "rot": [0, 0] }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:tripwire"} }
+            ]
+        }, 
+        { "at": 3, "do": "place", "pos": [-1, 1, 1], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 9, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [-1, 1, 0], "is": {"id": "minecraft:piston", "extended": true, "facing": "east"} }, 
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:piston_head", "facing": "east"} }              , 
+                {"is": "minecraft:item", "count": 1, "Item.id": "minecraft:string"}                          
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

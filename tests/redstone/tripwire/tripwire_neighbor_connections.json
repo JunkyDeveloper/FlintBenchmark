@@ -1,0 +1,58 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "tripwire_neighbor_connections", 
+    "description": "Placing a tripwire next to an existing tripwire connects both on the shared side, and removing it clears the connection on the remaining wire again.", 
+    "tags": ["redstone", "tripwire", "connection", "placement", "player"], 
+    "minecraftIds": ["minecraft:tripwire", "minecraft:string"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [2, 3, 1] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:string", "count": 1} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [1, 0, 0] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:tripwire"} }, 
+        { "at": 2, "do": "tp", "entity_alias": "player", "pos": [1.5, 3, 0.5], "rot": [0, 90] }, 
+        {"at": 3, "do": "interact", "item": "minecraft:string"}, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 1, 0], 
+                    "is": {"id": "minecraft:tripwire", "east": true, "west": false, "north": false, "south": false}
+                }, 
+                {
+                    "pos": [1, 1, 0], 
+                    "is": {"id": "minecraft:tripwire", "west": true, "east": false, "north": false, "south": false}
+                }
+            ]
+        }, 
+        { "at": 6, "do": "remove", "pos": [1, 1, 0] }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [0, 1, 0], 
+                    "is": {"id": "minecraft:tripwire", "east": false, "west": false, "north": false, "south": false}
+                }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:air"} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
