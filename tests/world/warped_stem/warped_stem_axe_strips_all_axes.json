@@ -1,0 +1,48 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "warped_stem_axe_strips_all_axes", 
+    "description": "Using an axe on warped stems with axis x, y and z turns each into a stripped warped stem with the same axis and the axe is kept (BlockTransformers maps WARPED_STEM to STRIPPED_WARPED_STEM and copies properties).", 
+    "tags": ["warped_stem", "pillar", "axe", "strip", "block-state", "player"], 
+    "minecraftIds": ["minecraft:warped_stem", "minecraft:stripped_warped_stem", "minecraft:iron_axe"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [4, 0, 0] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:iron_axe", "count": 1} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 0, 0], "block": {"id": "minecraft:warped_stem", "axis": "x"} }, 
+                { "pos": [2, 0, 0], "block": {"id": "minecraft:warped_stem", "axis": "y"} }, 
+                { "pos": [4, 0, 0], "block": {"id": "minecraft:warped_stem", "axis": "z"} }  
+            ]
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [0.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 1, "do": "interact"}, 
+        { "at": 2, "do": "tp", "entity_alias": "player", "pos": [2.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 2, "do": "interact"}, 
+        { "at": 3, "do": "tp", "entity_alias": "player", "pos": [4.5, 2, 0.5], "rot": [0, 90] }, 
+        {"at": 3, "do": "interact"}, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:stripped_warped_stem", "axis": "x"}                    }, 
+                { "pos": [2, 0, 0], "is": {"id": "minecraft:stripped_warped_stem", "axis": "y"}                    }, 
+                { "pos": [4, 0, 0], "is": {"id": "minecraft:stripped_warped_stem", "axis": "z"}                    }, 
+                {                   "is": {"id": "minecraft:iron_axe"                         }, "slot": "hotbar1" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
