@@ -1,0 +1,62 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "torchflower_crop_washed_away_by_water", 
+    "description": "Flowing water that reaches a torchflower crop in a walled corridor washes it away and the crop drops one torchflower seeds item.", 
+    "tags": ["vegetation", "crop", "torchflower_crop", "fluid", "drops"], 
+    "minecraftIds": [
+        "minecraft:farmland"         , "minecraft:torchflower_crop" , "minecraft:water"            , 
+        "minecraft:item"             , "minecraft:torchflower_seeds"
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [4, 3, 1] ]
+        }, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 0
+            }
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [4, 3, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 4, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [3, 1, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        { "at": 4, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:farmland"} }, 
+        { "at": 4, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:torchflower_crop", "age": 1} }, 
+        { "at": 5, "do": "tp", "entity_alias": "player", "pos": [0.5, 12, 0.5] }, 
+        {
+            "at": 6, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:torchflower_crop", "age": 1}                  }, 
+                {                   "is": "minecraft:item"                              , "exists": false }  
+            ]
+        }, 
+        { "at": 7, "do": "place", "pos": [3, 1, 0], "block": {"id": "minecraft:water"} }, 
+        {
+            "at": 40, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:water"} }                             , 
+                {"is": "minecraft:item", "exists": true, "count": 1}                              , 
+                {"is": "minecraft:item", "exists": true, "Item.id": "minecraft:torchflower_seeds"}  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
