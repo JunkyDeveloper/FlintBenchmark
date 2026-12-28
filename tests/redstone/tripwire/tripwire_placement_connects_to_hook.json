@@ -1,0 +1,61 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "tripwire_placement_connects_to_hook", 
+    "description": "A tripwire placed by a player connects towards a tripwire hook that faces it, but not towards a hook facing sideways.", 
+    "tags": ["redstone", "tripwire", "tripwire-hook", "placement", "connection", "player"], 
+    "minecraftIds": ["minecraft:tripwire", "minecraft:tripwire_hook", "minecraft:string"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [2, 3, 5] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:string", "count": 2} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [ 1, 0, 0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [-1, 1, 0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [ 1, 0, 4], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [ 0, 1, 5], "block": {"id": "minecraft:stone"} }  
+            ]
+        }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:tripwire_hook", "facing": "east"} }, 
+        { "at": 1, "do": "place", "pos": [0, 1, 4], "block": {"id": "minecraft:tripwire_hook", "facing": "north"} }, 
+        { "at": 2, "do": "tp", "entity_alias": "player", "pos": [1.5, 3, 0.5], "rot": [0, 90] }, 
+        {"at": 3, "do": "interact", "item": "minecraft:string"}, 
+        { "at": 4, "do": "tp", "entity_alias": "player", "pos": [1.5, 3, 4.5], "rot": [0, 90] }, 
+        {"at": 5, "do": "interact", "item": "minecraft:string"}, 
+        {
+            "at": 7, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [1, 1, 0], 
+                    "is": {"id": "minecraft:tripwire", "west": true, "east": false, "north": false, "south": false}
+                }, 
+                {
+                    "pos": [1, 1, 4], 
+                    "is": {"id": "minecraft:tripwire", "west": false, "east": false, "north": false, "south": false}
+                }, 
+                {
+                    "pos": [0, 1, 0], 
+                    "is": {"id": "minecraft:tripwire_hook", "facing": "east", "attached": false, "powered": false}
+                }, 
+                {
+                    "pos": [0, 1, 4], 
+                    "is": {"id": "minecraft:tripwire_hook", "facing": "north", "attached": false, "powered": false}
+                }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

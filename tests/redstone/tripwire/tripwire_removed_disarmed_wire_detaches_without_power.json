@@ -1,0 +1,68 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "tripwire_removed_disarmed_wire_detaches_without_power", 
+    "description": "Removing a disarmed wire from an attached line detaches the hooks and the remaining wires at once without powering the hooks or the lamp behind one of them.", 
+    "tags": ["redstone", "tripwire", "tripwire-hook", "disarmed", "removal"], 
+    "minecraftIds": ["minecraft:tripwire", "minecraft:tripwire_hook", "minecraft:redstone_lamp", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [5, 3, 1] ]
+        }, 
+        "player": {"game_mode": "Creative"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [-1, 1, 0], "block": {"id": "minecraft:redstone_lamp"                  } }, 
+                { "pos": [ 5, 1, 0], "block": {"id": "minecraft:stone"                          } }, 
+                { "pos": [ 0, 1, 0], "block": {"id": "minecraft:tripwire_hook", "facing": "east"} }, 
+                { "pos": [ 4, 1, 0], "block": {"id": "minecraft:tripwire_hook", "facing": "west"} }  
+            ]
+        }, 
+        { "at": 1, "do": "place", "pos": [2, 1, 0], "block": {"id": "minecraft:tripwire", "disarmed": true} }, 
+        {
+            "at": 2, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:tripwire"} }, 
+                { "pos": [3, 1, 0], "block": {"id": "minecraft:tripwire"} }  
+            ]
+        }, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:tripwire_hook", "attached": true, "powered": false} }, 
+                { "pos": [4, 1, 0], "is": {"id": "minecraft:tripwire_hook", "attached": true, "powered": false} }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:tripwire"     , "attached": true                  } }  
+            ]
+        }, 
+        { "at": 5, "do": "remove", "pos": [2, 1, 0] }, 
+        {
+            "at": 7, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0] , "is": {"id": "minecraft:tripwire_hook", "attached": false, "powered": false} }, 
+                { "pos": [4, 1, 0] , "is": {"id": "minecraft:tripwire_hook", "attached": false, "powered": false} }, 
+                { "pos": [1, 1, 0] , "is": {"id": "minecraft:tripwire", "attached": false, "powered": false}      }, 
+                { "pos": [3, 1, 0] , "is": {"id": "minecraft:tripwire", "attached": false, "powered": false}      }, 
+                { "pos": [-1, 1, 0], "is": {"id": "minecraft:redstone_lamp", "lit": false}                        }  
+            ]
+        }, 
+        {
+            "at": 25, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0] , "is": {"id": "minecraft:tripwire_hook", "attached": false, "powered": false} }, 
+                { "pos": [4, 1, 0] , "is": {"id": "minecraft:tripwire_hook", "attached": false, "powered": false} }, 
+                { "pos": [-1, 1, 0], "is": {"id": "minecraft:redstone_lamp", "lit": false}                        }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
