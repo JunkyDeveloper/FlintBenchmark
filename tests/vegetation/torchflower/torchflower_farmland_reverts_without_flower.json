@@ -1,0 +1,71 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "torchflower_farmland_reverts_without_flower", 
+    "description": "Dry farmland under a torchflower stays farmland, and after the torchflower is removed the same farmland turns to dirt on a later random tick.", 
+    "tags": ["vegetation", "torchflower", "farmland", "random-tick"], 
+    "minecraftIds": ["minecraft:torchflower", "minecraft:farmland", "minecraft:dirt"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [1, 4, 1] ]
+        }, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 4096
+            }
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [1, 4, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 1, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [0, 4, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [1.5, 1, 0.5] }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 0, 0], "block": {"id": "minecraft:farmland"   , "moisture": 0} }, 
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:torchflower"               } }  
+            ]
+        }, 
+        {
+            "at": 12, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:farmland"   } }, 
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:torchflower"} }  
+            ]
+        }, 
+        { "at": 13, "do": "remove", "pos": [0, 1, 0] }, 
+        {
+            "at": [18], 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:air"} }
+            ]
+        }, 
+        {
+            "at": 30, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 0, 0], "is": {"id": "minecraft:dirt"} }, 
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:air" } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
