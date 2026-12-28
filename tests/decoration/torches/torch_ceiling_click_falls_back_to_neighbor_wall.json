@@ -1,0 +1,45 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "torch_ceiling_click_falls_back_to_neighbor_wall", 
+    "description": "Using a torch on the underside of a block places nothing when the target cell has no support, but places a wall torch against a sturdy block beside the target cell when there is one, and only that item is consumed.", 
+    "tags": ["decoration", "torch", "wall-torch", "placement", "player"], 
+    "minecraftIds": ["minecraft:torch", "minecraft:wall_torch", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [8, 3, 1] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:torch", "count": 2} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 3, 0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [5, 3, 0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [6, 2, 0], "block": {"id": "minecraft:stone"} }  
+            ]
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [0.5, 0, 0.5], "rot": [0, -90] }, 
+        {"at": 1, "do": "interact"}, 
+        { "at": 2, "do": "tp", "entity_alias": "player", "pos": [5.5, 0, 0.5], "rot": [0, -90] }, 
+        {"at": 2, "do": "interact"}, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:air"}                                             }, 
+                { "pos": [5, 2, 0], "is": {"id": "minecraft:wall_torch", "facing": "west"}                    }, 
+                {                   "is": {"id": "minecraft:torch", "count": 1}           , "slot": "hotbar1" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

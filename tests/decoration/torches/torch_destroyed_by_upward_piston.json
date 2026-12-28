@@ -1,0 +1,50 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "torch_destroyed_by_upward_piston", 
+    "description": "A torch standing on top of an unextended piston is destroyed and dropped as one torch item when the piston extends upward into its cell, instead of being pushed.", 
+    "tags": ["decoration", "torch", "piston", "push-reaction", "drops", "redstone"], 
+    "minecraftIds": ["minecraft:torch", "minecraft:piston", "minecraft:redstone_block"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, -1], [9, 4, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place", 
+            "pos": [2, 1, 0], 
+            "block": {"id": "minecraft:piston", "facing": "up", "extended": "false"}
+        }, 
+        { "at": 1, "do": "place", "pos": [2, 2, 0], "block": {"id": "minecraft:torch"} }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [8.5, 2, 0.5] }, 
+        {
+            "at": 3, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 2, 0], "is": {"id": "minecraft:torch"} }
+            ]
+        }, 
+        { "at": 4, "do": "place", "pos": [3, 1, 0], "block": {"id": "minecraft:redstone_block"} }, 
+        {
+            "at": 12, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:piston", "facing": "up", "extended": "true"} }, 
+                { "pos": [2, 2, 0], "is": {"id": "minecraft:piston_head", "facing": "up", "type": "normal"} }, 
+                {
+                    "is": "minecraft:item", 
+                    "exists": true, 
+                    "count": 1, 
+                    "pos": [2.5, 2.5, 0.5], 
+                    "position_tolerance": 2, 
+                    "Item.id": "minecraft:torch"
+                }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
