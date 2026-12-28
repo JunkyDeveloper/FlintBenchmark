@@ -1,0 +1,62 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "torch_destroyed_by_lava_no_drop", 
+    "description": "Lava flowing along a stone channel onto a standing torch replaces it with lava and, unlike water, drops no torch item, because lava only fizzes before replacing the block.", 
+    "tags": ["decoration", "torch", "fluid", "drops"], 
+    "minecraftIds": ["minecraft:torch", "minecraft:lava", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, -1], [9, 3, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [6, 1, -1], [9, 1, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [6, 2, -1], [9, 2, -1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [6, 2, 1], [9, 2, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [6, 2, 0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [9, 2, 0], "block": {"id": "minecraft:stone"} }  
+            ]
+        }, 
+        { "at": 1, "do": "place", "pos": [8, 2, 0], "block": {"id": "minecraft:torch"} }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [1.5, 2, 0.5] }, 
+        {
+            "at": 3, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [8, 2, 0], "is": {"id": "minecraft:torch"} }
+            ]
+        }, 
+        { "at": 4, "do": "place", "pos": [7, 2, 0], "block": {"id": "minecraft:lava", "level": "0"} }, 
+        {
+            "at": 45, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [8, 2, 0], "is": {"id": "minecraft:lava"}                  }, 
+                {                   "is": "minecraft:item"        , "exists": false }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

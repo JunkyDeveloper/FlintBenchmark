@@ -1,0 +1,55 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "torch_floor_support_replaced_by_slab_drops_item", 
+    "description": "Replacing the stone under a standing torch with a bottom slab breaks the torch and drops one torch item, while replacing the stone under another torch with glass, which still supports its center, leaves it standing.", 
+    "tags": ["decoration", "torch", "support", "drops"], 
+    "minecraftIds": ["minecraft:torch", "minecraft:stone", "minecraft:stone_slab", "minecraft:glass"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, -1], [9, 3, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [2, 1, 0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [4, 1, 0], "block": {"id": "minecraft:stone"} }  
+            ]
+        }, 
+        { "at": 1, "do": "place", "pos": [2, 2, 0], "block": {"id": "minecraft:torch"} }, 
+        { "at": 1, "do": "place", "pos": [4, 2, 0], "block": {"id": "minecraft:torch"} }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [8.5, 2, 0.5] }, 
+        {
+            "at": 3, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 2, 0], "is": {"id": "minecraft:torch"} }, 
+                { "pos": [4, 2, 0], "is": {"id": "minecraft:torch"} }  
+            ]
+        }, 
+        { "at": 4, "do": "place", "pos": [2, 1, 0], "block": {"id": "minecraft:stone_slab", "type": "bottom"} }, 
+        { "at": 4, "do": "place", "pos": [4, 1, 0], "block": {"id": "minecraft:glass"} }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 2, 0], "is": {"id": "minecraft:air"} }, 
+                { "pos": [4, 2, 0], "is": {"id": "minecraft:torch"} }, 
+                {
+                    "is": "minecraft:item", 
+                    "exists": true, 
+                    "count": 1, 
+                    "pos": [2.5, 2.2, 0.5], 
+                    "position_tolerance": 1.5, 
+                    "Item.id": "minecraft:torch"
+                }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

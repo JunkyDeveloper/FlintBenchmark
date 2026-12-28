@@ -1,0 +1,75 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "torch_survives_support_swap_and_side_changes", 
+    "description": "A standing torch stays when stone is placed and removed on its sides and above it, and when the block under it is swapped for glass and then for planks, because only a loss of center support below removes it.", 
+    "tags": ["decoration", "torch", "support", "neighbor-update"], 
+    "minecraftIds": ["minecraft:torch", "minecraft:stone", "minecraft:glass", "minecraft:oak_planks"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, -1], [4, 4, 1] ]
+        }
+    }, 
+    "timeline": [
+        { "at": 0, "do": "place", "pos": [2, 1, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 1, "do": "place", "pos": [2, 2, 0], "block": {"id": "minecraft:torch"} }, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 2, 0], "is": {"id": "minecraft:torch"} }
+            ]
+        }, 
+        {
+            "at": 3, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [1, 2,  0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [3, 2,  0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [2, 2, -1], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [2, 2,  1], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [2, 3,  0], "block": {"id": "minecraft:stone"} }  
+            ]
+        }, 
+        {
+            "at": 4, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 2, 0], "is": {"id": "minecraft:torch"} }
+            ]
+        }, 
+        { "at": 5, "do": "remove", "pos": [1, 2, 0] }, 
+        { "at": 5, "do": "remove", "pos": [3, 2, 0] }, 
+        { "at": 5, "do": "remove", "pos": [2, 2, -1] }, 
+        { "at": 5, "do": "remove", "pos": [2, 2, 1] }, 
+        { "at": 5, "do": "remove", "pos": [2, 3, 0] }, 
+        {
+            "at": 6, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 2, 0], "is": {"id": "minecraft:torch"} }
+            ]
+        }, 
+        { "at": 7, "do": "place", "pos": [2, 1, 0], "block": {"id": "minecraft:glass"} }, 
+        {
+            "at": 8, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 2, 0], "is": {"id": "minecraft:torch"} }
+            ]
+        }, 
+        { "at": 9, "do": "place", "pos": [2, 1, 0], "block": {"id": "minecraft:oak_planks"} }, 
+        {
+            "at": 11, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:oak_planks"}                  }, 
+                { "pos": [2, 2, 0], "is": {"id": "minecraft:torch"}                       }, 
+                {                   "is": "minecraft:item"              , "exists": false }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

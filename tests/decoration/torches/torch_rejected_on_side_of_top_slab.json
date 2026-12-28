@@ -1,0 +1,51 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "torch_rejected_on_side_of_top_slab", 
+    "description": "Using a torch on the side of a top slab with nothing under the target cell places nothing and keeps the item, because a slab's side face is only half height and not sturdy, while the same click on stone places a wall torch.", 
+    "tags": ["decoration", "torch", "wall-torch", "support", "placement", "player"], 
+    "minecraftIds": ["minecraft:torch", "minecraft:wall_torch", "minecraft:stone_slab", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [9, 3, 1] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:torch", "count": 2} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:stone_slab", "type": "top"} }, 
+                { "pos": [8, 1, 0], "block": {"id": "minecraft:stone"                    } }  
+            ]
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [3.5, 0, 0.5], "rot": [90, 0] }, 
+        {"at": 1, "do": "interact"}, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:air"              }                    }, 
+                {                   "is": {"id": "minecraft:torch", "count": 2}, "slot": "hotbar1" }  
+            ]
+        }, 
+        { "at": 3, "do": "tp", "entity_alias": "player", "pos": [4.5, 0, 0.5], "rot": [-90, 0] }, 
+        {"at": 3, "do": "interact"}, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [7, 1, 0], "is": {"id": "minecraft:wall_torch", "facing": "west"}                    }, 
+                {                   "is": {"id": "minecraft:torch", "count": 1}           , "slot": "hotbar1" }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
