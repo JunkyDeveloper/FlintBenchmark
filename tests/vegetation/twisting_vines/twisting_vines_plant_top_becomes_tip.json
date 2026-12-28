@@ -1,0 +1,95 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "twisting_vines_plant_top_becomes_tip", 
+    "description": "Removing the tip above a twisting vines stack turns the top plant into a tip with some age from 0 to 24.", 
+    "tags": ["vegetation", "twisting-vines", "twisting-vines-plant", "neighbor-update", "growth"], 
+    "minecraftIds": ["minecraft:twisting_vines_plant", "minecraft:twisting_vines", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [5, 6, 3] ]
+        }, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 0
+            }
+        }, 
+        "player": {"game_mode": "Survival"}
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [5, 6, 3] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 4, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [4, 5, 3] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 4, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 3, 0], "block": {"id": "minecraft:twisting_vines"      , "age": 4} }, 
+                { "pos": [0, 2, 0], "block": {"id": "minecraft:twisting_vines_plant"          } }, 
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:twisting_vines_plant"          } }  
+            ]
+        }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:twisting_vines_plant"          } }, 
+                { "pos": [0, 3, 0], "is": {"id": "minecraft:twisting_vines"      , "age": 4} }  
+            ]
+        }, 
+        { "at": 5, "do": "remove", "pos": [0, 3, 0] }, 
+        {
+            "at": 6, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:twisting_vines_plant"} }, 
+                {
+                    "pos": [0, 2, 0], 
+                    "is": [
+                        {"id": "minecraft:twisting_vines", "age":  0}, 
+                        {"id": "minecraft:twisting_vines", "age":  1}, 
+                        {"id": "minecraft:twisting_vines", "age":  2}, 
+                        {"id": "minecraft:twisting_vines", "age":  3}, 
+                        {"id": "minecraft:twisting_vines", "age":  4}, 
+                        {"id": "minecraft:twisting_vines", "age":  5}, 
+                        {"id": "minecraft:twisting_vines", "age":  6}, 
+                        {"id": "minecraft:twisting_vines", "age":  7}, 
+                        {"id": "minecraft:twisting_vines", "age":  8}, 
+                        {"id": "minecraft:twisting_vines", "age":  9}, 
+                        {"id": "minecraft:twisting_vines", "age": 10}, 
+                        {"id": "minecraft:twisting_vines", "age": 11}, 
+                        {"id": "minecraft:twisting_vines", "age": 12}, 
+                        {"id": "minecraft:twisting_vines", "age": 13}, 
+                        {"id": "minecraft:twisting_vines", "age": 14}, 
+                        {"id": "minecraft:twisting_vines", "age": 15}, 
+                        {"id": "minecraft:twisting_vines", "age": 16}, 
+                        {"id": "minecraft:twisting_vines", "age": 17}, 
+                        {"id": "minecraft:twisting_vines", "age": 18}, 
+                        {"id": "minecraft:twisting_vines", "age": 19}, 
+                        {"id": "minecraft:twisting_vines", "age": 20}, 
+                        {"id": "minecraft:twisting_vines", "age": 21}, 
+                        {"id": "minecraft:twisting_vines", "age": 22}, 
+                        {"id": "minecraft:twisting_vines", "age": 23}, 
+                        {"id": "minecraft:twisting_vines", "age": 24}  
+                    ]
+                }, 
+                { "pos": [0, 3, 0], "is": {"id": "minecraft:air"} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
