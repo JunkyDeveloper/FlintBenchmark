@@ -1,0 +1,64 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "water_over_soul_sand_becomes_bubble_column", 
+    "description": "A water source above soul sand is still water at tick 10 and becomes a bubble column that pushes up (drag=false) about 20 ticks after placement.", 
+    "tags": ["fluid", "water", "bubble_column"], 
+    "minecraftIds": ["minecraft:water", "minecraft:soul_sand", "minecraft:bubble_column", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [4, 5, 4] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [4, 0, 4] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [4, 2, 0] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 1, 4], [4, 2, 4] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [0, 2, 4] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [4, 1, 0], [4, 2, 4] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "place", "pos": [2, 1, 2], "block": {"id": "minecraft:soul_sand"} }, 
+        { "at": 1, "do": "place", "pos": [2, 2, 2], "block": {"id": "minecraft:water", "level": 0} }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 2, 2], "is": {"id": "minecraft:water"} }
+            ]
+        }, 
+        {
+            "at": 25, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [2, 2, 2], "is": {"id": "minecraft:bubble_column", "drag": "false"} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

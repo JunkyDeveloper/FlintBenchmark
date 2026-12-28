@@ -1,0 +1,58 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "water_turns_flowing_lava_to_cobblestone", 
+    "description": "Flowing (non-source) lava that has a water source placed next to it turns into cobblestone instead of obsidian.", 
+    "tags": ["fluid", "water", "lava", "cobblestone"], 
+    "minecraftIds": ["minecraft:water", "minecraft:lava", "minecraft:cobblestone", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [0, 0, 0], [6, 5, 4] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 0, 0], [6, 0, 4] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [6, 2, 0] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 1, 4], [6, 2, 4] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [0, 2, 4] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [6, 1, 0], [6, 2, 4] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 1, "do": "place", "pos": [3, 1, 2], "block": {"id": "minecraft:lava", "level": "1"} }, 
+        { "at": 3, "do": "place", "pos": [2, 1, 2], "block": {"id": "minecraft:water", "level": 0} }, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [3, 1, 2], "is": {"id": "minecraft:cobblestone"              } }, 
+                { "pos": [2, 1, 2], "is": {"id": "minecraft:water"      , "level": "0"} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
