@@ -1,0 +1,37 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "water_bucket_adventure_places_nothing", 
+    "description": "An adventure-mode player cannot place water: the target stays air and the water bucket stays in the slot.", 
+    "tags": ["item", "water_bucket", "water", "player", "adventure"], 
+    "minecraftIds": ["minecraft:water_bucket", "minecraft:water"], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [1, 3, 3] ]
+        }, 
+        "player": {
+            "game_mode": "Adventure", 
+            "inventory": { "hotbar1": {"id": "minecraft:water_bucket", "count": 1} }
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [1, 0, 3] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 0, "do": "place", "pos": [0, 2, 2], "block": {"id": "minecraft:stone"} }, 
+        { "at": 0, "do": "tp", "entity_alias": "player", "pos": [0.5, 1, 0.5], "rot": [0, 0] }, 
+        {"at": 1, "do": "interact", "item": "minecraft:water_bucket"}, 
+        {
+            "at": 2, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 2, 1], "is": {"id": "minecraft:air"                     }                    }, 
+                {                   "is": {"id": "minecraft:water_bucket", "count": 1}, "slot": "hotbar1" }  
+            ]
+        }
+    ]
+}
+
