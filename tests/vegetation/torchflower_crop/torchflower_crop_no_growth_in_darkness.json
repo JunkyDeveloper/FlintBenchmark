@@ -1,0 +1,73 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "torchflower_crop_no_growth_in_darkness", 
+    "description": "At the default random tick speed, torchflower crops in a fully enclosed dark space (with farmland out of water range) never grow, while a lit control crop in the same chunk section does grow to a torchflower block.", 
+    "tags": ["vegetation", "crop", "torchflower_crop", "growth", "light", "random-tick"], 
+    "minecraftIds": [
+        "minecraft:farmland"        , "minecraft:water"           , "minecraft:torchflower_crop", 
+        "minecraft:torchflower"     , "minecraft:stone"           
+    ], 
+    "dependencies": [], 
+    "setup": {
+        "player": {"game_mode": "Creative"}, 
+        "cleanup": {
+            "region": [ [-1, 0, -1], [8, 4, 1] ]
+        }, 
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 3
+            }
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [8, 4, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 4, 
+            "do": "fill", 
+            "region": [ [-1, 1, -1], [1, 4, 1] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        {
+            "at": 4, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [1, 0, 1] ], 
+            "with": {"id": "minecraft:farmland", "moisture": 7}
+        }, 
+        { "at": 4, "do": "place", "pos": [2, 0, 0], "block": {"id": "minecraft:water"} }, 
+        { "at": 4, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:torchflower_crop", "age": 0} }, 
+        {
+            "at": 4, 
+            "do": "fill", 
+            "region": [ [7, 1, 0], [7, 3, 0] ], 
+            "with": {"id": "minecraft:air"}
+        }, 
+        { "at": 4, "do": "place", "pos": [7, 0, 0], "block": {"id": "minecraft:farmland"} }, 
+        { "at": 4, "do": "place", "pos": [7, 1, 0], "block": {"id": "minecraft:torchflower_crop", "age": 0} }, 
+        {
+            "at": [10000, 20000, 30000, 40000, 50000, 60000, 70000, 80000, 90000], 
+            "do": "assert", 
+            "checks": [
+                { "pos": [7, 1, 0], "is": {"id": "minecraft:torchflower_crop", "age": 0} }
+            ]
+        }, 
+        {
+            "at": 100000, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [7, 1, 0], "is": {"id": "minecraft:torchflower_crop", "age": 0} }, 
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:torchflower"               } }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
