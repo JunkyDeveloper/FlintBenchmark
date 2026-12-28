@@ -1,0 +1,63 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "wet_sponge_does_not_absorb_water", 
+    "description": "A wet sponge placed next to a water source does not absorb it: WetSpongeBlock has none of SpongeBlock's absorption code, so both stay.", 
+    "tags": ["block", "wet_sponge", "water", "fluid"], 
+    "minecraftIds": ["minecraft:wet_sponge", "minecraft:water", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [2, 1, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, -1], [2, 0, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 1, -1], [2, 1, -1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 1, 1], [2, 1, 1] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 1, 0], [-1, 1, 0] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [2, 1, 0], [2, 1, 0] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        { "at": 1, "do": "place", "pos": [1, 1, 0], "block": {"id": "minecraft:water", "level": 0} }, 
+        {
+            "at": 3, 
+            "do": "fill", 
+            "region": [ [0, 1, 0], [0, 1, 0] ], 
+            "with": {"id": "minecraft:wet_sponge"}
+        }, 
+        {
+            "at": 10, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:wet_sponge"            } }, 
+                { "pos": [1, 1, 0], "is": {"id": "minecraft:water"     , "level": 0} }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
