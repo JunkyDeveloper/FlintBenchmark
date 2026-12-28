@@ -1,0 +1,81 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "tripwire_hook_no_attach_invalid_line", 
+    "description": "A hook does not attach when the far hook does not face it, when a non-string block interrupts the line, or when the last string placed is disarmed.", 
+    "tags": ["redstone", "tripwire-hook", "tripwire", "block-state"], 
+    "minecraftIds": ["minecraft:tripwire_hook", "minecraft:tripwire"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, 0], [5, 2, 7] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "fill", 
+            "region": [ [-1, 0, 0], [5, 0, 7] ], 
+            "with": {"id": "minecraft:stone"}
+        }, 
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [-1, 1, 0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [ 4, 1, 1], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [-1, 1, 3], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [ 5, 1, 3], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [-1, 1, 6], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [ 5, 1, 6], "block": {"id": "minecraft:stone"} }  
+            ]
+        }, 
+        {
+            "at": 1, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:tripwire_hook", "facing": "east" } }, 
+                { "pos": [4, 1, 0], "block": {"id": "minecraft:tripwire_hook", "facing": "north"} }, 
+                { "pos": [0, 1, 3], "block": {"id": "minecraft:tripwire_hook", "facing": "east" } }, 
+                { "pos": [4, 1, 3], "block": {"id": "minecraft:tripwire_hook", "facing": "west" } }, 
+                { "pos": [0, 1, 6], "block": {"id": "minecraft:tripwire_hook", "facing": "east" } }, 
+                { "pos": [4, 1, 6], "block": {"id": "minecraft:tripwire_hook", "facing": "west" } }  
+            ]
+        }, 
+        { "at": 2, "do": "place", "pos": [2, 1, 3], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 3, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [1, 1, 0], "block": {"id": "minecraft:tripwire"                  } }, 
+                { "pos": [2, 1, 0], "block": {"id": "minecraft:tripwire"                  } }, 
+                { "pos": [3, 1, 0], "block": {"id": "minecraft:tripwire"                  } }, 
+                { "pos": [1, 1, 3], "block": {"id": "minecraft:tripwire"                  } }, 
+                { "pos": [3, 1, 3], "block": {"id": "minecraft:tripwire"                  } }, 
+                { "pos": [1, 1, 6], "block": {"id": "minecraft:tripwire", "disarmed": true} }, 
+                { "pos": [2, 1, 6], "block": {"id": "minecraft:tripwire", "disarmed": true} }, 
+                { "pos": [3, 1, 6], "block": {"id": "minecraft:tripwire", "disarmed": true} }  
+            ]
+        }, 
+        {
+            "at": 6, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:tripwire_hook", "attached": false, "powered": false} }, 
+                {
+                    "pos": [4, 1, 0], 
+                    "is": {"id": "minecraft:tripwire_hook", "facing": "north", "attached": false, "powered": false}
+                }, 
+                { "pos": [2, 1, 0], "is": {"id": "minecraft:tripwire", "attached": false} }, 
+                { "pos": [0, 1, 3], "is": {"id": "minecraft:tripwire_hook", "attached": false, "powered": false} }, 
+                { "pos": [4, 1, 3], "is": {"id": "minecraft:tripwire_hook", "attached": false, "powered": false} }, 
+                { "pos": [1, 1, 3], "is": {"id": "minecraft:tripwire", "attached": false} }, 
+                { "pos": [0, 1, 6], "is": {"id": "minecraft:tripwire_hook", "attached": false, "powered": false} }, 
+                { "pos": [4, 1, 6], "is": {"id": "minecraft:tripwire_hook", "attached": false, "powered": false} }, 
+                { "pos": [2, 1, 6], "is": {"id": "minecraft:tripwire", "attached": false, "disarmed": true} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

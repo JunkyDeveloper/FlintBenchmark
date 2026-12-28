@@ -1,0 +1,64 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.1", 
+    "name": "tripwire_hook_placement_faces", 
+    "description": "Survival placement against the side of a block gives a tripwire hook facing away from that block, for each of the four horizontal directions, and consumes the items.", 
+    "tags": ["redstone", "tripwire-hook", "placement", "block-state", "player"], 
+    "minecraftIds": ["minecraft:tripwire_hook"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-2, 0, -1], [8, 2, 8] ]
+        }, 
+        "player": {
+            "inventory": { "hotbar1": {"id": "minecraft:tripwire_hook", "count": 4} }, 
+            "selected_hotbar": 1, 
+            "game_mode": "Survival"
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [0, 1, 0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [6, 1, 0], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [0, 1, 6], "block": {"id": "minecraft:stone"} }, 
+                { "pos": [6, 1, 6], "block": {"id": "minecraft:stone"} }  
+            ]
+        }, 
+        { "at": 1, "do": "tp", "entity_alias": "player", "pos": [-3.5, 0, 0.5], "rot": [-90, 0] }, 
+        {"at": 1, "do": "interact"}, 
+        { "at": 2, "do": "tp", "entity_alias": "player", "pos": [9.5, 0, 0.5], "rot": [90, 0] }, 
+        {"at": 2, "do": "interact"}, 
+        { "at": 3, "do": "tp", "entity_alias": "player", "pos": [0.5, 0, 2.5], "rot": [0, 0] }, 
+        {"at": 3, "do": "interact"}, 
+        { "at": 4, "do": "tp", "entity_alias": "player", "pos": [6.5, 0, 9.5], "rot": [180, 0] }, 
+        {"at": 4, "do": "interact"}, 
+        {
+            "at": 5, 
+            "do": "assert", 
+            "checks": [
+                {
+                    "pos": [-1, 1, 0], 
+                    "is": {"id": "minecraft:tripwire_hook", "facing": "west", "attached": false, "powered": false}
+                }, 
+                {
+                    "pos": [7, 1, 0], 
+                    "is": {"id": "minecraft:tripwire_hook", "facing": "east", "attached": false, "powered": false}
+                }, 
+                {
+                    "pos": [0, 1, 5], 
+                    "is": {"id": "minecraft:tripwire_hook", "facing": "north", "attached": false, "powered": false}
+                }, 
+                {
+                    "pos": [6, 1, 7], 
+                    "is": {"id": "minecraft:tripwire_hook", "facing": "south", "attached": false, "powered": false}
+                }, 
+                {"slot": "hotbar1", "is": "empty"}
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
